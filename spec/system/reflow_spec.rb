@@ -23,6 +23,7 @@ RSpec.describe "Reflow at 320px", :slow, type: :system do
     "the directory partnerships listing" => -> { public_url("/partnerships") },
     "our story" => -> { public_url("/our-story") },
     "the get in touch form" => -> { public_url("/get-in-touch") },
+    "the join homepage" => -> { join_url("/") },
     "the join pricing page" => -> { join_url("/pricing") },
     "the book a demo form" => -> { join_url("/book-a-demo") },
     "a site's partners listing" => -> { "http://riverside.lvh.me:#{Capybara.current_session.server.port}/partners" }
@@ -42,9 +43,11 @@ RSpec.describe "Reflow at 320px", :slow, type: :system do
     expect(page_width).to be <= 320
   end
 
-  context "with long social link addresses" do
+  context "with long contact addresses" do
     before do
-      riverside_hub.update!(social_links: ["https://www.facebook.com/profile.php?id=100064123456789012",
+      riverside_hub.update!(public_email: "shanelle_wintheiser_newsletters@riverside-community-hub.example",
+                            url: "https://www.riverside-community-hub.example.org/whats-on/this-week",
+                            social_links: ["https://www.facebook.com/profile.php?id=100064123456789012",
                                            "https://newsletters.riverside-community-hub.example.org/subscribe/weekly-digest"])
     end
 

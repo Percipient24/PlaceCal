@@ -215,7 +215,6 @@ GEM
       actionmailer (>= 5.0)
       devise (>= 4.6)
     diff-lcs (1.6.2)
-    domain_name (0.7.20261031)
     dotenv (3.2.0)
     dotenv-rails (3.2.0)
       dotenv (= 3.2.0)
@@ -229,8 +228,6 @@ GEM
     erubi (1.13.1)
     et-orbi (1.4.2)
       tzinfo
-    eventbrite_sdk (3.6.0)
-      rest-client (~> 2.0)
     factory_bot (6.6.0)
       activesupport (>= 6.1.0)
     factory_bot_rails (6.5.1)
@@ -261,7 +258,7 @@ GEM
       activesupport (>= 6.1)
     graphiql-rails (1.10.5)
       railties
-    graphql (2.6.15)
+    graphql (2.6.16)
       base64
       fiber-storage
       logger
@@ -276,9 +273,6 @@ GEM
       reline
     htmlbeautifier (1.4.3)
     htmlentities (4.4.2)
-    http-accept (1.7.0)
-    http-cookie (1.1.6)
-      domain_name (~> 0.5)
     httparty (0.24.3)
       csv
       mini_mime (>= 1.0.0)
@@ -351,7 +345,7 @@ GEM
       sshkit (>= 1.23.0, < 2.0)
       thor (~> 1.3)
       zeitwerk (>= 2.6.18, < 3.0)
-    kramdown (2.5.2)
+    kramdown (2.6.1)
       rexml (>= 3.4.4)
     language_server-protocol (3.17.0.6)
     launchy (3.1.1)
@@ -419,7 +413,6 @@ GEM
       net-protocol
     net-ssh (7.3.10)
       logger
-    netrc (0.11.0)
     nio4r (2.7.5)
     nokogiri (1.19.7-aarch64-linux-gnu)
       racc (~> 1.4)
@@ -447,7 +440,7 @@ GEM
       activerecord (>= 7.1)
       request_store (~> 1.4)
     parallel (2.3.0)
-    parser (3.3.13.0)
+    parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
     pg (1.7.0)
@@ -464,7 +457,7 @@ GEM
       phlex (~> 2.4.0)
       railties (>= 7.1, < 9)
       zeitwerk (~> 2.7)
-    playwright-ruby-client (1.64.0)
+    playwright-ruby-client (1.65.0)
       base64
       concurrent-ruby (>= 1.1.6)
       mime-types (>= 3.0)
@@ -477,7 +470,7 @@ GEM
       activesupport (>= 7.0.0)
       rack
     public_suffix (7.0.5)
-    puma (8.1.1)
+    puma (8.1.2)
       nio4r (~> 2.0)
     pundit (2.5.2)
       activesupport (>= 3.0.0)
@@ -576,11 +569,6 @@ GEM
     responders (3.2.1)
       actionpack (>= 7.0)
       railties (>= 7.0)
-    rest-client (2.1.0)
-      http-accept (>= 1.7.0, < 2.0)
-      http-cookie (>= 1.0.2, < 2.0)
-      mime-types (>= 1.16, < 4.0)
-      netrc (~> 0.8)
     rexml (3.4.4)
     rouge (5.1.0)
       strscan (~> 3.1)
@@ -601,7 +589,7 @@ GEM
       rspec-mocks (>= 3.13.0, < 5.0.0)
       rspec-support (>= 3.13.0, < 5.0.0)
     rspec-support (3.13.8)
-    rubocop (1.92.2)
+    rubocop (1.92.3)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
       lint_roller (~> 1.1.0)
@@ -761,7 +749,6 @@ DEPENDENCIES
   devise_invitable (~> 2.0)
   dotenv-rails
   enumerize
-  eventbrite_sdk
   factory_bot_rails
   faker
   foreman
@@ -796,7 +783,7 @@ DEPENDENCIES
   phlex-rails (~> 2.3)
   placecal-theme-mossley!
   placecal-theme-transdimension!
-  playwright-ruby-client (= 1.64.0)
+  playwright-ruby-client (= 1.65.0)
   propshaft
   puma
   pundit
@@ -808,7 +795,7 @@ DEPENDENCIES
   rails-erd
   rdoc
   rspec-rails (~> 8.0)
-  rubocop (= 1.92.2)
+  rubocop (= 1.92.3)
   rubocop-graphql (= 1.9.0)
   rubocop-performance (= 1.27.0)
   rubocop-rails (= 2.38.0)

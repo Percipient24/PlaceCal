@@ -16,7 +16,6 @@ gem 'stimulus-rails'              # Stimulus JS controllers
 gem 'turbo-rails'                 # Turbo Drive/Frames/Streams
 
 # Calendar importers
-gem 'eventbrite_sdk'              # Eventbrite API client
 gem 'httparty'                    # HTTP requests for feed fetching
 gem 'icalendar'                   # ICS feed parsing
 gem 'icalendar-recurrence'        # Recurring event expansion
@@ -99,7 +98,7 @@ group :development do
   gem 'rack-mini-profiler'        # In-page performance profiler (?pp=help in dev)
   gem 'rails-erd'                 # Entity-relationship diagrams
   gem 'rdoc'                      # Documentation generator
-  gem 'rubocop', '1.92.2', require: false
+  gem 'rubocop', '1.92.3', require: false
   gem 'rubocop-graphql', '1.9.0', require: false
   gem 'rubocop-performance', '1.27.0', require: false
   gem 'rubocop-rails', '2.38.0', require: false
@@ -122,7 +121,7 @@ group :test do
   gem 'faker'                     # Fake data generation
   gem 'graphql-client'            # GraphQL API test client
   gem 'json-schema'               # JSON Schema validation for structured data tests
-  gem 'playwright-ruby-client', '1.64.0', require: false # Keep in step with the playwright npm package
+  gem 'playwright-ruby-client', '1.65.0', require: false # Keep in step with the playwright npm package
   gem 'pundit-matchers', '~> 4.0' # Policy spec matchers
   gem 'rspec-rails', '~> 8.0'     # Test framework
   gem 'shoulda-matchers', '~> 8.0' # Model/controller matchers

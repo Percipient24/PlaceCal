@@ -11,20 +11,16 @@ module CalendarImporter::Parsers
     PUBLIC = true
     # A ticketing platform, whose event pages are where people book
     TICKETING = false
+    # How open the source's format is: one of TIERS
+    TIER = nil
+    TIERS = %i[gold silver bronze].freeze
     NAME = ''
     # The source's page under HANDBOOK_SOURCES_URL
     HANDBOOK_PAGE = nil
     HANDBOOK_SOURCES_URL = 'https://handbook.placecal.org/reference/supported-calendar-sources'
     KEY = ''
 
-    # Third-party event sources intermittently return rate-limit (429) and
-    # server-error (5xx) responses. These are transient upstream failures, not
-    # problems with our request, so they're worth retrying with backoff before
-    # giving up (see AppSignal incidents #311/#331 for the Eventbrite case that
-    # motivated this). 408 Request Timeout is included as a transient network
-    # hiccup. This is the HTTParty (status-code) view of "transient"; the
-    # RestClient/SDK exception-class equivalent is Eventbrite::TRANSIENT_HTTP_ERRORS
-    # — keep the two in sync when adding a status.
+    # Upstream hiccups (timeout, rate limit, server errors) worth retrying with backoff
     TRANSIENT_HTTP_STATUSES = [408, 429, 500, 502, 503, 504].freeze
     HTTP_MAX_RETRIES = 3
     HTTP_RETRY_BACKOFF = 2 # seconds, multiplied by the attempt number
@@ -37,6 +33,16 @@ module CalendarImporter::Parsers
 
     def self.requires_api_token?
       false
+    end
+
+    # @return [Hash] this source's entry in the public sources list
+    def self.as_source
+      field_map = event_class.field_map
+      {
+        key: self::KEY, name: self::NAME, domains: self::DOMAINS, handbook_page: self::HANDBOOK_PAGE,
+        tier: self::TIER, ticketing: self::TICKETING, requires_api_token: requires_api_token?,
+        imports: CalendarImporter::Events::Base::FIELDS.keys.select { |field| field_map[field].present? }
+      }
     end
 
     # @return [Class] the CalendarImporter::Events class this parser builds its events from
@@ -87,17 +93,8 @@ module CalendarImporter::Parsers
       calendar.source =~ allowlist_pattern
     end
 
-    # Run a block, retrying transient HTTP failures with a linear backoff before
-    # giving up. Two retry triggers are supported so this works across the
-    # different HTTP clients the parsers use:
-    #
-    #   retry_on: a list of exception classes to retry (e.g. RestClient's typed
-    #             5xx/429 errors, raised by the Eventbrite SDK).
-    #   retry_if: a predicate on the block's return value (e.g. an HTTParty
-    #             response whose .code is a transient status).
-    #
-    # Once retries are exhausted the last exception is re-raised (or the last
-    # result returned) so the caller decides how to degrade.
+    # Retries exceptions in retry_on, and results retry_if matches, with a linear backoff.
+    # Once retries run out it re-raises the last exception or returns the last result.
     def self.with_http_retries(context, retry_on: [], retry_if: nil, max_retries: HTTP_MAX_RETRIES)
       attempt = 0
 
