@@ -64,12 +64,9 @@ class Views::Layouts::Application < Phlex::HTML
                      *(if site.nil?
                          ['max-w-home bg-background border-none mx-auto']
                        else
-                         [
-                           'max-w-xl bg-background mx-auto',
-                           # tailwind border-n is px, not multiples of --spacing
-                           'xl:border xl:border-x-[calc(--spacing(8))]',
-                           'xl:border-foreground'
-                         ]
+                         # Centered column over the body's decorative light-blue
+                         # pattern; no border, so nothing eats into the content margin.
+                         ['max-w-xl bg-background mx-auto']
                        end)
                    ])) do
           if join_site?

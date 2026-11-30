@@ -28,12 +28,22 @@
 	/* preloaded in Views::Layouts::Application#view_template */
 	--font-sans: Rawline, sans-serif;
 	--font-serif: Trocchi, Georgia, serif;
+	/* Display face for the header branding (served from public/typefaces/) */
+	--font-display: "Black Han Sans", sans-serif;
 	/* URLs and code: system fonts, so nothing extra downloads */
 	--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	--font-weight-regular: 500;
 	--font-weight-semibold: 600;
 	--font-weight-bold: 700;
 	--font-weight-extra-bold: 800;
+
+	/* Header branding logo (navigation part :logo): exact pixel size, kept at
+	   the wordmark's ~511:126 aspect ratio. Mobile-first: edit the base for
+	   <600px, the first @media for 600px+, the second for 1388px+ (where the
+	   container is centered and the logo may bleed into the margin). A theme's
+	   unlayered :root override wins over all of these at every width. */
+	--navigation-logo-width: 276px;
+	--navigation-logo-height: 69px;
 
 	/* Type scale. Themes override these by name, so a name never changes meaning: add or retire, don't reuse. */
 
@@ -165,6 +175,14 @@
 		0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
+/* Header logo size per breakpoint (600px = md, 1388px = home) */
+@media (width >= 600px) {
+	:root {
+		--navigation-logo-width: 358px;
+		--navigation-logo-height: 88px;
+	}
+}
+
 /* base theme
 https://tailwindcss.com/docs/theme
 https://tailwindcss.com/docs/theme#default-theme-variable-reference
@@ -177,6 +195,7 @@ this file).
 	/* Fonts */
 	--font-sans: var(--font-sans);
 	--font-serif: var(--font-serif);
+	--font-display: var(--font-display);
 	--font-mono: var(--font-mono);
 	--font-weight-regular: var(--font-weight-regular);
 	--font-weight-semibold: var(--font-weight-semibold);

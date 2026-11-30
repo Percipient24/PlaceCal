@@ -9,8 +9,7 @@ class Components::Join::Header < Components::Join::Base
       navigation: nav_items,
       site: nil,
       cta_label: t('join.nav.book_call'),
-      cta_path: join_demo_path,
-      home_heading: false
+      cta_path: join_demo_path
     )
   end
 

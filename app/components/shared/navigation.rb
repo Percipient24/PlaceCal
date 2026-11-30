@@ -4,8 +4,8 @@ class Components::Shared::Navigation < Components::Base
   theme_scope :navigation,
               parts: {
                 root: 'The site header: branding, menu toggle and menu. The variant says whether it is the directory\'s or a site\'s.',
-                branding: 'The link home holding the logo.',
-                logo: 'The logo: an inline svg, or an img for an uploaded one.',
+                branding: 'The link home holding the site name and logo.',
+                logo: 'The logo img, absolutely positioned beside the site name (an img for uploaded ones too).',
                 toggle: 'The menu button below lg on the directory and md on a site.',
                 toggle_label: 'The visible "Menu" beside the toggle\'s icon. On the directory, and on a site whose theme sets menu_label.',
                 menu: 'The nav holding the menu\'s list of links.',
@@ -21,8 +21,11 @@ class Components::Shared::Navigation < Components::Base
   CONTEXTS = {
     directory: {
       # The flash bar below takes over from the rule as the edge between header and page.
-      header: ['container-public py-6 bg-background border-b border-rules [&:has(~main>[data-flash])]:border-b-0'],
-      branding: ['w-32 h-10 md:w-42 md:h-12'],
+      # Extra headroom for the tall logo in the 600-900px range (py-6 split so the ranged pt wins)
+      header: ['container-public pt-6 pb-6 min-[600px]:max-[900px]:pt-8 bg-background border-b border-rules [&:has(~main>[data-flash])]:border-b-0'],
+      # ms reserves the logo's negative offset on the left (heading em at >=600px);
+      # from 1388px the centered container's margin absorbs the bleed instead, so drop it there.
+      branding: ['h-10 md:h-12', 'ms-[1.775em] min-[1388px]:ms-0 max-[600px]:ms-[2em]'],
       toggle: ['text-foreground', 'md:me-4', 'lg:hidden'],
       menu: [
         # Matches container-public's padding so the dropdown sits flush without overflowing.
@@ -43,8 +46,10 @@ class Components::Shared::Navigation < Components::Base
       link_active: 'after:bg-foreground'
     },
     site: {
-      header: ['mx-4 pt-4', 'lg:mx-12 lg:py-6'],
-      branding: ['w-42 h-12'],
+      header: ['mx-4 pt-4 min-[600px]:max-[900px]:pt-6', 'lg:mx-12 lg:py-6'],
+      # No ms-0 at 1388px here: the site header only has lg:mx-12 (48px) of margin,
+      # not enough to absorb the logo's ~49px bleed, so keep the reserved space.
+      branding: ['h-12', 'ms-[1.775em] max-[600px]:ms-[2em]'],
       toggle: ['text-background', 'md:me-4', 'md:hidden'],
       menu: [
         # Matches the header's mx-4, so the open dropdown runs edge to edge without widening the page.
@@ -79,8 +84,6 @@ class Components::Shared::Navigation < Components::Base
   # get-in-touch). The join marketing site swaps in "Book a demo".
   prop :cta_label, _Nilable(String), default: nil
   prop :cta_path, _Nilable(String), default: nil
-  # Off where the page supplies its own h1.
-  prop :home_heading, _Boolean, default: true
 
   def view_template
     header(**part(:root, variant: @site.nil? ? :directory : :site,
@@ -99,43 +102,54 @@ class Components::Shared::Navigation < Components::Base
 
   def render_branding
     link_to(root_path, **part(:branding, class: [
-                                'row-start-1 col-start-1',
-                                # svg for the bundled inline logos, img for uploaded ones
-                                'logo:object-contain logo:max-w-full logo:max-h-full',
+                                'row-start-1 col-start-1 inline-flex items-center no-underline translate-y-[-0.4em] max-[600px]:translate-y-[0]',
+                                # The logo hangs ~1.6em (heading font) left of the name; the
+                                # link margin (look[:branding]) doesn't fully cover it at
+                                # 600-900px, where the container padding is only 20px — add
+                                # real left space there.
+                                'min-[600px]:max-[900px]:ps-4',
                                 *look[:branding]
                               ])) do
-      render_logo
       render_site_name
     end
   end
 
-  # Decorative: the sr-only heading beside it names the link.
+  # Decorative: the heading wrapping it names the link. Always an <img>, never
+  # inline markup, so an uploaded SVG can't run script or restyle the page.
+  # Sits inside the heading so its absolute position resolves against the
+  # name's box, not the whole nav.
   def render_logo
     logo_url = @site&.logo&.url.presence
-    if @site.nil?
-      raw(view_context.svg_image('home/icons/logo-dark.svg', **part(:logo)))
-    elsif logo_url
-      # An <img>, not inline markup: an uploaded SVG then can't run script or restyle the page.
-      image_tag(logo_url, alt: '', **part(:logo))
-    else
-      raw(view_context.svg_image('header.svg', **part(:logo)))
-    end
+    src = logo_url || '/images/logo/mybackyard_today_logo.svg'
+    # Always absolute against the heading (see render_site_name). max-w/h-none:
+    # Tailwind's preflight caps img at 100% of its container, which here is the
+    # heading's text height — the logo must be free to exceed it.
+    logo_class = 'absolute left-[-1.625em] max-[600px]:left-[-1.525em] top-[-0.445em] max-w-none max-h-none ' \
+                 'h-(--navigation-logo-height) w-(--navigation-logo-width)'
+    image_tag(src, alt: '', **part(:logo, class: logo_class))
   end
 
   def render_site_name
-    if @site.nil?
-      if request.path == '/' && @home_heading
-        h1(class: 'sr-only') { 'PlaceCal' }
-      else
-        h2(class: 'sr-only') { 'PlaceCal' }
-      end
-    else
-      h2(class: 'sr-only') { @site&.name }
-      # Blank in core, so most sites announce just their name; a theme may
-      # give itself a strapline through theme_overrides.
-      strapline = t('navigation.site.strapline')
-      p(class: 'sr-only') { strapline } if strapline.present?
+    name = @site.nil? ? 'Home' : @site.name
+    # relative: the logo img is absolutely positioned against this heading's
+    # box, so the name stays in the normal flow and drives the anchor.
+    # Always an h2: every page supplies its own h1 in its hero, so the branding
+    # is a label, not the page title. font-regular (not font-normal — that
+    # utility isn't a theme key here): h2's base style is bold, but the display
+    # face (Black Han Sans) is single-weight 400, so bold would only be
+    # browser-synthesized.
+    heading_class = 'relative font-display font-regular text-2xl md:text-3xl ' \
+                    'leading-none text-foreground whitespace-nowrap uppercase'
+    h2(class: heading_class) do
+      plain(name)
+      render_logo
     end
+    return unless @site
+
+    # Blank in core, so most sites announce just their name; a theme may
+    # give itself a strapline through theme_overrides.
+    strapline = t('navigation.site.strapline')
+    p(class: 'sr-only') { strapline } if strapline.present?
   end
 
   def render_menu

@@ -79,3 +79,15 @@
 	src: url("trocchi/Trocchi-Regular.woff2") format("woff2");
 	font-display: swap;
 }
+
+/* Black Han Sans, single weight (400), served from public/
+	SIL Open Font License 1.1
+	https://fonts.google.com/specimen/Black+Han+Sans
+*/
+@font-face {
+	font-family: "Black Han Sans";
+	src: url("/typefaces/BlackHanSans.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
