@@ -32,6 +32,12 @@ erDiagram
 	}
 	Facility {
 	}
+	ImportRun {
+		integer calendar_id FK
+	}
+	ImportRunEvent {
+		integer import_run_id FK
+	}
 	Neighbourhood {
 	}
 	OnlineAddress {
@@ -52,6 +58,43 @@ erDiagram
 		integer neighbourhood_id FK
 		integer site_id FK
 	}
+	"SolidQueue::Batch" {
+	}
+	"SolidQueue::BatchExecution" {
+		integer batch_id FK
+		integer job_id FK
+	}
+	"SolidQueue::BlockedExecution" {
+		integer job_id FK
+	}
+	"SolidQueue::ClaimedExecution" {
+		integer job_id FK
+		integer process_id FK
+	}
+	"SolidQueue::FailedExecution" {
+		integer job_id FK
+	}
+	"SolidQueue::Job" {
+		integer batch_id FK
+	}
+	"SolidQueue::Process" {
+		integer supervisor_id FK
+	}
+	"SolidQueue::ReadyExecution" {
+		integer job_id FK
+	}
+	"SolidQueue::RecurringExecution" {
+		integer job_id FK
+		string task_key FK
+	}
+	"SolidQueue::RecurringTask" {
+	}
+	"SolidQueue::ScheduledExecution" {
+		integer job_id FK
+	}
+	"SolidQueue::Semaphore" {
+		string key FK
+	}
 	Supporter {
 	}
 	Tag {
@@ -69,12 +112,14 @@ erDiagram
 	User ||--}o Article : ""
 	Partner ||--}o Calendar : ""
 	Calendar o|--}o Event : ""
+	Calendar ||--}o ImportRun : ""
 	Tag o|..}o User : ""
 	Tag o|..}o Partner : ""
 	Tag o|..}o Site : ""
 	Event ||--}o "PaperTrail::Version" : ""
 	Partner ||--}o Event : ""
 	OnlineAddress o|--}o Event : ""
+	ImportRun ||--}o ImportRunEvent : ""
 	Neighbourhood ||--}o SitesNeighbourhood : ""
 	Neighbourhood o|..}o Site : ""
 	Neighbourhood o|..}o User : ""
@@ -87,5 +132,18 @@ erDiagram
 	Site ||--}o SitesNeighbourhood : ""
 	Site o{--}o Supporter : ""
 	User o|--}o Site : ""
+	"SolidQueue::Batch" o|--}o "SolidQueue::Job" : ""
+	"SolidQueue::Batch" ||--}o "SolidQueue::BatchExecution" : ""
+	"SolidQueue::BlockedExecution" o|--|o "SolidQueue::Semaphore" : ""
+	"SolidQueue::Process" ||--}o "SolidQueue::ClaimedExecution" : ""
+	"SolidQueue::Job" o|--|o "SolidQueue::BatchExecution" : ""
+	"SolidQueue::Job" o|--|o "SolidQueue::RecurringExecution" : ""
+	"SolidQueue::Job" o|--|o "SolidQueue::FailedExecution" : ""
+	"SolidQueue::Job" o|--|o "SolidQueue::ScheduledExecution" : ""
+	"SolidQueue::Job" o|--|o "SolidQueue::BlockedExecution" : ""
+	"SolidQueue::Job" o|--|o "SolidQueue::ReadyExecution" : ""
+	"SolidQueue::Job" o|--|o "SolidQueue::ClaimedExecution" : ""
+	"SolidQueue::Process" o|--}o "SolidQueue::Process" : ""
+	"SolidQueue::RecurringTask" o|--}o "SolidQueue::RecurringExecution" : ""
 	User o|..}o Partnership : ""
 ```
