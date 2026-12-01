@@ -11,7 +11,7 @@ RSpec.describe PlaceCal::ServedHosts do
     end
 
     it "reads staging's proxy hosts" do
-      expect(described_class.from_deploy_file("staging")).to eq(["placecal-staging.org", "*.placecal-staging.org"])
+      expect(described_class.from_deploy_file("staging")).to eq(["mybackyard.dev", "*.mybackyard.dev"])
     end
 
     it "is empty for an environment with no destination file" do

@@ -14,8 +14,8 @@ servers:
 
 proxy:
   hosts:
-    - placecal-staging.org
-    - "*.placecal-staging.org"
+    - mybackyard.dev
+    - "*.mybackyard.dev"
 
 accessories:
   db:

@@ -11,14 +11,15 @@
 #   on the production server after the first deploy.
 #
 # - Everything else (users, categories, the demo site, partners, events) is
-#   local demo data and loads only OUTSIDE production. In production, create
-#   the first root user in the console with a real password, then sites, tags,
-#   partners and events through the admin UI — never seed demo rows there.
+#   local demo data and loads only OUTSIDE production and staging. In those
+#   environments, create the first root user in the console with a real
+#   password, then sites, tags, partners and events through the admin UI —
+#   never seed demo rows there.
 INFRASTRUCTURE_SEEDS = %w[002_scottsville.rb].freeze
 
 Dir[Rails.root.join('db/seeds/*.rb')].sort.each do |file|
   basename = File.basename(file)
-  next unless INFRASTRUCTURE_SEEDS.include?(basename) || !Rails.env.production?
+  next unless INFRASTRUCTURE_SEEDS.include?(basename) || !(Rails.env.production? || Rails.env.staging?)
 
   Rails.logger.debug { "Seeding from #{file.split('/').slice(-3, 3).join('/')}" }
   require file
