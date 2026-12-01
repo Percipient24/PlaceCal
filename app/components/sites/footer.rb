@@ -39,19 +39,15 @@ class Components::Sites::Footer < Components::Base
     render_nav
     render_site_enquiries if @site&.site_admin
     render_general_enquiries
-    render_site_supporters if @site&.supporters&.any?
     hr(class: HR)
-    render_global_supporters
     render_impressum
   end
 
+  # The brand lockup (wordmark + site name) instead of the PlaceCal logo.
   def render_logo
     div(class: 'col-span-full lg:col-span-1 self-center') do
-      if @site&.footer_logo.present?
-        image_tag(@site.footer_logo.url, alt: @site.name, class: 'max-w-42') if @site.footer_logo.url
-      else
-        image_tag('logo-footer.svg', alt: t('footer.logo_alt'), class: 'max-w-42')
-      end
+      Shared::BrandLockup(name: @site&.name || t('navigation.directory.home'),
+                          logo_src: '/images/logo/mybackyard_today_logo-light.svg', inline: true)
     end
   end
 
@@ -133,33 +129,9 @@ class Components::Sites::Footer < Components::Base
     end
   end
 
-  def render_site_supporters
-    hr(class: HR)
-    render_supporters(t('footer.site_supporters', site: @site.name), @site.supporters)
-  end
-
-  def render_global_supporters
-    return unless view_context.instance_variable_get(:@global_supporters)
-
-    render_supporters(t('footer.global_supporters'), view_context.instance_variable_get(:@global_supporters))
-  end
-
-  def render_supporters(heading, supporters)
-    div(class: 'col-span-full') do
-      h2(class: HEADING) { heading }
-      ul(class: 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 list-none p-0 mt-4 mb-0') do
-        supporters&.each do |supporter|
-          li(class: 'grid items-center justify-items-center') do
-            link_to(supporter.url) { image_tag(supporter.logo.url, alt: supporter.name, class: 'max-w-full') }
-          end
-        end
-      end
-    end
-  end
-
   def render_impressum
     div(class: 'col-span-full mt-12 text-rules-dark', data_nosnippet: true) do
-      Shared::Impressum(logo: false, company_details: true)
+      Shared::Impressum(logo: true, company_details: true, on_dark: true)
     end
   end
 end

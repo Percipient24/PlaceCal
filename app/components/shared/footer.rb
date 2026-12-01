@@ -3,7 +3,8 @@
 # The placecal.org and join footer: brand column, link columns, then the GFSC strip.
 class Components::Shared::Footer < Components::Base
   prop :tagline, String
-  prop :logo_alt, String
+  # The name shown in the brand lockup next to the wordmark.
+  prop :brand_name, String
   # [[heading, [[label, href], ...]], ...]
   prop :columns, _Array(Array)
   # Drops the top margin so a page's closing full-width band meets the footer rule.
@@ -25,7 +26,7 @@ class Components::Shared::Footer < Components::Base
 
   def render_brand(&)
     div do
-      image_tag('home/icons/logo-dark.svg', class: 'h-10 mb-4', alt: @logo_alt, width: 127, height: 40)
+      div(class: 'mb-4') { Shared::BrandLockup(name: @brand_name) }
       div(class: 'font-serif text-base text-tertiary leading-relaxed max-w-(--width-search)') { @tagline }
       yield if block_given?
     end

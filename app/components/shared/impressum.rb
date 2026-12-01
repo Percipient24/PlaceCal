@@ -5,6 +5,9 @@ class Components::Shared::Impressum < Components::Base
   prop :logo, _Boolean, default: true
   # Partner sites print the registered company details as well.
   prop :company_details, _Boolean, default: false
+  # On dark backgrounds, use the light (-light) logo variants instead of the
+  # dark ones.
+  prop :on_dark, _Boolean, default: false
 
   def view_template
     render_logo if @logo
@@ -43,9 +46,33 @@ class Components::Shared::Impressum < Components::Base
     end
   end
 
+  # "Powered by" row: PlaceCal logo linking to placecal.org, a divider, then the
+  # GfSC logo linking to gfsc.community.
   def render_logo
-    link_to('https://gfsc.community', class: 'inline-block mb-2') do
-      image_tag('gfsc-logo-dark.svg', class: 'h-10 w-auto', alt: t('colophon.gfsc_logo_alt'), width: 144, height: 40)
+    UI::Cluster(gap: :sm, align: :center, class: 'mb-2') do
+      span(class: 'leading-none') { plain t('colophon.powered_by') }
+      # inline-flex + items-center so the img centers in the link's box; an
+      # inline img otherwise baseline-sits, leaving descender space below.
+      # [color:inherit]: base styles links to --color-foreground; the inlined
+      # currentColor logos must follow the surrounding text colour instead.
+      link_to('https://placecal.org', aria_label: t('colophon.placecal_logo_alt'), class: 'inline-flex items-center [color:inherit]') do
+        render_logo_image("home/icons/logo-#{@on_dark ? 'light' : 'dark'}.svg", t('colophon.placecal_logo_alt'))
+      end
+      span(aria_hidden: 'true', class: 'leading-none') { '|' }
+      link_to('https://gfsc.community', aria_label: t('colophon.gfsc_logo_alt'), class: 'inline-flex items-center [color:inherit]') do
+        render_logo_image("gfsc-logo-#{@on_dark ? 'light' : 'dark'}.svg", t('colophon.gfsc_logo_alt'))
+      end
+    end
+  end
+
+  # On dark backgrounds the -light variants use fill="currentColor", so they must
+  # be inlined (an <img> SVG can't inherit the page's text colour); inline them.
+  def render_logo_image(name, alt)
+    if @on_dark
+      # Strip ids: several of these inline on one page, and none reference them.
+      raw safe(view_context.svg_image(name, alt_text: alt, css_class: 'h-6 w-auto').gsub(/\s+id="[^"]*"/, ''))
+    else
+      image_tag(name, class: 'h-6 w-auto', alt:)
     end
   end
 end

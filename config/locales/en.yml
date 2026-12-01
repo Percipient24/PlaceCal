@@ -30,6 +30,8 @@ en:
     company: "(pending 501(c)(3) non-profit organization)"
     address: "(we should really get a PO Box)"
     build: "Build:"
+    powered_by: "Powered by"
+    placecal_logo_alt: "PlaceCal"
     gfsc_logo_alt: "Geeks for Social Change"
 
   contact:
