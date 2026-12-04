@@ -16,12 +16,8 @@ servers:
 # The app reads this list too: a site's domain is served by PlaceCal only once it is here (PlaceCal::ServedHosts).
 proxy:
   hosts:
-    - placecal.org
-    - "*.placecal.org"
-    - www.queerleeds.lgbt
-    # The Trans Dimension, served by its extension theme
-    - transdimension.uk
-    - www.transdimension.uk
+    - mybackyard.today
+    - "*.mybackyard.today"
 
 accessories:
   db:
