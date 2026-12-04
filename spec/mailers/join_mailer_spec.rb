@@ -24,7 +24,7 @@ RSpec.describe JoinMailer, type: :mailer do
 
       expect(mail.reply_to).to eq(["test@example.com"])
       expect(mail[:reply_to].value).to include("Test User")
-      expect(mail.from).to eq(["no-reply@placecal.org"])
+      expect(mail.from).to eq(["no-reply@mybackyard.today"])
     end
 
     it "leaves reply-to off when the email is not a plain address" do
