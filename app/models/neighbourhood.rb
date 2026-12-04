@@ -165,7 +165,7 @@ class Neighbourhood < ApplicationRecord
 
   # @return [Boolean] whether this neighbourhood predates the latest ONS release
   def legacy_neighbourhood?
-    release_date < Neighbourhood::LATEST_RELEASE_DATE
+    release_date.present? && release_date < Neighbourhood::LATEST_RELEASE_DATE
   end
 
   # @return [String] abbreviated name, falling back to name or "[not set]"
