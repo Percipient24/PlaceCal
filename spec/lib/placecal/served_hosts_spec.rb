@@ -6,7 +6,7 @@ RSpec.describe PlaceCal::ServedHosts do
   describe ".from_deploy_file" do
     it "reads production's proxy hosts from the real Kamal destination file" do
       hosts = described_class.from_deploy_file("production")
-      expect(hosts).to include("placecal.org", "*.placecal.org", "www.queerleeds.lgbt", "transdimension.uk")
+      expect(hosts).to include("mybackyard.today", "*.mybackyard.today")
       expect(hosts).not_to include("fruitsaladevents.co.uk")
     end
 
