@@ -30,7 +30,8 @@ class Views::Admin::Neighbourhoods::Index < Views::Admin::Base
       filters: neighbourhoods_filters,
       secondary_filters: neighbourhoods_secondary_filters,
       data: neighbourhoods,
-      source: admin_neighbourhoods_path(format: :json)
+      source: admin_neighbourhoods_path(format: :json),
+      new_link: (new_admin_neighbourhood_path if view_context.policy(Neighbourhood).create?)
     )
 
     render_roots_section
