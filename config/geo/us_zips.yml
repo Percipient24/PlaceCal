@@ -27,6 +27,18 @@ towns:
       "14546": # ZIP centroid (zippopotam.us)
         latitude: 43.0246
         longitude: -77.7743
+  # Webster, NY (Monroe County), same pattern as Scottsville above.
+  WEBSTER:
+    place: Webster
+    county: Monroe County
+    state: NY
+    state_name: New York
+    latitude: 43.0297
+    longitude: -77.5734
+    zips:
+      "14580": # ZIP centroid (zippopotam.us)
+        latitude: 43.0297
+        longitude: -77.5734
 
 # Stub returned for any unlisted ZIP in the test environment.
 default:
