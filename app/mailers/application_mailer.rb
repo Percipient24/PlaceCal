@@ -6,7 +6,7 @@ class ApplicationMailer < ActionMailer::Base
   # (#3368 D19). The mailer views already resolve `t` through it.
   include PlaceCal::ThemeTranslation
 
-  default from: 'no-reply@placecal.org'
+  default from: 'no-reply@mybackyard.today'
   layout false
   helper MailerHelper
 end
