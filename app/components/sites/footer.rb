@@ -124,7 +124,8 @@ class Components::Sites::Footer < Components::Base
       p(class: 'my-2') do
         strong { t('footer.email_label') }
         whitespace
-        UI::Link(href: 'mailto:support@placecal.org', tone: :inherit) { 'support@placecal.org' }
+        email = @site&.contact_email.presence || ContactRequest::DEFAULT_RECIPIENT
+        UI::Link(href: "mailto:#{email}", tone: :inherit) { email }
       end
     end
   end
