@@ -114,7 +114,10 @@ Rails.application.routes.draw do
   # Join marketing site (join.placecal.org, #3163)
   # ============================================================
   # Replaces the old apex audience pages, whose URLs redirect here.
-  constraints(subdomain: Site::JOIN_SUBDOMAIN) do
+  # Off unless JOIN_SITE=on (route helpers still exist, so nothing else breaks;
+  # with it off, join.* hosts fall through to normal apex handling).
+  join_site = ->(req) { ENV['JOIN_SITE'] == 'on' && req.subdomain == Site::JOIN_SUBDOMAIN }
+  constraints(join_site) do
     scope as: :join, module: :join, controller: :pages do
       get '/', action: :home, as: :root
       get 'who-its-for', action: :audiences, as: :audiences
@@ -129,7 +132,7 @@ Rails.application.routes.draw do
 
   # Anything else on the join subdomain bounces to the apex, mirroring the
   # admin catch-all above.
-  match '*path', via: :all, constraints: { subdomain: Site::JOIN_SUBDOMAIN },
+  match '*path', via: :all, constraints: join_site,
                  to: apex_redirect.call(Site::JOIN_SUBDOMAIN)
 
   # ============================================================

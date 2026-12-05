@@ -130,7 +130,7 @@ class ApplicationController < ActionController::Base
   # @return [Boolean] true when this request is for the join marketing site
   #   (join.placecal.org).
   def join_site_request?
-    Sites::JoinHost.matches?(request)
+    ENV['JOIN_SITE'] == 'on' && Sites::JoinHost.matches?(request)
   end
 
   def set_primary_neighbourhood

@@ -320,7 +320,7 @@ class Views::Layouts::Application < Phlex::HTML
   # The join marketing site shares this layout (and its nil-site page chrome)
   # but swaps in its own header and footer.
   def join_site?
-    ::Sites::JoinHost.matches?(request)
+    ENV['JOIN_SITE'] == 'on' && ::Sites::JoinHost.matches?(request)
   end
 
   # The theme for this request. PlaceCal::Theme::NONE stands in for the
