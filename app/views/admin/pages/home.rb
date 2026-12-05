@@ -122,9 +122,9 @@ class Views::Admin::Pages::Home < Views::Admin::Base
   end
 
   def render_handbook_link
-    link_to('https://handbook.placecal.org/', target: '_blank',
-                                              class: 'card bg-base-100 border border-base-300 shadow-sm ' \
-                                                     'hover:border-placecal-orange/30 transition-all group', rel: 'noopener') do
+    link_to('https://handbook.mybackyard.today/', target: '_blank',
+                                                  class: 'card bg-base-100 border border-base-300 shadow-sm ' \
+                                                         'hover:border-placecal-orange/30 transition-all group', rel: 'noopener') do
       div(class: 'card-body p-3') do
         div(class: 'flex items-center justify-between') do
           span(class: 'text-xs text-gray-600 group-hover:text-placecal-orange transition-colors') do
@@ -375,7 +375,7 @@ class Views::Admin::Pages::Home < Views::Admin::Base
       div(class: 'space-y-1') do
         render_quick_link(admin_calendars_path, :calendar, t('admin.dashboard.links.all_calendars'))
         render_quick_link(admin_partners_path, :partner, t('admin.dashboard.links.all_partners'))
-        render_quick_link('https://handbook.placecal.org/', :book, t('admin.dashboard.links.handbook'),
+        render_quick_link('https://handbook.mybackyard.today/', :book, t('admin.dashboard.links.handbook'),
                           external: true)
         render_quick_link('http://discord.gfsc.studio/', :chat, t('admin.dashboard.links.discord'),
                           external: true)

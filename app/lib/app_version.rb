@@ -12,7 +12,7 @@
 #   2. ENV['GIT_REV'][0, 7]      — short commit SHA (legacy)
 #   3. the supplied fallback     — 'dev' (admin) or 'main' (public footers)
 class AppVersion
-  REPO_URL = 'https://github.com/geeksforsocialchange/PlaceCal'
+  REPO_URL = 'https://github.com/Percipient24/PlaceCal'
 
   # @param fallback [String] label to use when no version/commit is available
   # @return [String] the version label to display

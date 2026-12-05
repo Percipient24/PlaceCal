@@ -7,7 +7,7 @@ class Views::Admin::Tags::Form < Views::Admin::Base
     if tag.system_tag
       div(role: 'alert', class: 'alert bg-yellow-50 border-yellow-200 text-yellow-800 mb-6') do
         raw icon(:warning, size: '5', css_class: 'text-yellow-500')
-        span { 'This tag is used by the PlaceCal backend so you cannot change the Name or Slug values.' }
+        span { 'This tag is used by the MyBackyardToday backend so you cannot change the Name or Slug values.' }
       end
     end
 

@@ -8,12 +8,12 @@ class Components::Sites::Event < Components::Base
               parts: {
                 root: 'The whole event: a card in a listing, the top of the page on the event\'s own page (see the variant).',
                 content: 'The width-limited column under the hero that holds the details row. Page variant only.',
-                header: 'The card\'s title row: the title and the neighbourhood badge. Card variant only.',
+                header: 'The card\'s title row: the title and the neighborhood badge. Card variant only.',
                 title: 'The card\'s h3, holding the link to the event. Card variant only.',
-                neighbourhood: 'The neighbourhood badge in the card\'s header, holding a pill. Only when the listing shows neighbourhoods.',
+                neighbourhood: 'The neighborhood badge in the card\'s header, holding a pill. Only when the listing shows neighborhoods.',
                 details: 'The row of detail lines.',
                 detail: 'One detail line, its icon then its text; the variant says which. Each line only when the event has it.',
-                organiser_prefix: 'Optional words before the organiser\'s name, such as "by ", inside the organiser detail. Blank in core; a theme fills it.',
+                organiser_prefix: 'Optional words before the organizer\'s name, such as "by ", inside the organizer detail. Blank in core; a theme fills it.',
                 icon: 'The svg icon at the start of each detail line.',
                 status_notice: 'On the event\'s own page, the line saying it\'s cancelled or postponed; the variant says which. Only for an event that is called off.'
               },
@@ -270,7 +270,7 @@ class Components::Sites::Event < Components::Base
     t("events.card.frequency.#{frequency.downcase}", default: frequency.titleize)
   end
 
-  # "By <organiser>" under the title, the name linked; the hero's standfirst slot is free here.
+  # "By <organizer>" under the title, the name linked; the hero's standfirst slot is free here.
   def organiser_line
     organiser = @event.organiser
     organiser && t('events.show.by_organiser_html', name: view_context.link_to(organiser.name, partner_path(organiser), class: UI::Link.css(tone: :inherit)))

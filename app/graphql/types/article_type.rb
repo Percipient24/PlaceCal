@@ -2,7 +2,7 @@
 
 module Types
   class ArticleType < Types::BaseObject
-    description 'A news article posted on PlaceCal'
+    description 'A news article posted on MyBackyardToday'
 
     # field :id, ID,
     #   null: false,
@@ -32,15 +32,15 @@ module Types
           description: 'The image of the article (a URL)'
 
     field :date_published, GraphQL::Types::ISO8601DateTime,
-          description: 'Date that the article was published on PlaceCal',
+          description: 'Date that the article was published on MyBackyardToday',
           method: :published_at
 
     field :date_created, GraphQL::Types::ISO8601DateTime,
-          description: 'The time that the article was created on PlaceCal',
+          description: 'The time that the article was created on MyBackyardToday',
           method: :created_at
 
     field :date_updated, GraphQL::Types::ISO8601DateTime,
-          description: 'The time that the article was modified on PlaceCal',
+          description: 'The time that the article was modified on MyBackyardToday',
           method: :updated_at
 
     field :providers, [PartnerType],

@@ -14,7 +14,7 @@ class Views::Admin::Partners::Form < Views::Admin::Base
             div(class: 'mt-2 p-3 bg-error/20 rounded') { raw safe(partner.hidden_reason_html.to_s) }
             p(class: 'mt-2') do
               plain 'Once you have fixed this issue, contact '
-              a(href: 'mailto:support@placecal.org', class: 'link') { 'support@placecal.org' }
+              a(href: 'mailto:thescottsvillecollective@gmail.com', class: 'link') { 'thescottsvillecollective@gmail.com' }
               plain ' to make your partner public again.'
             end
           end

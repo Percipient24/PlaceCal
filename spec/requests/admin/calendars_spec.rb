@@ -65,7 +65,7 @@ RSpec.describe "Admin::Calendars", type: :request do
 
         page = Nokogiri::HTML(response.body)
         cells = page.css("tbody tr").to_h { |row| [row.css("td")[1].text.strip, row.css("td").to_a.last(2).map { |cell| cell.text.strip }] }
-        expect(page.css("thead th").map { |heading| heading.text.strip }).to include("Source categories", "Source organiser")
+        expect(page.css("thead th").map { |heading| heading.text.strip }).to include("Source categories", "Source organizer")
         expect(cells["Tagged"]).to eq(["Music, Dance", "Folk Club"])
         expect(cells["Untagged"]).to eq(["None given", "None given"])
       end
@@ -84,7 +84,7 @@ RSpec.describe "Admin::Calendars", type: :request do
       it "shows the new calendar form with correct title" do
         get new_admin_calendar_url(host: admin_host)
         expect(response).to be_successful
-        expect(response.body).to include("<title>New Calendar | PlaceCal Admin</title>")
+        expect(response.body).to include("<title>New Calendar | MyBackyardToday Admin</title>")
       end
 
       it "shows all partners in selector" do

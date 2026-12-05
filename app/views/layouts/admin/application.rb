@@ -23,9 +23,9 @@ class Views::Layouts::Admin::Application < Phlex::HTML
       head do
         title do
           if content_for?(:title)
-            "#{content_for(:title)} | PlaceCal Admin"
+            "#{content_for(:title)} | MyBackyardToday Admin"
           else
-            'PlaceCal Admin'
+            'MyBackyardToday Admin'
           end
         end
         csrf_meta_tags
@@ -82,7 +82,7 @@ class Views::Layouts::Admin::Application < Phlex::HTML
   end
 
   def render_meta
-    meta(property: 'og:site_name', content: 'PlaceCal Admin')
+    meta(property: 'og:site_name', content: 'MyBackyardToday Admin')
     link(rel: 'icon', type: 'image/png', href: image_url('favicon.png'))
     link(rel: 'apple-touch-icon', href: image_url('apple-touch-icon.png'))
     meta(name: 'viewport', content: 'width=device-width, initial-scale=1')
@@ -96,7 +96,7 @@ class Views::Layouts::Admin::Application < Phlex::HTML
       div(class: 'flex items-center gap-2 md:gap-6 md:min-w-[180px]') do
         render_menu_toggle
         link_to admin_root_path, class: 'flex items-center gap-2 font-bold text-lg text-white hover:text-placecal-orange transition-colors' do
-          span(class: 'text-placecal-orange') { 'PlaceCal' }
+          span(class: 'text-placecal-orange') { 'MyBackyardToday' }
           span(class: 'text-xs font-normal text-gray-400') { t('admin.topbar.admin') }
         end
       end
@@ -183,9 +183,9 @@ class Views::Layouts::Admin::Application < Phlex::HTML
 
   def leftbar_support_links
     leftbar_section(t('admin.leftbar.get_support')) do
-      admin_nav_link(t('admin.leftbar.handbook'), 'https://handbook.placecal.org/', :book)
+      admin_nav_link(t('admin.leftbar.handbook'), 'https://handbook.mybackyard.today/', :book)
       admin_nav_link(t('admin.leftbar.discord'), 'http://discord.gfsc.studio/', :chat)
-      admin_nav_link(t('admin.leftbar.report_bug'), 'https://github.com/geeksforsocialchange/PlaceCal/issues/new?assignees=&labels=&template=bug_report.md', :bug)
+      admin_nav_link(t('admin.leftbar.report_bug'), 'https://github.com/Percipient24/PlaceCal/issues/new?assignees=&labels=&template=bug_report.md', :bug)
       li do
         span(class: 'flex items-center gap-2 px-3 py-2 text-sm text-gray-600') do
           icon(:mail, size: '4')

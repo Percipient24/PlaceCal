@@ -81,7 +81,7 @@ RSpec.describe "Admin::Users", type: :request do
       it "shows new user form with correct title" do
         get new_admin_user_url(host: admin_host)
         expect(response).to be_successful
-        expect(response.body).to include("<title>New User | PlaceCal Admin</title>")
+        expect(response.body).to include("<title>New User | MyBackyardToday Admin</title>")
       end
 
       it "shows form fields for user creation" do
@@ -91,7 +91,7 @@ RSpec.describe "Admin::Users", type: :request do
         expect(response.body).to include("Email")
         expect(response.body).to include("Phone")
         expect(response.body).to include("Partners")
-        expect(response.body).to include("Neighbourhoods")
+        expect(response.body).to include("Neighborhoods")
         expect(response.body).to include("Role")
       end
 
@@ -137,7 +137,7 @@ RSpec.describe "Admin::Users", type: :request do
 
     it "shows correct title and heading" do
       get admin_users_url(host: admin_host)
-      expect(response.body).to include("<title>Users | PlaceCal Admin</title>")
+      expect(response.body).to include("<title>Users | MyBackyardToday Admin</title>")
       expect(response.body).to include("Users")
     end
   end

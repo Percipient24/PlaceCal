@@ -813,7 +813,7 @@ RSpec.describe "Public Partners", type: :request do
 
       it "shows neighbourhood breadcrumb" do
         get partner_url(partner, host: "lvh.me")
-        expect(response.body).to include("Neighbourhood")
+        expect(response.body).to include("Neighborhood")
       end
 
       it "shows last 3 levels of neighbourhood hierarchy in kicker" do

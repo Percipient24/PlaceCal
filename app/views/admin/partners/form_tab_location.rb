@@ -38,7 +38,7 @@ class Views::Admin::Partners::FormTabLocation < Views::Admin::Base
 
     div(role: 'alert', class: 'alert alert-warning text-sm') do
       raw icon(:warning, size: '5', css_class: 'shrink-0')
-      span { raw safe(t('admin.partners.warnings.outdated_neighbourhood', email: 'support@placecal.org')) }
+      span { raw safe(t('admin.partners.warnings.outdated_neighbourhood', email: 'thescottsvillecollective@gmail.com')) }
     end
   end
 

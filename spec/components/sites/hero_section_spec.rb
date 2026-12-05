@@ -30,6 +30,6 @@ RSpec.describe Components::Sites::HeroSection, type: :phlex do
 
   it "falls back to its own heading, not the search description" do
     render_inline(described_class.new)
-    expect(page).to have_css("h1", text: "PlaceCal is a community events calendar where you can find out everything that's happening, all in one place.")
+    expect(page).to have_css("h1", text: "MyBackyardToday is a community events calendar where you can find out everything that's happening, all in one place.")
   end
 end

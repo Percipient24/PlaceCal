@@ -17,8 +17,8 @@ module EventFeeds
   # Create a calendar from array of events
   def create_calendar(events, title = nil)
     cal = Icalendar::Calendar.new
-    cal.x_wr_calname = title || 'PlaceCal'
-    site_url = current_site&.canonical_url || 'https://placecal.org'
+    cal.x_wr_calname = title || 'MyBackyardToday'
+    site_url = current_site&.canonical_url || 'https://mybackyard.today'
     events.each do |event|
       ical = create_ical_event(event, site_url)
       cal.add_event(ical)
@@ -29,10 +29,10 @@ module EventFeeds
   # A feed's iCal text, from each event's cached VEVENT so a rebuild only renders the events that changed
   def ical_text(events, title = nil)
     cal = Icalendar::Calendar.new
-    cal.x_wr_calname = title || 'PlaceCal'
+    cal.x_wr_calname = title || 'MyBackyardToday'
     cal.publish
     shell = cal.to_ical
-    site_url = current_site&.canonical_url || 'https://placecal.org'
+    site_url = current_site&.canonical_url || 'https://mybackyard.today'
     by_key = events.index_by { |event| ical_event_key(event, site_url) }
     return shell if by_key.empty?
 

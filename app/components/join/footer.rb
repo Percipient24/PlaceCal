@@ -4,7 +4,7 @@ class Components::Join::Footer < Components::Join::Base
   prop :flush, _Boolean, default: false
 
   def view_template
-    Shared::Footer(tagline: t('join.footer.tagline'), brand_name: 'PlaceCal', columns:, flush: @flush)
+    Shared::Footer(tagline: t('join.footer.tagline'), brand_name: 'MyBackyardToday', columns:, flush: @flush)
   end
 
   private

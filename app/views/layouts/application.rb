@@ -120,7 +120,7 @@ class Views::Layouts::Application < Phlex::HTML
 
     title { fit_title(title_text) }
     meta(property: 'og:title', content: title_text)
-    meta(property: 'og:site_name', content: site&.name || 'PlaceCal')
+    meta(property: 'og:site_name', content: site&.name || 'MyBackyardToday')
 
     render_icon_links
     link(rel: 'manifest', href: '/manifest.webmanifest') if site
@@ -135,7 +135,7 @@ class Views::Layouts::Application < Phlex::HTML
 
     meta(property: 'og:type', content: 'website')
     meta(name: 'twitter:card', content: 'summary_large_image')
-    meta(name: 'twitter:site', content: '@PlaceCal')
+    # meta(name: 'twitter:site', content: '@PlaceCal') -- commented out during MyBackyardToday rebrand
     meta(name: 'twitter:creator', content: '@gfscstudio')
     # Partner and event pages show on several hosts, so they name their own canonical.
     canonical_href = content_for?(:canonical) ? content_for(:canonical) : default_canonical
@@ -183,7 +183,7 @@ class Views::Layouts::Application < Phlex::HTML
   # A listing or static page's own card. The directory's are served on the apex, like its main card.
   def render_page_og_image(page)
     url = site ? page_og_image_url(page:) : directory_url_for(page_og_image_path(page:))
-    render_generated_og_image(url, t('og_image.alt.page', page: captured_title, site: site&.name || 'PlaceCal'))
+    render_generated_og_image(url, t('og_image.alt.page', page: captured_title, site: site&.name || 'MyBackyardToday'))
   end
 
   def render_generated_og_image(url, alt)
@@ -221,7 +221,7 @@ class Views::Layouts::Application < Phlex::HTML
   def compute_title
     page_title = captured_title
     return "#{page_title} | #{site.name}" if page_title && site&.name
-    return "#{page_title} | PlaceCal" if page_title
+    return "#{page_title} | MyBackyardToday" if page_title
     return t('site.title_default') if current_page?(root_url) && site.nil?
 
     site&.name || t('site.title_default')

@@ -16,7 +16,7 @@ module OgImage
     attr_reader :site
 
     def label
-      site ? site.name : 'PlaceCal'
+      site ? site.name : 'MyBackyardToday'
     end
 
     def title

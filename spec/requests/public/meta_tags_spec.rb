@@ -94,7 +94,7 @@ RSpec.describe "Public page meta tags", type: :request do
       get "http://lvh.me/events"
 
       expect(head_meta("property", "og:image")).to end_with("/opengraph/events.png")
-      expect(head_meta("property", "og:image:alt")).to eq(I18n.t("og_image.alt.page", page: "Events", site: "PlaceCal"))
+      expect(head_meta("property", "og:image:alt")).to eq(I18n.t("og_image.alt.page", page: "Events", site: "MyBackyardToday"))
     end
 
     it "uses the generated 1200 by 630 card" do
@@ -138,7 +138,7 @@ RSpec.describe "Public page meta tags", type: :request do
       expect(head_meta("property", "og:image:alt")).to include(millbrook_site.name)
     end
 
-    it "names the site, not PlaceCal, in an event's share image alt text" do
+    it "names the site, not MyBackyardToday, in an event's share image alt text" do
       get "#{host}/events/#{event_one.id}"
 
       expect(head_meta("property", "og:image:alt")).to eq(I18n.t("og_image.alt.event", name: event_one.summary,

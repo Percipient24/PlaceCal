@@ -41,7 +41,7 @@ class Views::Directory::OurStory < Views::Base
       breadcrumb_label: t("#{T}.heading"),
       kicker: t("#{T}.heading"),
       title: t("#{T}.hero_title"),
-      subtitle: t("#{T}.hero_lede")
+      subtitle: t("#{T}.hero_lede_html", collective_link: view_context.mail_to('thescottsvillecollective@gmail.com', 'The Scottsville Collective'))
     )
   end
 
@@ -52,7 +52,7 @@ class Views::Directory::OurStory < Views::Base
           UI::Stack(gap: :md) do
             UI::Kicker() { t("#{T}.heading") }
             h1(class: 'join-headline text-foreground-darker') { t("#{T}.hero_title") }
-            UI::Text(variant: :intro) { t("#{T}.hero_lede") }
+            UI::Text(variant: :intro) { raw t("#{T}.hero_lede_html", collective_link: view_context.mail_to('thescottsvillecollective@gmail.com', 'The Scottsville Collective')) }
           end
         end
       end
@@ -70,13 +70,18 @@ class Views::Directory::OurStory < Views::Base
         UI::Stack(gap: :lg) do
           eyebrow_heading(t("#{T}.start.eyebrow"), t("#{T}.start.heading"))
           div(class: 'grid md:grid-cols-2 gap-8') do
-            t("#{T}.start.body").each do |paragraph|
-              UI::Text(tone: :foreground, spacing: :none) { paragraph }
+            links = {
+              placecal_link: view_context.link_to('PlaceCal', 'https://placecal.org/'),
+              mistral_link: view_context.link_to('Mistral AI', 'https://mistral.ai/'),
+              gfsc_link: view_context.link_to('Geeks For Social Change', 'https://gfsc.community/')
+            }
+            t("#{T}.start.body_html").each do |paragraph|
+              UI::Text(tone: :foreground, spacing: :none) { raw safe(paragraph % links) }
             end
           end
-          div(class: 'grid grid-cols-1 md:grid-cols-3 gap-3') do
-            t("#{T}.stats").each { |stat| render_stat(stat) }
-          end
+          # div(class: 'grid grid-cols-1 md:grid-cols-3 gap-3') do
+          #   t("#{T}.stats").each { |stat| render_stat(stat) }
+          # end
         end
       end
     end

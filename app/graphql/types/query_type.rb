@@ -104,7 +104,7 @@ module Types
   end
 
   class QueryType < Types::BaseObject
-    description "The base query schema for all of PlaceCal's GraphQL queries"
+    description "The base query schema for all of MyBackyardToday's GraphQL queries"
 
     # Add `node(id: ID!) and `nodes(ids: [ID!]!)`
     # include GraphQL::Types::Relay::HasNodeField

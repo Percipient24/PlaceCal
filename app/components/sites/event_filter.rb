@@ -4,7 +4,7 @@ class Components::Sites::EventFilter < Components::Base
   theme_scope :event_filter,
               parts: {
                 toggles: 'The row holding the filter-and-sort toggle and the date toggle, in the day-strip style.',
-                filter: 'The wrapper of one filter: the neighbourhood filter or the filter-and-sort menu.',
+                filter: 'The wrapper of one filter: the neighborhood filter or the filter-and-sort menu.',
                 form: 'The form inside each filter.',
                 toggle: 'The row holding a toggle button: the date picker or the filter-and-sort menu.',
                 toggle_button: 'A toggle button. The variant says which. On filter-and-sort, the state says when something is applied ' \

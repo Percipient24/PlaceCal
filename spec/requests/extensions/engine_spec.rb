@@ -31,7 +31,7 @@ RSpec.describe "Example theme extension engine", type: :request do
   it "renders the engine's homepage view inside the core layout" do
     get "http://lvh.me/example-theme-proof"
     expect(response).to have_http_status(:ok)
-    expect(response.body).to include("<title>Example theme | PlaceCal</title>")
+    expect(response.body).to include("<title>Example theme | MyBackyardToday</title>")
     expect(response.body).to include("Example theme fixture homepage")
     expect(response.body).to include("Rendered without a site")
     # The theme head component is a layout concern (#3368 D1/D3): this page has

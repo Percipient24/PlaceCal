@@ -16,7 +16,7 @@ class Components::Shared::Impressum < Components::Base
     else
       UI::Cluster(gap: :sm, justify: :between, align: :stretch) do
         span { copyright }
-        span do
+        span(class: 'hidden') do
           plain t('colophon.build')
           whitespace
           UI::Link(href: AppVersion.url, tone: :muted) { AppVersion.label(fallback: 'main') }
@@ -49,7 +49,7 @@ class Components::Shared::Impressum < Components::Base
   # "Powered by" row: PlaceCal logo linking to placecal.org, a divider, then the
   # GfSC logo linking to gfsc.community.
   def render_logo
-    UI::Cluster(gap: :sm, align: :center, class: 'mb-2') do
+    UI::Cluster(gap: :sm, align: :center, class: 'mb-4 italic') do
       span(class: 'leading-none') { plain t('colophon.powered_by') }
       # inline-flex + items-center so the img centers in the link's box; an
       # inline img otherwise baseline-sits, leaving descender space below.
@@ -58,7 +58,7 @@ class Components::Shared::Impressum < Components::Base
       link_to('https://placecal.org', aria_label: t('colophon.placecal_logo_alt'), class: 'inline-flex items-center [color:inherit]') do
         render_logo_image("home/icons/logo-#{@on_dark ? 'light' : 'dark'}.svg", t('colophon.placecal_logo_alt'))
       end
-      span(aria_hidden: 'true', class: 'leading-none') { '|' }
+      span(aria_hidden: 'true', class: 'leading-none not-italic') { '|' }
       link_to('https://gfsc.community', aria_label: t('colophon.gfsc_logo_alt'), class: 'inline-flex items-center [color:inherit]') do
         render_logo_image("gfsc-logo-#{@on_dark ? 'light' : 'dark'}.svg", t('colophon.gfsc_logo_alt'))
       end

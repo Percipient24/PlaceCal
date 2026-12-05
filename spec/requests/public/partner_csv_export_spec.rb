@@ -40,7 +40,7 @@ RSpec.describe "Partner events CSV export", type: :request do
 
     it "has the Canva Bulk Create header row" do
       expect(parsed_csv.headers).to eq(
-        ["Title", "Date", "Time", "Location", "Organiser", "More info", "Description"]
+        ["Title", "Date", "Time", "Location", "Organizer", "More info", "Description"]
       )
     end
 
@@ -50,8 +50,8 @@ RSpec.describe "Partner events CSV export", type: :request do
       expect(row["Date"]).to eq(upcoming_event.date_year)
       expect(row["Time"]).to eq(upcoming_event.time)
       expect(row["Location"]).to eq(upcoming_event.location)
-      expect(row["Organiser"]).to eq(partner.name)
-      expect(row["More info"]).to eq("https://placecal.org/events/#{upcoming_event.id}")
+      expect(row["Organizer"]).to eq(partner.name)
+      expect(row["More info"]).to eq("https://mybackyard.today/events/#{upcoming_event.id}")
     end
 
     it "unescapes iCal sequences and flattens the description to one line" do

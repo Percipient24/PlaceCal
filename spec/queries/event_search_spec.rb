@@ -30,7 +30,7 @@ RSpec.describe EventSearch do
 
     expect(search(place: "Riverside, Millbrook")).to eq([in_millbrook])
     expect(search(place: "riverside, greater millbrook")).to eq([in_millbrook])
-    expect { search(place: "Riverside, Oldtown") }.to raise_error(EventSearch::Error, /No PlaceCal area called Riverside, Oldtown/)
+    expect { search(place: "Riverside, Oldtown") }.to raise_error(EventSearch::Error, /No MyBackyardToday area called Riverside, Oldtown/)
   end
 
   it "narrows same-named places by the wider area in a fixed number of queries" do
@@ -92,6 +92,6 @@ RSpec.describe EventSearch do
     create(:event, summary: "Knitting", organiser: create(:partner, address: in_oldtown, tags: [tag]))
 
     expect(search(query: "YOGA", category: tag.name.upcase)).to eq([yoga])
-    expect { search(place: "Atlantis") }.to raise_error(EventSearch::Error, /No PlaceCal area called Atlantis/)
+    expect { search(place: "Atlantis") }.to raise_error(EventSearch::Error, /No MyBackyardToday area called Atlantis/)
   end
 end

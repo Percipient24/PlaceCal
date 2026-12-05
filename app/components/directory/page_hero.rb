@@ -79,7 +79,9 @@ class Components::Directory::PageHero < Components::Directory::Base
   end
 
   def render_subtitle
-    div(class: ['text-base leading-relaxed max-w-(--width-prose-md) mb-2',
+    # Links inherit the subtitle's text colour: base styles them var(--color-foreground),
+    # which is this band's background, so a link here would otherwise be invisible.
+    div(class: ['text-base leading-relaxed max-w-(--width-prose-md) mb-2 [&_a]:[color:inherit]',
                 @background_image_url ? 'bg-foreground/80 rounded-sm px-2 py-1.5 -mx-2' : 'opacity-80']) { @subtitle }
   end
 end

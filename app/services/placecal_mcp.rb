@@ -3,8 +3,8 @@
 # The MCP server at /mcp, letting AI assistants search PlaceCal's events.
 module PlacecalMcp
   INSTRUCTIONS = <<~TEXT.squish
-    PlaceCal lists events from community groups, libraries, community centres and charities,
-    organised by neighbourhood. Use search_events with a place name (neighbourhood, district,
+    MyBackyardToday lists events from community groups, libraries, community centers and charities,
+    organized by neighborhood. Use search_events with a place name (neighborhood, district,
     county or region) or a ZIP code to answer questions like "what's on near me this week".
     Link people to each event's url for full details.
   TEXT
@@ -18,7 +18,7 @@ module PlacecalMcp
 
   def self.transport
     @transport ||= MCP::Server::Transports::StreamableHTTPTransport.new(
-      MCP::Server.new(name: 'placecal', title: 'PlaceCal', instructions: INSTRUCTIONS, tools: [SearchEventsTool]),
+      MCP::Server.new(name: 'placecal', title: 'MyBackyardToday', instructions: INSTRUCTIONS, tools: [SearchEventsTool]),
       stateless: true,
       enable_json_response: true,
       serve_subscriptions_listen: false,

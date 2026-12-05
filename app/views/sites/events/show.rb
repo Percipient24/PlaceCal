@@ -14,23 +14,23 @@ class Views::Sites::Events::Show < Views::Base
   theme_scope :event_details,
               parts: {
                 root: 'Everything under the event\'s details row on its page.',
-                description: 'The event\'s description, as its organiser wrote it (paragraphs, lists, headings).',
+                description: 'The event\'s description, as its organizer wrote it (paragraphs, lists, headings).',
                 links: 'The buttons under the description: booking tickets, the event\'s webpage and a join link for streams. Only when the event has them.',
                 columns: 'The description and links beside the event\'s image, like the partner page. Only when the event has an image.',
                 aside: 'The column beside the description, holding the event\'s image. Only when the event has an image.',
                 image: 'The box holding the event\'s image, the same as a partner page\'s. Only when the event has one.',
-                info: 'The group of headed sections below the description: on core themes online, location and contact, and on others contact, address, organiser and venue.',
-                contact: 'The organiser\'s contact section. Its heading only when the event has an organiser.',
-                contact_name: 'The organiser\'s name, linked, heading the contact details. Not on core themes.',
+                info: 'The group of headed sections below the description: on core themes online, location and contact, and on others contact, address, organizer and venue.',
+                contact: 'The organizer\'s contact section. Its heading only when the event has an organizer.',
+                contact_name: 'The organizer\'s name, linked, heading the contact details. Not on core themes.',
                 address: 'The event\'s address section.',
                 online: 'On core themes, the Online section: which service the event is on and how to join.',
                 online_service: 'The video icon and the service the event is on.',
                 online_note: 'For a link to a page rather than the meeting itself, that the joining details are on that page.',
-                organiser: 'The organiser section, linking to their page. Not on core themes, which name the organiser above the address.',
-                organiser_name: 'On core themes, "By" and the organiser\'s name, linked, at the top of the address section.',
-                venue: 'The venue section, when the venue is a different partner from the organiser. On core themes, the venue\'s name above the address instead.',
+                organiser: 'The organizer section, linking to their page. Not on core themes, which name the organizer above the address.',
+                organiser_name: 'On core themes, "By" and the organizer\'s name, linked, at the top of the address section.',
+                venue: 'The venue section, when the venue is a different partner from the organizer. On core themes, the venue\'s name above the address instead.',
                 section_body: 'The text under each section\'s heading.',
-                more: 'The "More from" list of the organiser\'s other events. Only when the organiser has other upcoming events.'
+                more: 'The "More from" list of the organizer\'s other events. Only when the organizer has other upcoming events.'
               },
               tokens: %i[--text-sm --leading-normal --color-foreground --color-primary --color-rules --radius-card]
 
@@ -46,7 +46,7 @@ class Views::Sites::Events::Show < Views::Base
     # so they stop eating crawl budget and diluting the indexed site.
     content_for(:robots) { 'noindex' } if event.past?
     content_for(:image) { event_og_image_url(event) }
-    content_for(:image_alt) { t('og_image.alt.event', name: event.summary, site: site&.name || 'PlaceCal') }
+    content_for(:image_alt) { t('og_image.alt.event', name: event.summary, site: site&.name || 'MyBackyardToday') }
     content_for(:description) { meta_description }
     content_for(:json_ld) { safe(event.to_json_ld(base_url: ::Site.permalink_base_url_for(site), organiser_base_url:).to_json) }
 
@@ -274,8 +274,8 @@ class Views::Sites::Events::Show < Views::Base
     UI::Card(variant: :panel, padding: :sm) do
       sidebar_heading(t('directory.sidebar.share_subscribe'))
       div do
-        UI::Link(href: "https://placecal.org/events/#{event.id}", variant: :quiet, font: :code) do
-          plain "placecal.org/events/#{event.id}"
+        UI::Link(href: "https://mybackyard.today/events/#{event.id}", variant: :quiet, font: :code) do
+          plain "mybackyard.today/events/#{event.id}"
         end
       end
       div(class: 'mt-3') do
@@ -522,8 +522,8 @@ class Views::Sites::Events::Show < Views::Base
     links = [[t('events.show.add_to_calendar'), event_url(event, protocol: :webcal, format: :ics)]]
     contact = event.calendar&.contact_information
     if contact
-      subject = t('events.show.problem_subject', url: "http://placecal.org#{event_path(event)}")
-      links << [t('events.show.report_problem'), "mailto:#{contact[0]}?subject=#{ERB::Util.url_encode(subject)}&cc=support%40placecal.org"]
+      subject = t('events.show.problem_subject', url: "http://mybackyard.today#{event_path(event)}")
+      links << [t('events.show.report_problem'), "mailto:#{contact[0]}?subject=#{ERB::Util.url_encode(subject)}&cc=thescottsvillecollective%40gmail.com"]
     end
     links << [t('components.meta.permalink'), permalink]
   end
@@ -540,8 +540,8 @@ class Views::Sites::Events::Show < Views::Base
             mail_to contact[0],
                     t('events.show.problem_link'),
                     subject: t('events.show.problem_subject',
-                               url: "http://placecal.org#{event_path(event)}"),
-                    cc: 'support@placecal.org',
+                               url: "http://mybackyard.today#{event_path(event)}"),
+                    cc: 'thescottsvillecollective@gmail.com',
                     class: Sites::Meta::LINK
           end
         end

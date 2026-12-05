@@ -65,8 +65,8 @@ RSpec.describe "Join marketing site", type: :request do
           "sustainability" => "http://lvh.me/sustainability",
           "mcp" => "http://lvh.me/mcp",
           "directory" => "http://lvh.me",
-          "source_code" => "https://github.com/geeksforsocialchange/PlaceCal",
-          "handbook" => "https://handbook.placecal.org/reference/supported-calendar-sources/"
+          "source_code" => "https://github.com/Percipient24/PlaceCal",
+          "handbook" => "https://handbook.mybackyard.today/reference/supported-calendar-sources/"
         }
         I18n.t("join.features.groups").select { |group| group[:link] }.each do |group|
           link = page.at_css("section##{group[:key]} a")
@@ -106,7 +106,7 @@ RSpec.describe "Join marketing site", type: :request do
 
     it "uses the marketing title on the homepage, not the directory branding" do
       get "http://join.lvh.me/"
-      expect(response.body).to include("<title>#{I18n.t('join.home.title')} | PlaceCal</title>")
+      expect(response.body).to include("<title>#{I18n.t('join.home.title')} | MyBackyardToday</title>")
     end
 
     it "serves a crawlable robots.txt" do

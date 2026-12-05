@@ -23,7 +23,7 @@ class Views::Admin::Partners::FormTabPreview < Views::Admin::Base
   def render_browser_mockup(partner)
     div(class: 'mockup-browser bg-base-300 border border-base-300 max-w-4xl') do
       div(class: 'mockup-browser-toolbar') do
-        div(class: 'input text-sm') { "placecal.org/partners/#{partner.slug}" }
+        div(class: 'input text-sm') { "mybackyard.today/partners/#{partner.slug}" }
       end
       div(class: 'bg-base-100') do
         render_partner_header(partner)

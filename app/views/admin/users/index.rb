@@ -25,7 +25,7 @@ class Views::Admin::Users::Index < Views::Admin::Base
       secondary_filters: [
         { type: :radio, column: 'is_site_admin', label: 'Site Admin',
           options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }] },
-        { type: :radio, column: 'has_neighbourhoods', label: 'Neighbourhood Admin',
+        { type: :radio, column: 'has_neighbourhoods', label: 'Neighborhood Admin',
           options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }] },
         { type: :radio, column: 'has_partners', label: 'Partner Admin',
           options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No' }] }

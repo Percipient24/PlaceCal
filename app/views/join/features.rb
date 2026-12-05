@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Views::Join::Features < Views::Join::Base
-  ISSUES_URL = 'https://github.com/geeksforsocialchange/PlaceCal/issues'
+  ISSUES_URL = 'https://github.com/Percipient24/PlaceCal/issues'
 
   def view_template
     content_for(:title) { t('join.features.title') }

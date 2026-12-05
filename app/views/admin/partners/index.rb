@@ -12,7 +12,7 @@ class Views::Admin::Partners::Index < Views::Admin::Base
       title: 'Partners',
       model: :partners,
       column_titles: [
-        'Partner', 'Neighbourhood', 'Partnerships',
+        'Partner', 'Neighborhood', 'Partnerships',
         icon_column_header(:calendar, 'Calendars'),
         icon_column_header(:users, 'Admins'),
         icon_column_header(:tag, 'Categories'),

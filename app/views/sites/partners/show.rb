@@ -94,7 +94,7 @@ class Views::Sites::Partners::Show < Views::Base
     content_for(:title) { title_with_place }
     content_for(:canonical) { permalink }
     content_for(:image) { partner_og_image_url(partner) }
-    content_for(:image_alt) { t('og_image.alt.partner', name: partner.name, site: site&.name || 'PlaceCal') }
+    content_for(:image_alt) { t('og_image.alt.partner', name: partner.name, site: site&.name || 'MyBackyardToday') }
     description = meta_description
     content_for(:description) { description } if description.present?
     content_for(:json_ld) { safe(partner.to_json_ld(base_url: ::Site.permalink_base_url_for(site)).to_json) }

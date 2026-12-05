@@ -17,7 +17,7 @@ module CalendarImporter::Parsers
     NAME = ''
     # The source's page under HANDBOOK_SOURCES_URL
     HANDBOOK_PAGE = nil
-    HANDBOOK_SOURCES_URL = 'https://handbook.placecal.org/reference/supported-calendar-sources'
+    HANDBOOK_SOURCES_URL = 'https://handbook.mybackyard.today/reference/supported-calendar-sources'
     KEY = ''
 
     # Upstream hiccups (timeout, rate limit, server errors) worth retrying with backoff

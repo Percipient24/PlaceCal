@@ -1,8 +1,10 @@
-As a disclaimer ... The Scottsville Collective still needs to update this policy, which is in place from the original open source project (Geeks for Social Change / PlaceCal). The spirit of our policy will be similar, but the details will be different.
+MyBackyardToday is still being built, and The Scottsville Collective is still looking for a lawyer to advise us on what all needs to go into this policy.
+
+For now, we borrow from the original open source project (Geeks for Social Change / PlaceCal). The spirit of our eventual policy will be similar, but the details will be different.
 
 ## Acceptance of Terms of Use Agreement
 
-By using the PlaceCal website or by signing up for an account with PlaceCal (the "Service"), you agree to be bound by these Terms of Use and our Privacy Policy, which is incorporated by reference into this Agreement (the "Agreement"). If you do not accept and agree to be bound by all of the terms of this Agreement, please do not use the Service.
+By using the MyBackyardToday website or by signing up for an account with MyBackyardToday (the "Service"), you agree to be bound by these Terms of Use and our Privacy Policy, which is incorporated by reference into this Agreement (the "Agreement"). If you do not accept and agree to be bound by all of the terms of this Agreement, please do not use the Service.
 
 If we update the "Agreement" for any reason, we will post the updated version on our website. We will also notify registered users via email. If you continue to use the Service after the changes become effective, then you agree to the revised Agreement.
 
@@ -11,24 +13,24 @@ If we update the "Agreement" for any reason, we will post the updated version on
 You are not authorized to create an account or use the Service unless all of the following are true:
 
 - you are at least 18 years of age, or the age of majority in your country
-- you can form a binding contract with PlaceCal
+- you can form a binding contract with MyBackyardToday
 - you will comply with this Agreement and all applicable local, national and international laws, rules and regulations
 
-PlaceCal may terminate your account and use of the Service at any time without notice if it believes that you have violated this Agreement.
+MyBackyardToday may terminate your account and use of the Service at any time without notice if it believes that you have violated this Agreement.
 
 ## Safety
 
-PlaceCal is not responsible for the conduct of any member on or off of the Service. You agree to use caution in all interactions with other members, especially if you decide to communicate off the Service or meet in person, such as attending an event.
+MyBackyardToday is not responsible for the conduct of any member on or off of the Service. You agree to use caution in all interactions with other members, especially if you decide to communicate off the Service or meet in person, such as attending an event.
 
-**You are solely responsible for your interactions with organisations and events. You understand that PlaceCal does not conduct background checks on users or otherwise inquire into the background of users. PlaceCal makes no representations or warranties as to the content or safety of events and organisations listed on its service.**
+**You are solely responsible for your interactions with organizations and events. You understand that MyBackyardToday does not conduct background checks on users or otherwise inquire into the background of users. MyBackyardToday makes no representations or warranties as to the content or safety of events and organizations listed on its service.**
 
 ## Community Rules
 
-**PlaceCal is dedicated to providing an inclusive, kind, welcoming, and harassment-free experience for everyone using the platform or going to events listed on it. We do not tolerate harassment of partners or site users in any form.**
+**MyBackyardToday is dedicated to providing an inclusive, kind, welcoming, and harassment-free experience for everyone using the platform or going to events listed on it. We do not tolerate harassment of partners or site users in any form.**
 
-These community rules apply both to the PlaceCal platform and our adjacent platforms, including our Discord, emails and direct messages, both online and off. Anyone who violates the community rules may be sanctioned or expelled from these spaces at the discretion of the administrators.
+These community rules apply both to the MyBackyardToday platform and our adjacent platforms, including our Discord, emails and direct messages, both online and off. Anyone who violates the community rules may be sanctioned or expelled from these spaces at the discretion of the administrators.
 
-Prohibited topics for events on our platform, partner descriptions, and communication with the PlaceCal team include:
+Prohibited topics for events on our platform, partner descriptions, and communication with the MyBackyardToday team include:
 
 - Offensive comments related to gender, gender identity and expression, sexual orientation, disability, mental illness, neuro(a)typicality, physical appearance, body size, race, immigration status, religion, or other identity marker. This includes anti-Indigenous/Nativeness and anti-Blackness.
 - Unwelcome comments regarding a person's lifestyle choices and practices, including those related to food, health, parenting, drugs, and employment.
@@ -40,7 +42,7 @@ Prohibited topics for events on our platform, partner descriptions, and communic
 - Publication of non-harassing private information and communication.
 - Jokes that resemble the above, such as "hipster racism", still count as harassment even if meant satirically or ironically.
 
-Although PlaceCal reserves the right to review and remove Content that violates this Agreement, such Content is the sole responsibility of the user who posts it, and PlaceCal cannot guarantee that all Content will comply with this Agreement. If you see Content on the Service that violates this Agreement, please report it by contacting us at [support@placecal.org](mailto:support@placecal.org).
+Although MyBackyardToday reserves the right to review and remove Content that violates this Agreement, such Content is the sole responsibility of the user who posts it, and MyBackyardToday cannot guarantee that all Content will comply with this Agreement. If you see Content on the Service that violates this Agreement, please report it by contacting us at [thescottsvillecollective@gmail.com](mailto:thescottsvillecollective@gmail.com).
 
 ## Warranty Disclaimers; Limitation of Liability
 
@@ -52,4 +54,4 @@ Some jurisdictions do not allow the exclusion or limitation of certain damages, 
 
 ## Entire Agreement
 
-This Agreement, which includes the [Privacy Policy](/privacy), contains the entire agreement between you and PlaceCal regarding the use of the Service. If any provision of this Agreement is held invalid, the remainder of this Agreement shall continue in full force and effect. The failure of The Company to exercise or enforce any right or provision of this Agreement shall not constitute a waiver of such right or provision.
+This Agreement, which includes the [Privacy Policy](/privacy), contains the entire agreement between you and MyBackyardToday regarding the use of the Service. If any provision of this Agreement is held invalid, the remainder of this Agreement shall continue in full force and effect. The failure of The Company to exercise or enforce any right or provision of this Agreement shall not constitute a waiver of such right or provision.

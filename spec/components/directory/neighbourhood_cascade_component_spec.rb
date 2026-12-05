@@ -32,7 +32,7 @@ RSpec.describe Components::Directory::NeighbourhoodCascade, type: :component do
 
     # Same UI::Select widget — a hidden select plus a styled trigger button.
     expect(page).to have_css("[data-controller='custom-select'] select[name='neighbourhood']")
-    expect(page).to have_text("All neighbourhoods")
+    expect(page).to have_text("All neighborhoods")
     expect(page).to have_text("Northvale (3)")
   end
 

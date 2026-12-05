@@ -22,25 +22,25 @@ en:
 
   site:
     # <title> for the nationwide directory, which has no Site record to name
-    title_default: "PlaceCal | The Community Calendar"
+    title_default: "MyBackyardToday | The Community Calendar"
 
   colophon:
-    year: "© 2019-%{year}"
+    year: "© 2019-%{year} GFSC Community Interest Company | © %{year}"
     copyright: "The Scottsville Collective"
     company: "(pending 501(c)(3) non-profit organization)"
     address: "(we should really get a PO Box)"
     build: "Build:"
-    powered_by: "Powered by"
+    powered_by: "powered by"
     placecal_logo_alt: "PlaceCal"
     gfsc_logo_alt: "Geeks for Social Change"
 
   contact:
-    email: "support@placecal.org"
+    email: "thescottsvillecollective@gmail.com"
 
   mailers:
     greeting: "Hello"
     greeting_with_name: "Hello %{name}"
-    sign_off: "- The PlaceCal Team"
+    sign_off: "- The MyBackyardToday Team"
     email_changed:
       changing: "We're contacting you to notify you that your email is being changed to %{email}."
       changed: "We're contacting you to notify you that your email has been changed to %{email}."
@@ -52,21 +52,21 @@ en:
       ignore: "If you didn't request this, please ignore this email."
       unchanged: "Your password won't change until you access the link above and create a new one."
     invitation_instructions:
-      intro: "You've been invited to join PlaceCal! You can accept this invite by clicking the link below."
-      intro_text: "You've been invited to join PlaceCal! You can accept this invite by copying the link below into your browser."
-      link: "Join PlaceCal"
+      intro: "You've been invited to join MyBackyardToday! You can accept this invite by clicking the link below."
+      intro_text: "You've been invited to join MyBackyardToday! You can accept this invite by copying the link below into your browser."
+      link: "Join MyBackyardToday"
       ignore: "If you don't want to accept the invitation, please ignore this email."
       not_created: "Your account won't be created until you access the link above and set your password."
-      terms_html: "By accepting the invitation and finalising your PlaceCal account you hereby agree to the PlaceCal %{terms_link}."
+      terms_html: "By accepting the invitation and finalizing your MyBackyardToday account you hereby agree to the MyBackyardToday %{terms_link}."
       terms_link: "Terms of Use"
-      terms_text: "By accepting the invitation and finalising your PlaceCal account you hereby agree to the PlaceCal 'Terms of Use' policy as laid out here: %{url}."
+      terms_text: "By accepting the invitation and finalizing your MyBackyardToday account you hereby agree to the MyBackyardToday 'Terms of Use' policy as laid out here: %{url}."
     moderation:
       hidden_message:
-        subject: "Your partner has been hidden from PlaceCal"
-        hidden: "Your partner (%{name}, id: %{id}) has been hidden from PlaceCal for the following reasons:"
-        support_html: "Once you have fixed this issue get in touch with %{support} so that we can make you public again. If you feel this was in error, or that this action is unreasonable, you can raise a support ticket with PlaceCal here: %{support}."
+        subject: "Your partner has been hidden from MyBackyardToday"
+        hidden: "Your partner (%{name}, id: %{id}) has been hidden from MyBackyardToday for the following reasons:"
+        support_html: "Once you have fixed this issue get in touch with %{support} so that we can make you public again. If you feel this was in error, or that this action is unreasonable, you can raise a support ticket with MyBackyardToday here: %{support}."
       hidden_staff_alert:
-        subject: "A partner has been hidden from PlaceCal"
+        subject: "A partner has been hidden from MyBackyardToday"
         intro: "A partner (%{name}, id: %{id}) has been hidden by an admin user (%{moderator_email}, id: %{moderator_id}). Below is a copy of the email sent to that partner's admins, with the reason given for taking this action."
 
   join_mailer:
@@ -83,7 +83,7 @@ en:
       label: "Map"
       place: "Map of %{name}"
       places: "Map of the places listed on this page"
-      directory: "Map of PlaceCal partners"
+      directory: "Map of MyBackyardToday partners"
       zoom_in: "Zoom in"
       zoom_out: "Zoom out"
       cluster:
@@ -113,7 +113,7 @@ en:
       or_email: "Or send an email to"
       email: "Email"
     hero_section:
-      default_title: "PlaceCal is a community events calendar where you can find out everything that's happening, all in one place."
+      default_title: "MyBackyardToday is a community events calendar where you can find out everything that's happening, all in one place."
       image_credit: "Image credit: %{credit}"
     details:
       open: "Open to read more"
@@ -163,16 +163,16 @@ en:
 
   footer:
     # Alt text for the PlaceCal logo in the footer of sites without their own
-    logo_alt: "PlaceCal"
+    logo_alt: "MyBackyardToday"
     site_navigation: "Site Navigation"
-    site_enquiries: "%{site} Enquiries"
-    general_enquiries: "General Enquiries"
+    site_enquiries: "%{site} Inquiries"
+    general_enquiries: "General Inquiries"
     get_in_touch: "Get in touch!"
     # Abbreviated labels before a phone number and an email address
     phone_label: "T:"
     email_label: "E:"
-    site_supporters: " PlaceCal %{site} Supporters"
-    global_supporters: "PlaceCal Supporters"
+    site_supporters: " MyBackyardToday %{site} Supporters"
+    global_supporters: "MyBackyardToday Supporters"
     build: "Build: "
 
   # Labels for the partner and event listing filters on a site (the nationwide
@@ -181,7 +181,7 @@ en:
   filters:
     filter_by: "Filter by:"
     category: "Category"
-    neighbourhood: "Neighbourhood"
+    neighbourhood: "Neighborhood"
     reset: "Reset filters"
     # The short button beside a single active filter
     reset_button: "Reset"
@@ -256,12 +256,12 @@ en:
       title: "Public Wifi"
       empty_message: "Information about getting public wifi coming soon."
     getting_help:
-      title: "PlaceCal Support"
-      description: "You can find out more about how PlaceCal works in our handbook."
+      title: "MyBackyardToday Support"
+      description: "You can find out more about how MyBackyardToday works in our handbook."
       link: "Handbook"
     adding_events:
       title: "Adding Your Events"
-      description: "Want to add your organisation's events? Something on we should know about?"
+      description: "Want to add your organization's events? Something on we should know about?"
 
   # ===========================================================================
   # DIRECTORY (public placecal.org)
@@ -293,10 +293,10 @@ en:
       clear: "Clear"
       category: "Category"
       partnership: "Partnership"
-      neighbourhood: "Neighbourhood"
+      neighbourhood: "Neighborhood"
       all_categories: "All categories"
       all_partnerships: "All partnerships"
-      all_neighbourhoods: "All neighbourhoods"
+      all_neighbourhoods: "All neighborhoods"
       all_of: "All of %{name}"
     map_coming_soon: "Map coming soon"
     hero:
@@ -306,20 +306,20 @@ en:
     event_row:
       online: "Online"
     home:
-      description: "Find community groups, venues and events near you. PlaceCal aggregates thousands of events from hundreds of local organisations near you."
+      description: "Find community groups, venues and events near you. MyBackyardToday aggregates thousands of events from hundreds of local organizations near you."
       hero_title: "Find community groups, venues and events near you."
-      hero_subtitle: "PlaceCal aggregates thousands of events and activities from hundreds of local community organisations in your area. This is the directory for all of it — search by place, by interest, or browse the map."
+      hero_subtitle: "MyBackyardToday aggregates thousands of events and activities from hundreds of local community organizations in your area. This is the directory for all of it — search by place, by interest, or browse the map."
       stats:
         # Partner/Partnership/Neighbourhood labels come from model_name.human;
         # only the non-model "this month" label lives here.
         events: "Events this month"
       partnerships:
         kicker: "Partnerships"
-        heading: "Community hubs running on PlaceCal"
+        heading: "Community hubs running on MyBackyardToday"
         see_all: "See all partnerships"
       activity:
         kicker: "Activity"
-        heading: "Recently joined PlaceCal"
+        heading: "Recently joined MyBackyardToday"
         browse_all: "Browse all partners"
       events:
         kicker: "Tonight & this week"
@@ -327,17 +327,17 @@ en:
         filter_by_place: "Filter events by place"
       cta:
         what_is:
-          heading: "What is PlaceCal?"
-          body: "PlaceCal is an online calendar which lists events and activities by and for members of local communities, curated around interests and locality."
+          heading: "What is MyBackyardToday?"
+          body: "MyBackyardToday is an online calendar which lists events and activities by and for members of local communities, curated around interests and locality."
           link: "Our story"
         run:
-          heading: "Run PlaceCal in your community"
-          body: "Setting up a PlaceCal means a dedicated website for your community, connected to the directory. We work with you on the ground to build partnerships with local venues and organisers."
+          heading: "Run MyBackyardToday in your community"
+          body: "Setting up a MyBackyardToday means a dedicated website for your community, connected to the directory. We work with you on the ground to build partnerships with local venues and organizers."
           link: "Get in touch"
     events:
       index:
-        description: "Discover %{count} upcoming events and activities from community organisations in your area on PlaceCal."
-        hero_title: "Events on PlaceCal"
+        description: "Discover %{count} upcoming events and activities from community organizations in your area on MyBackyardToday."
+        hero_title: "Events on MyBackyardToday"
         hero_subtitle: "A nationwide event feed is a lot. Narrow down by place, interest, or partnership to see what's coming up near you."
         kicker: "%{count} upcoming events near you"
         search_placeholder: "Event name or keyword…"
@@ -364,46 +364,47 @@ en:
         address: "Address"
         more_from: "More from %{name}"
         information: "Event information"
-        organised_by: "Organised by"
+        organised_by: "Organized by"
     pages:
       mcp:
         heading: "For AI assistants"
         hero_title: "Ask your AI assistant what's happening near you"
-        hero_lede: "PlaceCal has an MCP server. Connect it to an AI assistant like ChatGPT or Claude and it can search our local community events and link you to them."
+        hero_lede: "MyBackyardToday has an MCP server. Connect it to an AI assistant like ChatGPT or Claude and it can search our local community events and link you to them."
         address_label: "Server address"
         copy: "Copy"
         copied: "Copied"
         copy_failed: "Couldn't copy"
       privacy:
-        title: "PlaceCal Privacy Policy"
+        title: "MyBackyardToday Privacy Policy"
         breadcrumb: "Privacy"
         document_title: "Privacy Policy"
-        description: "How PlaceCal collects, uses and looks after personal information, and the choices you have about it."
+        description: "How MyBackyardToday collects, uses and looks after personal information, and the choices you have about it."
       terms_of_use:
-        title: "PlaceCal Terms of Use"
+        title: "MyBackyardToday Terms of Use"
         breadcrumb: "Terms"
         document_title: "Terms of Use"
-        description: "The terms for using PlaceCal, and the community rules for events, partner listings and talking with the PlaceCal team."
+        description: "The terms for using MyBackyardToday, and the community rules for events, partner listings and talking with the MyBackyardToday team."
       sustainability:
-        title: "PlaceCal's climate impact"
+        title: "MyBackyardToday's climate impact"
         breadcrumb: "Sustainability"
         document_title: "Sustainability"
-        description: "How PlaceCal measures and cuts its climate impact, from where it's hosted to how much each page weighs."
+        description: "How MyBackyardToday measures and cuts its climate impact, from where it's hosted to how much each page weighs."
       accessibility:
         title: "Accessibility statement"
         breadcrumb: "Accessibility"
         document_title: "Accessibility statement"
-        description: "How accessible the PlaceCal websites are, what we know doesn't work yet, and how to tell us about a problem."
+        description: "How accessible the MyBackyardToday websites are, what we know doesn't work yet, and how to tell us about a problem."
       our_story:
         heading: "Our story"
-        hero_title: "We set out to tackle loneliness in neighbourhoods."
-        hero_lede: "PlaceCal grew out of years of work with age-friendly partnerships in Manchester. It started with listening, not building."
+        hero_title: "We’re working to bring our Scottsville, NY community together."
+        hero_lede: "MyBackyardToday grew out of The Scottsville Collective. Our mission is to share knowledge, resources, and calendars - meeting people where they are, then getting us all to meet together!"
+        hero_lede_html: "MyBackyardToday grew out of %{collective_link}. Our mission is to share knowledge, resources, and calendars - meeting people where they are, then getting us all to meet together!"
         start:
-          eyebrow: "How we began"
-          heading: "We started by listening"
-          body:
-            - "We spoke to over 6,000 people across Manchester and divested more than £200,000 in funds directly to community groups. We kept working with the age-friendly partnerships in Hulme and Moss Side, the pilot area where we are based, to find out why so many people felt cut off from their own neighbourhood."
-            - "Social isolation is a major issue in the UK, where it is estimated that around two million older people experience loneliness. Studies show it is as bad for your health as smoking. Yet despite huge investment by councils and health providers in event listings, asset maps and directories, no one could reliably find out what was actually happening nearby."
+          eyebrow: "How it all began"
+          heading: "This is still really new!"
+          body_html:
+            - "Our first meeting was October 14, 2026. Since then we've set to work chatting with the people who run events in Scottsville, looking for common ground, and collecting contacts to form a volunteer network. One problem we identified was the lack of a centralized calendar."
+            - "With a little bit of research Joe Pietruch (our Technology Officer) stumbled upon %{placecal_link} : an open-source software project created by the %{gfsc_link} group out of the UK. A little bit of elbow grease (and a few %{mistral_link} tokens) got it working for Scottsville, NY!"
         stats:
           - value: "6,000+"
             label: "Conversations"
@@ -412,56 +413,56 @@ en:
           - value: "2 million"
             label: "Isolated older people"
         quote:
-          text: "“There’s nothing to do in my neighbourhood.”"
-          caption: "The same sentence, in communities up and down the country. That isolation erodes community resilience, and it was the finding that set everything else in motion."
+          text: "“I would have attended... if I knew it was happening!”"
+          caption: "That same sentence was heard so many times ... after the event had already passed. We can do better. We have the technology!"
         problems:
-          eyebrow: "What we learned"
+          eyebrow: "Talking with the community"
           heading: "We found three big problems"
           people:
-            kicker: "People"
-            title: "People weren’t working together"
-            image_alt: "Different institutions each building their own systems"
-            body: "Every large institution was building its own community-information website, with different organisations gathering exactly the same data. This top-down approach was inefficient, missed whole swathes of small groups, and produced duplicate, low-quality listings rather than one really good one."
+            kicker: "Coordination"
+            title: "People weren’t working together."
+            image_alt: "Different organizations each building their own systems"
+            body: "Every large organization was building its own community-information website, with different organizations gathering exactly the same data. This top-down approach was inefficient, missed whole swathes of small groups, and produced duplicate, spread-out listings rather than a central place for everyone."
           software:
             kicker: "Software"
-            title: "The existing software wasn’t working"
-            image_alt: "An older person struggling to keep listings updated"
-            body: "Community-information sites were either maintained on a group’s behalf by institutional staff, or required the groups themselves to log in and keep events updated. So groups re-entered the same information on site after site, on top of Facebook, Twitter and Instagram, for an ever-increasing workload and a tiny amount of publicity."
+            title: "The existing software wasn’t working."
+            image_alt: "A pile of various digital devices"
+            body: "The algorithm hides my posts. There are too many ads. I don’t have an account. MyBackyardToday will always be free to visit; with no accounts, no ads, and no trackers."
           skills:
-            kicker: "Skills"
-            title: "Tech skills were very low"
-            image_alt: "A person unsure how to publish online"
-            body: "Digital exclusion hits community groups hardest, particularly in deprived areas. Many groups had never published anything online at all, relying entirely on word of mouth, and missing out on connecting with new and enthusiastic participants. Staff at large institutions often felt just as left behind."
+            kicker: "Access"
+            title: "Not everyone does tech."
+            image_alt: "Folks unhappy about using phones or computers"
+            body: "While this website is great, it doesn’t reach folks who can’t, won’t or don’t visit. As we continue to work on this system, we’ll find ways to distribute information about our events especially to those who cannot access it here."
         turning:
-          heading: "We needed to fix all of these together to have any impact."
-          body: "That meant building a single package of software and training, with shared ownership, so that everyone could work together to build stronger communities."
+          heading: "We have a head start, thanks to Geeks for Social Change."
+          body: "The PlaceCal software they wrote, which powers MyBackyardToday, is helping us move quickly and bring our communities that much closer."
           logo_alt: "PlaceCal"
         solutions:
-          eyebrow: "What we built"
-          heading: "One package, owned together"
+          eyebrow: "What PlaceCal Gives Us"
+          heading: "Our own central events calendar"
           ownership:
             kicker: "Ownership"
-            title: "Collective, not-for-profit ownership"
-            image_alt: "Councils, organisers and residents around a shared map pin"
-            body: "To be sustainable, everything is owned and managed directly by the institutions and community groups using it. PlaceCal supports the work already being done in neighbourhoods by partnerships of councils, community organisers and public-health services."
+            title: "Local, nonprofit ownership"
+            image_alt: "Councils, organizers and residents around a shared map pin"
+            body: "To be sustainable, everything is owned and managed directly by the same organizations and community groups using it. MyBackyardToday supports the work already being done in our neighborhoods by partnerships of councils, volunteers, hobbyists, and community organizers."
           technology:
             kicker: "Technology"
-            title: "Software built on existing tools"
+            title: "Keep your calendar, but share it with everyone!"
             image_alt: "Calendars and tools feeding into one place"
-            body: "PlaceCal builds on the tools groups already use, like Google Calendar, Outlook 365 and Facebook. Those listings are converted into super-simple, highly accessible and constantly-updated calendars for each neighbourhood, community group and venue."
+            body: "Oranizations keep using their existing calendar tools, like Google Calendar, Outlook 365 and Meetup. Those listings are gathered and converted into super-simple, highly accessible and constantly-updated events calendars for each neighborhood, community group and venue."
           people:
             kicker: "People"
-            title: "A training programme that includes everyone"
+            title: "A training program that includes everyone"
             image_alt: "A training session bringing everyone along"
-            body: "Our education programme walks institutions and community groups alike through the process of publishing and updating their information, so no one is left behind by the technology."
+            body: "Our education program walks organizations, volunteers, and community groups alike through the process of publishing and updating their information, so no one is left behind by the technology."
         cta:
-          heading: "Set up PlaceCal in your community"
+          heading: "Want to set up MyBackyardToday for your community organization?"
           button: "Get in touch"
     partners:
       index:
-        description: "Browse %{count} community partners in your area on PlaceCal. Search by name, category, partnership or neighbourhood."
-        hero_title: "All partners on PlaceCal"
-        hero_subtitle: "Every community group, venue, library and organisation publishing their events on PlaceCal."
+        description: "Browse %{count} community partners in your area on MyBackyardToday. Search by name, category, partnership or neighborhood."
+        hero_title: "All partners on MyBackyardToday"
+        hero_subtitle: "Every community group, venue, library and organization publishing their events on MyBackyardToday."
         kicker: "%{count} partners across %{partnerships} partnerships"
         results:
           filtered: "Showing %{shown} of %{total} partners"
@@ -482,17 +483,17 @@ en:
         serves: "Serves %{area}."
     partnerships:
       index:
-        hero_title: "Partnerships on PlaceCal"
-        hero_subtitle: "Discover local partnerships in your area bringing communities together through PlaceCal. Each partnership runs its own calendar site, connecting the groups, events and services in their area."
+        hero_title: "Partnerships on MyBackyardToday"
+        hero_subtitle: "Discover local partnerships in your area bringing communities together through MyBackyardToday. Each partnership runs its own calendar site, connecting the groups, events and services in their area."
         hero_kicker: "%{count} partnerships serving %{partners} partners"
         search_placeholder: "Search partnerships…"
         search_button: "Search"
         empty: "No partnerships found."
         clear_search: "Clear search"
-        description: "Explore %{count} partnerships serving %{partners} partners on PlaceCal."
+        description: "Explore %{count} partnerships serving %{partners} partners on MyBackyardToday."
       show:
         kicker: "Partnership"
-        description: "%{name}, a PlaceCal partnership bringing together community partners and events."
+        description: "%{name}, a MyBackyardToday partnership bringing together community partners and events."
         visit: "Visit %{url}"
         partners_heading: "Partners in this partnership"
         see_all_partners: "See all %{count} partners"
@@ -515,7 +516,7 @@ en:
       partnerships:
         one: "%{count} partnership"
         other: "%{count} partnerships"
-      partnerships_description: "You can find %{name} on these local PlaceCal sites:"
+      partnerships_description: "You can find %{name} on these local MyBackyardToday sites:"
       opening_times: "Opening times"
       categories: "Categories"
       share_subscribe: "Share & subscribe"
@@ -547,12 +548,12 @@ en:
         vimeo: "Vimeo"
     join:
       hero:
-        kicker: "Join PlaceCal"
+        kicker: "Join MyBackyardToday"
         title: "Get in touch"
-        subtitle: "Want PlaceCal for your community, group, or area? Contact us to discuss how you can join our not-for-profit and collectively owned community calendar."
+        subtitle: "Want MyBackyardToday for your community, group, or area? Contact us to discuss how you can join our nonprofit and collectively owned community calendar."
         breadcrumb: "Get in touch"
       flash:
-        success: "Thank you for your interest in PlaceCal. We'll be in touch with you shortly."
+        success: "Thank you for your interest in MyBackyardToday. We'll be in touch with you shortly."
         error: "Please fill out the required fields below."
     footer:
       tagline: "An open, community-run directory of local events and services near you."
@@ -673,9 +674,9 @@ en:
 
   sites:
     home:
-      # %{link} is the "local organisations" link, %{place} the site's place name
+      # %{link} is the "local organizations" link, %{place} the site's place name
       mission_html: "We're working with %{link} to create a great calendar of everything that's happening in %{place}."
-      mission_link: "local organisations"
+      mission_link: "local organizations"
       whats_on: "See what's happening"
       about_us: "About Us"
     join:
@@ -783,7 +784,7 @@ en:
     show:
       status_notice:
         cancelled: "This event has been cancelled."
-        postponed: "This event has been postponed. Check with the organiser for a new date."
+        postponed: "This event has been postponed. Check with the organizer for a new date."
       # Section name above the event page title, blank in core
       section: ""
       # Share and search description for an event with no description of its own.
@@ -803,13 +804,13 @@ en:
       online_details_on_webpage: "Joining details are on the event's webpage."
       watch_on: "Watch on %{service}"
       address_heading: "Event location"
-      organiser_heading: "Event organiser"
+      organiser_heading: "Event organizer"
       venue_heading: "Venue"
       # Prompt and link inviting a reader to report a bad listing
       problem_prompt: "Problem with this listing? "
       problem_link: "Let us know."
       report_problem: "Report a problem with this listing"
-      problem_subject: "I think there's a problem with PlaceCal event %{url}"
+      problem_subject: "I think there's a problem with MyBackyardToday event %{url}"
       # Page actions row (Components::PageActions, #3368).
       organiser_events: "More from %{name}"
       all_organiser_events: "All events from %{name}"
@@ -830,7 +831,7 @@ en:
         date: "Date"
         time: "Time"
         location: "Location"
-        organiser: "Organiser"
+        organiser: "Organizer"
         url: "More info"
         description: "Description"
 
@@ -889,8 +890,8 @@ en:
       one: "1 upcoming event"
       other: "%{count} upcoming events"
     partner_organisations:
-      one: "1 partner organisation"
-      other: "%{count} partner organisations"
+      one: "1 partner organization"
+      other: "%{count} partner organizations"
     events_this_month:
       one: "1 event this month"
       other: "%{count} events this month"
@@ -899,10 +900,10 @@ en:
     alt:
       event: "Details for the event %{name} on %{site}"
       partner: "Details for the partner %{name} on %{site}"
-      partnership: "Details for the partnership %{name} on PlaceCal"
-      site: "%{name} on PlaceCal"
+      partnership: "Details for the partnership %{name} on MyBackyardToday"
+      site: "%{name} on MyBackyardToday"
       page: "%{page} on %{site}"
-      directory: "PlaceCal: events and activities by and for your community"
+      directory: "MyBackyardToday: events and activities by and for your community"
 
   # ===========================================================================
   # ACTIVERECORD
@@ -916,12 +917,12 @@ en:
     choices_legend: "I'd like"
     placeholders:
       name: "Your full name"
-      email: "you@organisation.org"
+      email: "you@organization.org"
       job_title: "e.g. Community coordinator"
       phone: "So we can call you back"
       job_org: "Who you're with"
-      area: "Neighbourhood, town or region"
-      why: "Tell us a little about your community and what you're hoping PlaceCal can do for it."
+      area: "Neighborhood, town or region"
+      why: "Tell us a little about your community and what you're hoping MyBackyardToday can do for it."
     submit: "Submit"
     note: "We read every message and usually reply within two working days."
     email_cta:
@@ -934,19 +935,19 @@ en:
   activemodel:
     models:
       contact_request:
-        one: "Contact enquiry"
-        other: "Contact enquiries"
+        one: "Contact inquiry"
+        other: "Contact inquiries"
     attributes:
       contact_request:
         name: "Name"
         email: "Email address"
         job_title: "Job title"
         phone: "Phone number"
-        job_org: "Organisation name"
+        job_org: "Organization name"
         area: "The area it covers"
-        ringback: "A ring back"
+        ringback: "A call back"
         more_info: "More information"
-        why: "Why I want PlaceCal"
+        why: "Why I want MyBackyardToday"
 
   activerecord:
     # -------------------------------------------------------------------------
@@ -963,8 +964,8 @@ en:
         one: "Event"
         other: "Events"
       neighbourhood:
-        one: "Neighbourhood"
-        other: "Neighbourhoods"
+        one: "Neighborhood"
+        other: "Neighborhoods"
       partner:
         one: "Partner"
         other: "Partners"
@@ -1095,7 +1096,7 @@ en:
           attributes:
             postcode:
               not_found: "was not found"
-              unmapped: "has been found but could not be mapped to a neighbourhood at this time"
+              unmapped: "has been found but could not be mapped to a neighborhood at this time"
               lookup_unavailable: "couldn't be checked because the postal code lookup service isn't responding. Please try again later"
         event:
           attributes:

@@ -44,7 +44,7 @@ RSpec.describe "Admin calendar sources", type: :request do
       it "has a column for each event field, in the words the admin and event pages use" do
         expect(headings).to eq(["Source", "Tier", "Title", "Description", "Start", "End", "Repeats", "Event location", "Event webpage",
                                 "Meeting link", "Ticket link", "Price", "Sold out", "Cancelled or postponed", "Image", "Source categories",
-                                "Source organiser"])
+                                "Source organizer"])
       end
 
       it "has a row for every source, hidden ones included" do
@@ -54,7 +54,7 @@ RSpec.describe "Admin calendar sources", type: :request do
       it "links each source to its handbook page" do
         links = page.css("tbody th a").to_h { |link| [link.text.strip, link[:href]] }
         expect(links.size).to eq(CalendarImporter::CalendarImporter::PARSERS.size)
-        expect(links["Ticket Tailor"]).to eq("https://handbook.placecal.org/reference/supported-calendar-sources/ticket-tailor")
+        expect(links["Ticket Tailor"]).to eq("https://handbook.mybackyard.today/reference/supported-calendar-sources/ticket-tailor")
       end
 
       it "gives each source its tier, with what the tiers mean under the table", :aggregate_failures do
@@ -79,7 +79,7 @@ RSpec.describe "Admin calendar sources", type: :request do
         expect(rows["Ticketsolve"]["End"]).to eq("Not imported")
         expect(rows["OutSavvy"]["Cancelled or postponed"]).to eq("eventStatus")
         expect(rows["Wix Events"]["Image"]).to eq("mainImage.url")
-        expect(rows["Wix Events"]["Source organiser"]).to eq("Not imported")
+        expect(rows["Wix Events"]["Source organizer"]).to eq("Not imported")
         expect(rows["Ticketsolve"]["Event webpage"]).to eq("url")
         expect(rows["Resident Advisor"]["Cancelled or postponed"]).to eq("title")
         expect(rows["TicketSource"]["Image"]).to eq("images.src")

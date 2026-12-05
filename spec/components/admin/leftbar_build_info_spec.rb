@@ -26,7 +26,7 @@ RSpec.describe Views::Layouts::Admin::Application, type: :component do
 
       link = page.find("a", text: "v0.9.1")
       expect(link[:href])
-        .to eq("https://github.com/geeksforsocialchange/PlaceCal/releases/tag/v0.9.1")
+        .to eq("https://github.com/Percipient24/PlaceCal/releases/tag/v0.9.1")
     end
 
     it "keeps the Build label" do
@@ -48,7 +48,7 @@ RSpec.describe Views::Layouts::Admin::Application, type: :component do
       render_inline(build_info_component.new)
 
       link = page.find("a", text: "dev")
-      expect(link[:href]).to eq("https://github.com/geeksforsocialchange/PlaceCal")
+      expect(link[:href]).to eq("https://github.com/Percipient24/PlaceCal")
     end
   end
 end

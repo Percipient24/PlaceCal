@@ -23,7 +23,7 @@ module Types
           description: 'Short unique URL friendly version of name'
 
     field :url, String,
-          description: 'The public URL that this site can be found on PlaceCal'
+          description: 'The public URL that this site can be found on MyBackyardToday'
 
     # External API contract: the strings the old url column returned, whose one
     # external site was stored with a trailing slash.

@@ -66,12 +66,12 @@ class PartnersController < ApplicationController
       format.ics do
         track_ical_download
         events = Event.with_visible_organiser.by_organiser_or_place(@event_partner_ids).ical_feed.includes(:online_address, address: :neighbourhood, place: :address, organiser: :address)
-        render plain: ical_text(events, "#{@partner} - Powered by PlaceCal")
+        render plain: ical_text(events, "#{@partner} - Powered by MyBackyardToday")
       end
       format.csv do
         track_csv_download
         events = Event.with_visible_organiser.by_organiser_or_place(@event_partner_ids).upcoming.sort_by_time
-        site_url = current_site&.canonical_url || 'https://placecal.org'
+        site_url = current_site&.canonical_url || 'https://mybackyard.today'
         send_data EventsCsv.new(events, site_url:).call,
                   filename: "#{@partner.slug}-events.csv", type: :csv
       end
@@ -162,7 +162,7 @@ class PartnersController < ApplicationController
 
   def no_upcoming_events_reason(partner)
     if partner.calendars.none?
-      'This partner does not list events on PlaceCal.'
+      'This partner does not list events on MyBackyardToday.'
     else
       'This partner has no upcoming events.'
     end

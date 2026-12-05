@@ -20,7 +20,7 @@ class Views::Admin::Articles::FormTabSettings < Views::Admin::Base
       FormCard(
         icon: :newspaper,
         title: t('admin.sections.publishing'),
-        description: 'Control when and if this article is visible on PlaceCal.'
+        description: 'Control when and if this article is visible on MyBackyardToday.'
       ) do
         fieldset(class: 'fieldset') do
           raw form.input(:is_draft, wrapper: :tw_boolean,

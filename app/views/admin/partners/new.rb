@@ -39,7 +39,7 @@ class Views::Admin::Partners::New < Views::Admin::Base
   def render_header
     div(class: 'text-center mb-8') do
       h1(class: 'text-2xl font-bold text-base-content mb-2') { 'Create a New Partner' }
-      p(class: 'text-gray-600') { "Let's get your partner organisation set up in PlaceCal" }
+      p(class: 'text-gray-600') { "Let's get your partner organization set up in MyBackyardToday" }
     end
   end
 
@@ -77,7 +77,7 @@ class Views::Admin::Partners::New < Views::Admin::Base
     wizard_card(step: 1, hidden: false) do
       div(class: 'card-body') do
         render_step_header(:partner, 'Name Your Partner',
-                           'Enter the official name of the organisation. We\'ll check if it already exists.')
+                           'Enter the official name of the organization. We\'ll check if it already exists.')
         render_name_field(form)
         render_summary_field(form)
         render_description_field(form)
@@ -90,7 +90,7 @@ class Views::Admin::Partners::New < Views::Admin::Base
           prominent: true, class: 'bg-base-200/50 rounded-xl p-6') do |f|
       raw form.input_field(:name, **f.aria,
                            class: 'input input-bordered input-lg w-full text-lg',
-                           placeholder: 'e.g. Community Centre Name',
+                           placeholder: 'e.g. Community Center Name',
                            autocomplete: 'off',
                            'data-partner-wizard-target': 'nameInput',
                            'data-action': 'input->partner-wizard#checkName')

@@ -35,13 +35,13 @@ RSpec.describe AppVersion do
     it "links to the release tag page when APP_VERSION is an exact tag" do
       stub_const("ENV", ENV.to_hash.merge("APP_VERSION" => "v0.27.3"))
       expect(described_class.url)
-        .to eq("https://github.com/geeksforsocialchange/PlaceCal/releases/tag/v0.27.3")
+        .to eq("https://github.com/Percipient24/PlaceCal/releases/tag/v0.27.3")
     end
 
     it "strips the git-describe suffix when building the release tag link" do
       stub_const("ENV", ENV.to_hash.merge("APP_VERSION" => "v0.27.3-115-g0b8e07e8"))
       expect(described_class.url)
-        .to eq("https://github.com/geeksforsocialchange/PlaceCal/releases/tag/v0.27.3")
+        .to eq("https://github.com/Percipient24/PlaceCal/releases/tag/v0.27.3")
     end
 
     it "links to the commit diff when only GIT_REV is set" do
@@ -49,7 +49,7 @@ RSpec.describe AppVersion do
       env.delete("APP_VERSION")
       stub_const("ENV", env)
       expect(described_class.url)
-        .to eq("https://github.com/geeksforsocialchange/PlaceCal/commit/abcdef1234567")
+        .to eq("https://github.com/Percipient24/PlaceCal/commit/abcdef1234567")
     end
 
     it "links to the repository home when nothing is set" do
@@ -57,7 +57,7 @@ RSpec.describe AppVersion do
       env.delete("APP_VERSION")
       env.delete("GIT_REV")
       stub_const("ENV", env)
-      expect(described_class.url).to eq("https://github.com/geeksforsocialchange/PlaceCal")
+      expect(described_class.url).to eq("https://github.com/Percipient24/PlaceCal")
     end
   end
 end

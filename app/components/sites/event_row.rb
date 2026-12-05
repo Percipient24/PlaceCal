@@ -12,7 +12,7 @@ class Components::Sites::EventRow < Components::Base
                 date: 'The date badge, holding the day and the month.',
                 day: 'The day of the month, in the date badge.',
                 month: 'The month, in the date badge.',
-                title: 'The title line: the event\'s title, a link to the event, and its neighbourhood badge.',
+                title: 'The title line: the event\'s title, a link to the event, and its neighborhood badge.',
                 neighbourhood: 'The neighbourhood badge, holding a pill. Only when the site shows neighbourhoods.',
                 details: 'The line of details under the title.',
                 detail: 'One detail, its icon then its text; the variant says which. Each only when the event has it.',

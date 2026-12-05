@@ -15,7 +15,7 @@ RSpec.describe "Admin::Neighbourhoods", type: :request do
       it "shows correct title" do
         get admin_neighbourhoods_url(host: admin_host)
         expect(response).to be_successful
-        expect(response.body).to include("<title>Neighbourhoods | PlaceCal Admin</title>")
+        expect(response.body).to include("<title>Neighborhoods | MyBackyardToday Admin</title>")
       end
 
       it "shows all neighbourhoods" do

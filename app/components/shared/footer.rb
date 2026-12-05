@@ -12,7 +12,7 @@ class Components::Shared::Footer < Components::Base
 
   def view_template(&brand_extra)
     footer(class: ['bg-home-background border-t-5 border-rules pt-10 pb-6 print:hidden', ('mt-16' unless @flush)]) do
-      div(class: 'container-public grid grid-cols-1 md:grid-cols-footer gap-8') do
+      div(class: 'container-public grid grid-cols-1 min-[900px]:grid-cols-footer max-lg:ml-[45px] gap-16') do
         render_brand(&brand_extra)
         @columns.each { |title, links| render_column(title, links) }
       end

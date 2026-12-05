@@ -25,7 +25,7 @@ module Types
           description: 'An accessibility statement written by this partner'
 
     field :logo, String,
-          description: 'The URL of the logo that is served from PlaceCal'
+          description: 'The URL of the logo that is served from MyBackyardToday'
 
     field :address, AddressType,
           description: 'The physical address of this partner'

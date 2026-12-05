@@ -127,7 +127,7 @@ RSpec.describe "Admin::Sites Datatable JSON API", type: :request do
         names = response.parsed_body["data"].pluck("name")
         served = names.find { |cell| cell.include?("Render Test") }
         external = names.find { |cell| cell.include?("External Test") }
-        expect(served).to include('href="https://transdimension.uk"').and include("Served by PlaceCal")
+        expect(served).to include('href="https://transdimension.uk"').and include("Served by MyBackyardToday")
         expect(external).to include('href="https://fruitsaladevents.co.uk"').and include("External website")
       end
 

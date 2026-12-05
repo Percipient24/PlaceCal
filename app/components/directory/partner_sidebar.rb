@@ -101,8 +101,8 @@ class Components::Directory::PartnerSidebar < Components::Directory::Base
       sidebar_heading(t('directory.sidebar.share_subscribe'))
 
       div do
-        UI::Link(href: "https://placecal.org/partners/#{@partner.slug}", variant: :quiet, font: :code) do
-          plain "placecal.org/partners/#{@partner.slug}"
+        UI::Link(href: "https://mybackyard.today/partners/#{@partner.slug}", variant: :quiet, font: :code) do
+          plain "mybackyard.today/partners/#{@partner.slug}"
         end
       end
       div(class: 'mt-3') do

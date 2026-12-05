@@ -17,7 +17,7 @@ class Views::Sites::Events::IndexSimple < Views::Base
             br
             plain "#{event.partner_at_location}, #{event.location}"
             br
-            link_to "https://placecal.org#{event_path(event)}", "https://placecal.org#{event_path(event)}"
+            link_to "https://mybackyard.today#{event_path(event)}", "https://mybackyard.today#{event_path(event)}"
           end
         end
       end

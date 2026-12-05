@@ -317,7 +317,7 @@ RSpec.describe Components::Sites::EventFilter, type: :component do
     it "shows neighbourhood filter when multiple neighbourhoods have events" do
       render_inline(described_class.new(**future_attrs, site:))
 
-      expect(page).to have_selector("button span[data-part='toggle-label']", text: "Neighbourhood")
+      expect(page).to have_selector("button span[data-part='toggle-label']", text: "Neighborhood")
     end
 
     it "shows selected neighbourhood name when a neighbourhood is selected" do
@@ -346,7 +346,7 @@ RSpec.describe Components::Sites::EventFilter, type: :component do
 
       render_inline(described_class.new(**future_attrs, site: single_site))
 
-      expect(page).not_to have_selector("button span[data-part='toggle-label']", text: "Neighbourhood")
+      expect(page).not_to have_selector("button span[data-part='toggle-label']", text: "Neighborhood")
     end
 
     context "with the event_neighbourhood_filter theme setting" do

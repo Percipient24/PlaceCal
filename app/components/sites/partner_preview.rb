@@ -4,7 +4,7 @@ class Components::Sites::PartnerPreview < Components::Base
   theme_scope :partner_preview,
               parts: {
                 root: 'One partner in the partners list.',
-                header: 'The row holding the title and the neighbourhood badge.',
+                header: 'The row holding the title and the neighborhood badge.',
                 title: 'The partner\'s name, linked.',
                 neighbourhood: 'The neighbourhood badge, holding a pill. Only when the site shows neighbourhoods or the partner has one.',
                 details: 'The partner\'s summary. Only when the partner has a description.'

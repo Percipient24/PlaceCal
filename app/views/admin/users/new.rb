@@ -41,7 +41,7 @@ class Views::Admin::Users::New < Views::Admin::Base
   def render_header
     div(class: 'text-center mb-8') do
       h1(class: 'text-2xl font-bold text-base-content mb-2') { 'Invite a New User' }
-      p(class: 'text-gray-600') { 'Add a new user to PlaceCal and set their permissions' }
+      p(class: 'text-gray-600') { 'Add a new user to MyBackyardToday and set their permissions' }
     end
   end
 
@@ -138,7 +138,7 @@ class Views::Admin::Users::New < Views::Admin::Base
       div(role: 'alert', class: 'alert bg-blue-50 border-blue-200 text-blue-800 mt-6') do
         raw icon(:info, size: '5', css_class: 'text-blue-500')
         span do
-          plain 'Inviting a user will require their acceptance of the PlaceCal '
+          plain 'Inviting a user will require their acceptance of the MyBackyardToday '
           a(href: terms_of_use_path, class: 'link link-hover text-placecal-teal font-medium') { 'Terms of Use' }
           plain '.'
         end

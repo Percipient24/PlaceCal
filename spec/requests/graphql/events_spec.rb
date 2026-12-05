@@ -251,7 +251,7 @@ RSpec.describe "GraphQL Events", type: :request do
       expect(result["data"]["eventsByFilter"]).to eq([{ "summary" => "Repair cafe", "url" => repair.permalink }])
 
       error = execute_query(query, variables: { place: "Atlantis" })["errors"].first["message"]
-      expect(error).to include("No PlaceCal area called Atlantis")
+      expect(error).to include("No MyBackyardToday area called Atlantis")
     end
   end
 

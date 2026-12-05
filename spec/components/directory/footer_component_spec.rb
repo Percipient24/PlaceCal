@@ -12,20 +12,6 @@ RSpec.describe Components::Directory::Footer, type: :component do
     expect(logo[:alt]).to eq(I18n.t("colophon.gfsc_logo_alt"))
   end
 
-  it "links to the GFSC Discord" do
-    render_inline(described_class.new)
-
-    link = page.find("a", text: I18n.t("directory.footer.discord"))
-    expect(link[:href]).to eq("http://discord.gfsc.studio/")
-  end
-
-  it "links to the sustainability page" do
-    render_inline(described_class.new)
-
-    link = page.find("a", text: I18n.t("directory.footer.sustainability"))
-    expect(link[:href]).to eq("/sustainability")
-  end
-
   it "links to the accessibility statement" do
     render_inline(described_class.new)
 
@@ -36,7 +22,7 @@ RSpec.describe Components::Directory::Footer, type: :component do
   it "lists the about links from the story to the legal pages" do
     render_inline(described_class.new)
 
-    about = %w[our_story accessibility sustainability for_ai_assistants privacy_policy terms_of_use].map { |key| I18n.t("directory.footer.#{key}") }
+    about = %w[our_story accessibility for_ai_assistants privacy_policy terms_of_use].map { |key| I18n.t("directory.footer.#{key}") }
     expect(page.all("footer a").map(&:text) & about).to eq(about)
   end
 
@@ -50,7 +36,7 @@ RSpec.describe Components::Directory::Footer, type: :component do
 
       link = page.find("a", text: "v0.9.1")
       expect(link[:href])
-        .to eq("https://github.com/geeksforsocialchange/PlaceCal/releases/tag/v0.9.1")
+        .to eq("https://github.com/Percipient24/PlaceCal/releases/tag/v0.9.1")
     end
   end
 
@@ -66,7 +52,7 @@ RSpec.describe Components::Directory::Footer, type: :component do
       render_inline(described_class.new)
 
       link = page.find("a", text: "main")
-      expect(link[:href]).to eq("https://github.com/geeksforsocialchange/PlaceCal")
+      expect(link[:href]).to eq("https://github.com/Percipient24/PlaceCal")
     end
   end
 end

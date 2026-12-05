@@ -13,7 +13,7 @@ RSpec.describe Components::Sites::Footer, type: :component do
 
       link = page.find("a", text: "v0.9.1")
       expect(link[:href])
-        .to eq("https://github.com/geeksforsocialchange/PlaceCal/releases/tag/v0.9.1")
+        .to eq("https://github.com/Percipient24/PlaceCal/releases/tag/v0.9.1")
     end
   end
 
@@ -29,7 +29,7 @@ RSpec.describe Components::Sites::Footer, type: :component do
       render_inline(described_class.new(nil))
 
       link = page.find("a", text: "main")
-      expect(link[:href]).to eq("https://github.com/geeksforsocialchange/PlaceCal")
+      expect(link[:href]).to eq("https://github.com/Percipient24/PlaceCal")
     end
   end
 

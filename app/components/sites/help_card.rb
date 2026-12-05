@@ -8,7 +8,7 @@ class Components::Sites::HelpCard < Components::Base
     free_wifi: { description: false },
     getting_help: {
       description: true,
-      link_url: 'https://handbook.placecal.org'
+      link_url: 'https://handbook.mybackyard.today'
     },
     adding_events: { description: true }
   }.freeze

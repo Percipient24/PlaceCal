@@ -39,7 +39,7 @@ RSpec.describe "Public Robots", type: :request do
         expect(site.robots).to include("Sitemap: https://transdimension.uk/sitemap.xml")
       end
 
-      it "keeps an external site's sitemap on its PlaceCal subdomain" do
+      it "keeps an external site's sitemap on its MyBackyardToday subdomain" do
         site = create(:site, slug: "fruitsaladevents", domain: "fruitsaladevents.co.uk", is_published: true)
 
         get "http://fruitsaladevents.lvh.me/robots.txt"

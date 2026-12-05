@@ -8,7 +8,7 @@ class ContactRequest
   PERMITTED_PARAMS = %i[name email phone job_title job_org area ringback more_info why].freeze
   # Fallback recipient for enquiries that arrive without a site, or from a
   # site with no contact_email of its own (#3368, D13).
-  DEFAULT_RECIPIENT = 'support@placecal.org'
+  DEFAULT_RECIPIENT = 'thescottsvillecollective@gmail.com'
 
   attribute :name, :string
   attribute :email, :string

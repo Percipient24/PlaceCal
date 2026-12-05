@@ -83,7 +83,7 @@ RSpec.describe "Public Events", type: :request do
       expect(response.media_type).to eq("text/csv")
       expect(response.headers["Content-Disposition"]).to include("#{site.slug}-events.csv")
       expect(CSV.parse(response.body, headers: true).headers).to eq(
-        ["Title", "Date", "Time", "Location", "Organiser", "More info", "Description"]
+        ["Title", "Date", "Time", "Location", "Organizer", "More info", "Description"]
       )
     end
 
@@ -788,7 +788,7 @@ RSpec.describe "Public Events", type: :request do
     it "shows the organised-by card with a link to the organiser" do
       event = create(:event, organiser: partner, dtstart: 1.day.from_now, address:)
       get event_url(event, host: "lvh.me")
-      expect(response.body).to include("Organised by")
+      expect(response.body).to include("Organized by")
       expect(response.body).to include(partner_path(partner))
     end
 
@@ -799,7 +799,7 @@ RSpec.describe "Public Events", type: :request do
       event = create(:event, organiser:, dtstart: 1.day.from_now, address:)
       get event_url(event, host: "lvh.me")
       expect(response).to be_successful
-      expect(response.body).to include("Organised by")
+      expect(response.body).to include("Organized by")
       expect(response.body).to include("Contactless Org")
     end
 

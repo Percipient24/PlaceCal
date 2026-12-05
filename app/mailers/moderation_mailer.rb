@@ -13,7 +13,7 @@ class ModerationMailer < ApplicationMailer
     reason = partner.hidden_reason_html
     moderator = User.find(partner.hidden_blame_id)
 
-    mail(to: 'support@placecal.org', subject: t('mailers.moderation.hidden_staff_alert.subject')) do |format|
+    mail(to: 'thescottsvillecollective@gmail.com', subject: t('mailers.moderation.hidden_staff_alert.subject')) do |format|
       format.html { render Views::Mailers::Moderation::HiddenStaffAlert.new(partner:, reason:, moderator:) }
     end
   end

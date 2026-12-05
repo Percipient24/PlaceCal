@@ -26,7 +26,7 @@ class Views::Sites::Events::IndexText < Views::TextBase
         location += event.location.to_s
         lines << location
         lines << ''
-        lines << "https://placecal.org#{event_path(event)}"
+        lines << "https://mybackyard.today#{event_path(event)}"
         lines << ''
       end
     end

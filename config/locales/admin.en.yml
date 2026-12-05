@@ -112,7 +112,7 @@ en:
       invitation_email: "An invitation email will be sent to this address."
       leave_blank_to_autogenerate: "Leave blank to auto-generate from name"
       select_to_add: "Select to add to this tag"
-      shown_publicly: "Shown on PlaceCal to the public."
+      shown_publicly: "Shown on MyBackyardToday to the public."
       url_validation: "Enter a valid URL (including https://)"
 
     # Live validation messages
@@ -142,7 +142,7 @@ en:
       no_location: "None"
       not_in_source: "None given"
       source_categories: "Source categories"
-      source_organiser: "Source organiser"
+      source_organiser: "Source organizer"
 
     save_bar:
       unsaved_changes: "Unsaved changes"
@@ -159,7 +159,7 @@ en:
       select_county: "Select county (optional)..."
       select_area: "Select district (optional)..."
       select_ward: "Select ward (optional)..."
-      new_neighbourhood: "New Neighbourhood"
+      new_neighbourhood: "New Neighborhood"
 
     datatable:
       clear_filters: "Clear filters"
@@ -269,12 +269,12 @@ en:
     # Address fields
     address:
       clear_address: "Clear Address"
-      neighbourhood_label: "Neighbourhood"
+      neighbourhood_label: "Neighborhood"
       pin_legend: "Map pin"
       pin_hint: "The pin is placed automatically from the address, but can be a few doors off. Drag the pin (or click the map) to set the exact location. It recentres automatically when the address changes; clear both coordinates to go back to the automatic location."
       pin_map_label: "Map for adjusting this address's pin location"
-      lookup_not_found: "That postcode or ZIP code could not be found"
-      lookup_unavailable: "The postcode lookup service is unavailable right now, please try again later"
+      lookup_not_found: "That ZIP code could not be found"
+      lookup_unavailable: "The ZIP code lookup service is unavailable right now, please try again later"
 
     # Service areas
     service_areas:
@@ -330,14 +330,14 @@ en:
         queued: "Calendar added to the import queue"
         updated: "Calendar successfully updated"
         updated_and_queued: "Calendar updated. Its events are being imported again with the new settings."
-      handbook_hint_html: 'See the <a href="https://handbook.placecal.org/reference/supported-calendar-sources" class="link underline hover:no-underline text-placecal-orange-dark" target="_blank">handbook</a> for setup instructions'
+      handbook_hint_html: 'See the <a href="https://handbook.mybackyard.today/reference/supported-calendar-sources" class="link underline hover:no-underline text-placecal-orange-dark" target="_blank">handbook</a> for setup instructions'
       wizard:
         title: "Create a New Calendar"
-        subtitle: "Connect an event source to start importing events into PlaceCal"
+        subtitle: "Connect an event source to start importing events into MyBackyardToday"
         create_button: "Create Calendar"
         steps:
           source: "Source"
-          organiser: "Organiser"
+          organiser: "Organizer"
           location: "Location"
         source:
           title: "Connect Your Calendar"
@@ -346,9 +346,9 @@ en:
           test_ok: "OK!"
           test_error: "Error"
           rewritten:
-            google: "We changed this to your calendar's feed address, which is the one PlaceCal can read."
-            eventbrite: "We changed this to the organiser's Eventbrite page, so PlaceCal imports all their events, not just this one."
-            luma: "We changed this to your Luma calendar's feed address, which is the one PlaceCal can read."
+            google: "We changed this to your calendar's feed address, which is the one MyBackyardToday can read."
+            eventbrite: "We changed this to the organizer's Eventbrite page, so MyBackyardToday imports all their events, not just this one."
+            luma: "We changed this to your Luma calendar's feed address, which is the one MyBackyardToday can read."
           success: "This URL is valid and ready to import!"
           error: "Unable to validate this URL"
           api_key_heading: "This calendar needs an API key"
@@ -361,7 +361,7 @@ en:
           default_name: "Calendar"
           detected_format: "Detected format:"
           importer_hint: "Usually auto-detected. Only change if needed."
-          api_importer_warning: "%{name} uses an API key to import events. This URL is used to identify the organiser but won't be fetched directly."
+          api_importer_warning: "%{name} uses an API key to import events. This URL is used to identify the organizer but won't be fetched directly."
           forbidden: "This URL returned a 403 (forbidden). The site may be blocking automated access. Please check the URL is correct and that the feed is publicly accessible."
           not_found: "This URL returned a 404 (not found). Please check the URL is correct and that the feed or page has not been removed or set to private."
           unreadable: "The source URL could not be read (code=%{code})"
@@ -370,9 +370,9 @@ en:
           too_slow: "Importing this calendar took longer than %{minutes} minutes, so it was stopped. It will be tried again at the next hourly import."
           unreachable: "The source could not be reached (it timed out or refused a secure connection). It may be temporarily down — please check the URL and try again later."
         organiser:
-          title: "Organiser"
+          title: "Organizer"
           description: "Which partner organises these events, and what should we call this calendar?"
-          name_placeholder: "e.g. Community Centre Events"
+          name_placeholder: "e.g. Community Center Events"
         location:
           title: "Location Settings"
           description: "Configure how location information is handled for imported events."
@@ -402,7 +402,7 @@ en:
         name_hint: "A simple description to help remember what this calendar is"
         default_description_hint: 'Used as the description of imported events whose feed gives none, such as "Details are on our Discord". Events with their own description keep it. Takes effect at the next import.'
         partner_hint: "Which group organises these events?"
-        partner_organiser: "Partner Organiser"
+        partner_organiser: "Partner Organizer"
         source_placeholder: "https://your-domain.com/events.ics"
         api_token: "API Key"
         api_token_hint: "Required for Ticket Tailor and TicketSource. Find this in your account settings under API Keys."
@@ -435,8 +435,8 @@ en:
             one: "Couldn't read an address for %{examples}: the location service isn't responding."
             other: "Couldn't read an address for %{count} events because the location service isn't responding, for example %{examples}."
           outside_neighbourhoods:
-            one: "Couldn't read an address for %{examples}: its ZIP code is outside the neighbourhoods PlaceCal covers."
-            other: "Couldn't read an address for %{count} events because their ZIP codes are outside the neighbourhoods PlaceCal covers, for example %{examples}."
+            one: "Couldn't read an address for %{examples}: its ZIP code is outside the neighborhoods MyBackyardToday covers."
+            other: "Couldn't read an address for %{count} events because their ZIP codes are outside the neighborhoods MyBackyardToday covers, for example %{examples}."
         source_unavailable: "%{source} didn't respond, so this import was skipped and the calendar's events were left as they were."
         room_number_without_venue: "This calendar reads room numbers from its events but has no default location to put the rooms in. Choose a default location."
         feed_empty:
@@ -467,7 +467,7 @@ en:
         upcoming_tab: "Upcoming (%{count})"
       sources:
         title: "What each calendar source imports"
-        intro: "Each row is a source PlaceCal can import events from. Each cell names the field PlaceCal reads from that source to fill the event field in its column."
+        intro: "Each row is a source MyBackyardToday can import events from. Each cell names the field MyBackyardToday reads from that source to fill the event field in its column."
         source: "Source"
         tier: "Tier"
         any_website: "Any website"
@@ -498,14 +498,14 @@ en:
           status: "Cancelled or postponed"
           image: "Image"
           source_categories: "Source categories"
-          source_organiser: "Source organiser"
+          source_organiser: "Source organizer"
 
     # -------------------------------------------------------------------------
     # Event inspector
     # -------------------------------------------------------------------------
     events:
       lookup:
-        intro: "Paste a public event link from any PlaceCal site, or an event ID, to see where the event came from."
+        intro: "Paste a public event link from any MyBackyardToday site, or an event ID, to see where the event came from."
         not_found: "No event matches that URL or ID."
         placeholder: "Event URL or ID"
         submit: "Find"
@@ -525,7 +525,7 @@ en:
           importer: "Importer"
           last_import_at: "Last import"
           online_link: "Meeting link"
-          organiser: "Organiser"
+          organiser: "Organizer"
           place: "Place"
           publisher_url: "Publisher URL"
           raw_location: "Location in the feed"
@@ -671,9 +671,9 @@ en:
     # -------------------------------------------------------------------------
     neighbourhoods:
       index:
-        title: "Neighbourhoods"
+        title: "Neighborhoods"
         columns:
-          neighbourhood: "Neighbourhood"
+          neighbourhood: "Neighborhood"
           level: "Level"
           hierarchy: "Hierarchy"
           partners: "Partners"
@@ -687,37 +687,37 @@ en:
         release:
           current: "Current"
           legacy: "Legacy"
-        roots_title: "Neighbourhood Roots"
+        roots_title: "Neighborhood Roots"
         ons_release: "ONS Latest Release Date Loaded: %{date}"
       form:
-        admins_description: "The list of users with admin rights to this neighbourhood."
-        admins_title: "Neighbourhood admins"
+        admins_description: "The list of users with admin rights to this neighborhood."
+        admins_title: "Neighborhood admins"
         contains: "Contains…"
         geography_title: "Geography"
         is_part_of: "Is a part of…"
         level: "Level"
         name_abbr_hint: "Optional short version for display in compact layouts"
-        name_description: "This can be anything but is almost always the ward name. It's what shows up in the user frontend. If the neighbourhood name is long, add an abbreviation too."
-        name_title: "Neighbourhood name"
+        name_description: "This can be anything but is almost always the ward name. It's what shows up in the user frontend. If the neighborhood name is long, add an abbreviation too."
+        name_title: "Neighborhood name"
         official_description: "This information is the official designation set by the UK Boundary Commission."
-        official_title: "Official neighbourhood info"
+        official_title: "Official neighborhood info"
       show:
         child_neighbourhoods: "Children"
         descendants:
           one: "%{count} descendant"
           other: "%{count} descendants"
-        is_root: "This is a root neighbourhood"
-        neighbourhood_admins: "Neighbourhood Admins"
-        no_admins: "No users assigned to this neighbourhood"
-        no_children: "This neighbourhood has no child neighbourhoods"
-        no_partners: "No partners in this neighbourhood"
-        no_sites: "No sites in this neighbourhood"
+        is_root: "This is a root neighborhood"
+        neighbourhood_admins: "Neighborhood Admins"
+        no_admins: "No users assigned to this neighborhood"
+        no_children: "This neighborhood has no child neighborhoods"
+        no_partners: "No partners in this neighborhood"
+        no_sites: "No sites in this neighborhood"
         parent_hierarchy: "Parents"
         showing_of_total: "Showing %{shown} of %{total}"
         stats:
           partners: "Partners"
           level: "Level"
-          children: "Child Neighbourhoods"
+          children: "Child Neighborhoods"
           sites: "Sites"
           ons_code: "ONS Code"
           ons_dataset: "ONS Dataset"
@@ -739,7 +739,7 @@ en:
         add_new: "Invite new admin"
       sections:
         admins_description: "Users who can manage this partner."
-        basic_info_description: "Enter the core details about your partner organisation."
+        basic_info_description: "Enter the core details about your partner organization."
         calendars_description: "Event sources connected to this partner."
         event_matching: "Event Matching"
         live_preview: "Live Site Preview"
@@ -747,8 +747,8 @@ en:
         moderation: "Moderation"
         online_presence_description: "Website and social media links."
         partnership_contact: "Partnership Contact"
-        partnership_contact_description: "Internal contact for PlaceCal team. Leave blank to use public contact."
-        preview_description: "How this partner appears on PlaceCal."
+        partnership_contact_description: "Internal contact for MyBackyardToday team. Leave blank to use public contact."
+        preview_description: "How this partner appears on MyBackyardToday."
         service_areas_description: "If this partner delivers services outside their address."
         service_areas_hint: "Be as specific as possible: wards will show up in searches for regions and gives people more context to go on."
         tags_associations: "Tags & Associations"
@@ -780,19 +780,19 @@ en:
         hint: "Partners may have up to %{max} category tags"
         title: "Categories"
       event_matching:
-        benefit_1: "Events at this address from any PlaceCal calendar will appear here"
+        benefit_1: "Events at this address from any MyBackyardToday calendar will appear here"
         benefit_2: "Visitors see a complete picture of what's happening at this location"
-        benefit_3: "Great for venues, community centres, and shared spaces"
+        benefit_3: "Great for venues, community centers, and shared spaces"
         description: "Control whether events from other calendars can be automatically listed at this partner's address."
         disabled: "Event matching is disabled"
         enabled: "Event matching is enabled"
         when_enabled: "When enabled:"
       moderation:
-        consequence_1: "Removed from all PlaceCal sites and search results"
+        consequence_1: "Removed from all MyBackyardToday sites and search results"
         consequence_2: "Events from this partner will not appear on any calendars"
         consequence_3: "The partner page will return a 404 error to visitors"
         consequence_4: "Admins can still access and edit the partner in this dashboard"
-        consequence_5: "PlaceCal moderators and the partner admins will be notified"
+        consequence_5: "MyBackyardToday moderators and the partner admins will be notified"
         hidden_label: "Partner is hidden"
         hidden_status: "This partner is not visible to the public."
         reason_hint: "This message will be shown to partner admins explaining why their listing was hidden."
@@ -801,7 +801,7 @@ en:
         visible_label: "Partner is visible"
         when_hidden: "When a partner is hidden:"
       warnings:
-        outdated_neighbourhood: 'Outdated neighbourhood. Contact <a href="mailto:%{email}" class="link">support</a> to reassign.'
+        outdated_neighbourhood: 'Outdated neighborhood. Contact <a href="mailto:%{email}" class="link">support</a> to reassign.'
         unmappable_postcode: "ZIP code not in our system yet."
       danger_zone:
         no_permission: "You don't have permission to delete this partner."
@@ -811,7 +811,7 @@ en:
     # -------------------------------------------------------------------------
     partnerships:
       warning:
-        system_tag: "WARNING: This partnership is used by the PlaceCal backend so you cannot change the Name or Slug values."
+        system_tag: "WARNING: This partnership is used by the MyBackyardToday backend so you cannot change the Name or Slug values."
       sections:
         partnership_admins: "Partnership Admins"
         partnership_admins_hint: "Grant permission to manage this partnership"
@@ -835,23 +835,23 @@ en:
         admin_description: "Publishing, domain, and site management options."
         basic_info_description: "Core details about this site."
         display_level: "Display Level"
-        display_level_description: "What level of geographical zoom should PlaceCal display in badges next to partners and events?"
+        display_level_description: "What level of geographical zoom should MyBackyardToday display in badges next to partners and events?"
         images_description: "Logos, hero image, and visual theme for the site."
-        main_neighbourhood: "Main Neighbourhood"
-        main_neighbourhood_description: "This neighbourhood will be listed in the main PlaceCal directory. It cannot be changed after the site is created."
+        main_neighbourhood: "Main Neighborhood"
+        main_neighbourhood_description: "This neighborhood will be listed in the main MyBackyardToday directory. It cannot be changed after the site is created."
         neighbourhoods_description: "Define the geographical areas this site covers."
-        other_neighbourhoods: "Other Neighbourhoods"
-        other_neighbourhoods_description: "Information from these neighbourhoods will also be displayed on this site."
+        other_neighbourhoods: "Other Neighborhoods"
+        other_neighbourhoods_description: "Information from these neighborhoods will also be displayed on this site."
         partnerships_description: "Filter which partners appear on this site."
         preview_description: "Partners and events that will appear on this site."
         preview_title: "Site Content Preview"
       fields:
         alt_text_hint: "How should a screen reader describe this image?"
-        contact_email_hint: 'Where "get in touch" enquiries from this site are sent, and shown publicly as an email link on the Get in touch page. Setting this also adds the Get in touch link to the site navigation. Leave blank to send to PlaceCal support.'
-        domain_external: "External website: %{domain}. Links from the PlaceCal directory go there, and PlaceCal keeps serving this site at %{subdomain}."
-        domain_hint: "Leave blank to use %{subdomain}. Set it for a custom domain, or for the site's own external website. PlaceCal serves a domain only once it is in the production host list and its DNS points at PlaceCal."
+        contact_email_hint: 'Where "get in touch" inquiries from this site are sent, and shown publicly as an email link on the Get in touch page. Setting this also adds the Get in touch link to the site navigation. Leave blank to send to MyBackyardToday support.'
+        domain_external: "External website: %{domain}. Links from the MyBackyardToday directory go there, and MyBackyardToday keeps serving this site at %{subdomain}."
+        domain_hint: "Leave blank to use %{subdomain}. Set it for a custom domain, or for the site's own external website. MyBackyardToday serves a domain only once it is in the production host list and its DNS points at MyBackyardToday."
         domain_placeholder: "example.org"
-        domain_served: "Served by PlaceCal at %{domain}."
+        domain_served: "Served by MyBackyardToday at %{domain}."
         hero_handbook_link: "See handbook for guidance"
         hero_image_description: "The large image at the top of your site's homepage."
         hero_text_hint: "Large text for the homepage banner"
@@ -862,16 +862,16 @@ en:
         place_name_hint: 'The location this site covers (e.g., "Hulme")'
         primary_color_hint: "Main brand color, as a hex code (e.g. #afcf5a). Overrides the theme's primary color. Leave blank to use the theme's."
         published: "Published"
-        published_hint: "Advertise this site on the PlaceCal homepage"
+        published_hint: "Advertise this site on the MyBackyardToday homepage"
         publishing_status: "Publishing Status"
         secondary_color_hint: "Contrast color, as a hex code (e.g. #f19089). Leave blank to derive it from the primary color."
         site_admin: "Site Admin"
         slug_placeholder: "your-site"
       domain_status:
         external: "External website"
-        served: "Served by PlaceCal"
+        served: "Served by MyBackyardToday"
       neighbourhoods:
-        legacy_warning: "This neighbourhood is not from the current release. Please contact a PlaceCal admin."
+        legacy_warning: "This neighborhood is not from the current release. Please contact a MyBackyardToday admin."
       preview:
         events_description: "Events in the next 30 days."
         partners_description: "Partners visible on this site."
@@ -880,7 +880,7 @@ en:
         edit_site: "Edit Site"
         title: "Calendars displayed on this site"
         empty:
-          hint: "Add neighbourhoods to this site to include their calendars"
+          hint: "Add neighborhoods to this site to include their calendars"
           title: "No calendars on this site"
     # -------------------------------------------------------------------------
     # Supporters
@@ -896,15 +896,15 @@ en:
     # -------------------------------------------------------------------------
     users:
       sections:
-        direct_access_description: "Grant direct editing access to specific partners or neighbourhood-wide permissions."
-        partners_neighbourhoods: "Partners & Neighbourhoods"
+        direct_access_description: "Grant direct editing access to specific partners or neighborhood-wide permissions."
+        partners_neighbourhoods: "Partners & Neighborhoods"
         personal_description: "Basic information about this user."
         personal_details: "Personal Details"
         role_description: "What this user can access and manage."
         role_permissions: "Role & Permissions"
       fields:
-        neighbourhoods_hint: "Neighbourhoods this user has access to."
-        neighbourhoods_hint_root: "Grants access to every partner and calendar in these neighbourhoods. Use with care!"
+        neighbourhoods_hint: "Neighborhoods this user has access to."
+        neighbourhoods_hint_root: "Grants access to every partner and calendar in these neighborhoods. Use with care!"
         partners_hint: "Partners this user can edit, as well as their associated calendars."
         partnerships_hint: "Grants access to add or remove partners from partnerships"
         sites_hint: "Sites where this user is assigned as admin"
@@ -936,6 +936,6 @@ en:
         permissions_description: "Resources you can access and manage."
         no_rights_warning: "You have no admin rights. Please contact whoever invited you to set up your account correctly."
         your_partners: "Your Partners"
-        your_neighbourhoods: "Your Neighbourhoods"
+        your_neighbourhoods: "Your Neighborhoods"
         your_partnerships: "Your Partnerships"
         your_sites: "Your Sites"

@@ -23,7 +23,7 @@ RSpec.describe "Admin::Home", type: :request do
       it "shows dashboard with correct title" do
         get "http://#{admin_host}"
         expect(response).to be_successful
-        expect(response.body).to include("<title>Dashboard | PlaceCal Admin</title>")
+        expect(response.body).to include("<title>Dashboard | MyBackyardToday Admin</title>")
       end
 
       it "shows all sites when no sites assigned" do
@@ -51,7 +51,7 @@ RSpec.describe "Admin::Home", type: :request do
       it "shows missing permissions warning" do
         get "http://#{admin_host}"
         expect(response).to be_successful
-        expect(response.body).to include("<title>Dashboard | PlaceCal Admin</title>")
+        expect(response.body).to include("<title>Dashboard | MyBackyardToday Admin</title>")
         expect(response.body).to include("Missing Permissions")
       end
     end

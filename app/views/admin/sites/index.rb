@@ -11,7 +11,7 @@ class Views::Admin::Sites::Index < Views::Admin::Base
       title: 'Sites',
       model: :sites,
       column_titles: [
-        'Site', 'Neighbourhood',
+        'Site', 'Neighborhood',
         icon_column_header(:partner, 'Partners'),
         icon_column_header(:calendar, 'Events'),
         'Site Admin', 'Last Updated', ''

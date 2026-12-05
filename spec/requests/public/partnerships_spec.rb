@@ -88,7 +88,7 @@ RSpec.describe "Public Partnerships", type: :request do
       expect(response.body).to include(%(href="https://#{partnership.slug}.placecal.org"))
     end
 
-    it "sends the visit button to an external domain but keeps PlaceCal's pages for see-all links" do
+    it "sends the visit button to an external domain but keeps MyBackyardToday's pages for see-all links" do
       partnership.update!(domain: "fruitsaladevents.co.uk")
       get partnership_url(partnership, host: "lvh.me")
       expect(response.body).to include('href="https://fruitsaladevents.co.uk"')

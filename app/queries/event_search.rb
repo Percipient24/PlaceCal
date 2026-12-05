@@ -61,7 +61,7 @@ class EventSearch
     raise Error, "#{@postcode} isn't a postcode or ZIP code" unless postcode.match?(POSTCODE)
 
     neighbourhood = Neighbourhood.find_by(id: cached_postcode_neighbourhood_id(postcode))
-    raise Error, "No PlaceCal area found for #{@postcode}" unless neighbourhood
+    raise Error, "No MyBackyardToday area found for #{@postcode}" unless neighbourhood
 
     [neighbourhood]
   end
@@ -86,7 +86,7 @@ class EventSearch
     current = matches.where(release_date: Neighbourhood::LATEST_RELEASE_DATE)
     found = (current.exists? ? current : matches).to_a
     found = within_area(found, within) if within.present?
-    raise Error, "No PlaceCal area called #{@place}. Try a neighbourhood name or a postcode/ZIP code" if found.empty?
+    raise Error, "No MyBackyardToday area called #{@place}. Try a neighborhood name or a ZIP code" if found.empty?
 
     found
   end

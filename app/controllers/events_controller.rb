@@ -196,7 +196,7 @@ class EventsController < ApplicationController
   # index action's own period/sort/event type/neighbourhood/region filters.
   def render_events_csv
     track_csv_download
-    site_url = current_site&.canonical_url || 'https://placecal.org'
+    site_url = current_site&.canonical_url || 'https://mybackyard.today'
     send_data EventsCsv.new(@events.values.flatten, site_url:).call,
               filename: "#{@site&.slug || 'events'}-events.csv", type: :csv
   end

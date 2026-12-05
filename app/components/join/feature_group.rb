@@ -4,8 +4,8 @@
 class Components::Join::FeatureGroup < Components::Join::Base
   LINK_PATHS = { 'accessibility' => '/accessibility', 'sustainability' => '/sustainability', 'mcp' => '/mcp', 'directory' => '/' }.freeze
   EXTERNAL_URLS = {
-    'handbook' => 'https://handbook.placecal.org/reference/supported-calendar-sources/',
-    'source_code' => 'https://github.com/geeksforsocialchange/PlaceCal'
+    'handbook' => 'https://handbook.mybackyard.today/reference/supported-calendar-sources/',
+    'source_code' => 'https://github.com/Percipient24/PlaceCal'
   }.freeze
 
   prop :group, Hash

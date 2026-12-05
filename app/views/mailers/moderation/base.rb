@@ -12,6 +12,6 @@ class Views::Mailers::Moderation::Base < Views::Mailers::Base
 
     raw safe(reason.to_s)
 
-    p { raw t('mailers.moderation.hidden_message.support_html', support: view_context.mail_to('support@placecal.org')) }
+    p { raw t('mailers.moderation.hidden_message.support_html', support: view_context.mail_to('thescottsvillecollective@gmail.com')) }
   end
 end

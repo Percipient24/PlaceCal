@@ -42,7 +42,7 @@ RSpec.describe Components::Sites::PartnerFilter, type: :component do
                       selected_neighbourhood: nil
                     ))
 
-      expect(page).to have_selector("button span[data-part='toggle-label']", text: "Neighbourhood")
+      expect(page).to have_selector("button span[data-part='toggle-label']", text: "Neighborhood")
     end
 
     it "does not show category filter when no partners have categories" do
@@ -106,7 +106,7 @@ RSpec.describe Components::Sites::PartnerFilter, type: :component do
                     ))
 
       # Component should render without errors - neighbourhood filter shows when multiple neighbourhoods
-      expect(page).to have_selector("button span[data-part='toggle-label']", text: "Neighbourhood")
+      expect(page).to have_selector("button span[data-part='toggle-label']", text: "Neighborhood")
     end
 
     it "renders with selected neighbourhood and shows selected name" do
@@ -167,7 +167,7 @@ RSpec.describe Components::Sites::PartnerFilter, type: :component do
                       selected_neighbourhood: nil
                     ))
 
-      expect(page).not_to have_selector("button span[data-part='toggle-label']", text: "Neighbourhood")
+      expect(page).not_to have_selector("button span[data-part='toggle-label']", text: "Neighborhood")
     end
 
     it "shows only relevant categories when a neighbourhood is selected" do

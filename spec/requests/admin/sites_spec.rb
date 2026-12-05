@@ -20,7 +20,7 @@ RSpec.describe "Admin::Sites", type: :request do
       it "has appropriate title and heading" do
         get admin_sites_url(host: admin_host)
         expect(response).to be_successful
-        expect(response.body).to include("<title>Sites | PlaceCal Admin</title>")
+        expect(response.body).to include("<title>Sites | MyBackyardToday Admin</title>")
         expect(response.body).to include("<h1")
         expect(response.body).to include("Sites")
       end
@@ -40,7 +40,7 @@ RSpec.describe "Admin::Sites", type: :request do
       it "has appropriate title" do
         get new_admin_site_url(host: admin_host)
         expect(response).to be_successful
-        expect(response.body).to include("<title>New Site | PlaceCal Admin</title>")
+        expect(response.body).to include("<title>New Site | MyBackyardToday Admin</title>")
       end
 
       it "tells the user the slug auto-generates from the name when left blank" do
@@ -157,10 +157,10 @@ RSpec.describe "Admin::Sites", type: :request do
       expect(response.body).to include("Leave blank to use #{site.slug}.placecal.org")
     end
 
-    it "says when the domain is served by PlaceCal" do
+    it "says when the domain is served by MyBackyardToday" do
       site.update!(domain: "transdimension.uk")
       get edit_admin_site_url(site, host: admin_host)
-      expect(response.body).to include("Served by PlaceCal at transdimension.uk.")
+      expect(response.body).to include("Served by MyBackyardToday at transdimension.uk.")
     end
 
     it "says when the domain is an external website" do

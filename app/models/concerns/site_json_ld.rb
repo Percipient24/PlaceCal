@@ -11,11 +11,11 @@ module SiteJsonLd
       {
         '@context' => 'https://schema.org',
         '@type' => 'WebSite',
-        'name' => 'PlaceCal',
+        'name' => 'MyBackyardToday',
         'url' => base_url,
         'publisher' => {
           '@type' => 'Organization',
-          'name' => 'PlaceCal',
+          'name' => 'MyBackyardToday',
           'url' => self::DIRECTORY_URL,
           'sameAs' => ['https://twitter.com/PlaceCal']
         }

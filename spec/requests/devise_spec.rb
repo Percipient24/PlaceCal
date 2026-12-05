@@ -52,7 +52,7 @@ RSpec.describe "Devise Pages", type: :request do
 
       expect(response).to redirect_to(new_user_password_path)
       expect(flash[:success]).to eq(
-        "If a PlaceCal account is associated with the submitted email address, password reset instructions have been sent."
+        "If a MyBackyardToday account is associated with the submitted email address, password reset instructions have been sent."
       )
     end
   end
