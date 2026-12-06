@@ -39,6 +39,12 @@ export default class extends Controller {
 		1: "ward",
 	};
 
+	// Ids committed to the output by smart-select (single-option auto-select).
+	// Tracked so they can be un-committed if a deeper level then offers real
+	// choices — otherwise a single-country/state/county tree would silently
+	// save the county as the selected neighbourhood.
+	autoSelectedIds = new Set();
+
 	connect() {
 		console.log("CascadingNeighbourhood: connect called", {
 			selectedId: this.selectedIdValue,
@@ -144,6 +150,7 @@ export default class extends Controller {
 				this.showSelect(target);
 				this.populateSelect(target, data, this.getPlaceholder(level));
 				target.value = data[0].id;
+				this.autoSelectedIds.add(data[0].id);
 				this.updateOutput(data[0].id);
 
 				// Load next level from the parent scope, not the auto-selected item.
@@ -159,7 +166,18 @@ export default class extends Controller {
 				// is what left the picker unusable whenever there was a single country.
 				await this.loadLevel(level - 1, parentId || data[0].id);
 			} else {
-				// Multiple options: show the dropdown
+				// Multiple options: show the dropdown. If the output currently
+				// holds an auto-selected ancestor (e.g. the only county in a
+				// single-county tree), clear it: a more specific choice is now
+				// available and must be made explicitly, not defaulted to the
+				// county. Manually selected ancestors are left alone.
+				if (
+					this.hasOutputTarget &&
+					this.autoSelectedIds.has(Number(this.outputTarget.value))
+				) {
+					this.updateOutput(null);
+				}
+				this.autoSelectedIds.clear();
 				this.showSelect(target);
 				this.populateSelect(target, data, this.getPlaceholder(level));
 				// Add a "skip" option so users can bypass this optional level
@@ -211,6 +229,8 @@ export default class extends Controller {
 
 	// Generic level change handler
 	async levelChanged(level, selectedId) {
+		// A manual choice supersedes any auto-select commits
+		this.autoSelectedIds.clear();
 		if (!selectedId) {
 			this.clearLevelsBelow(level);
 			this.revertToHighestSelected();

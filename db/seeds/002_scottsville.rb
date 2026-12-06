@@ -76,7 +76,8 @@ module SeedScottsville
         n.parent = Neighbourhood.find_by(name: town['county'], unit: :county) || county
         n.level = 2
       end
-      zips = (town['zips'] || {}).keys.join(', ')
+      raw_zips = town['zips'] || {}
+      zips = raw_zips.is_a?(Array) ? raw_zips.join(', ') : raw_zips.keys.join(', ')
       $stdout.puts "  District (town): #{district.name} (#{town_code}) — ZIPs: #{zips}"
     end
   end
