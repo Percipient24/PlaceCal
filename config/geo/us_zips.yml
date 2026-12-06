@@ -39,6 +39,46 @@ towns:
       "14580": # ZIP centroid (zippopotam.us)
         latitude: 43.0297
         longitude: -77.5734
+  # Rochester, NY (Monroe County) — the city's 29 ZIPs. Listed as a bare array:
+  # with no per-ZIP coords each ZIP falls back to the town centroid below as its
+  # pin (street-level addresses still get precise coords from the Census geocoder).
+  ROCHESTER:
+    place: Rochester
+    county: Monroe County
+    state: NY
+    state_name: New York
+    latitude: 43.1566
+    longitude: -77.6088
+    zips:
+      - "14601"
+      - "14602"
+      - "14603"
+      - "14604"
+      - "14605"
+      - "14606"
+      - "14607"
+      - "14608"
+      - "14609"
+      - "14610"
+      - "14611"
+      - "14612"
+      - "14613"
+      - "14614"
+      - "14615"
+      - "14616"
+      - "14617"
+      - "14618"
+      - "14619"
+      - "14620"
+      - "14621"
+      - "14622"
+      - "14623"
+      - "14624"
+      - "14625"
+      - "14626"
+      - "14627"
+      - "14660"
+      - "14692"
 
 # Stub returned for any unlisted ZIP in the test environment.
 default:

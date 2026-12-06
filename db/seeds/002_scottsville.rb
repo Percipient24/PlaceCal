@@ -2,12 +2,15 @@
 
 require 'yaml'
 
-# Seeds the US neighbourhood hierarchy for this deployment (Scottsville, NY):
+# Seeds the US neighbourhood hierarchy for this deployment (Scottsville, Webster
+# and Rochester, NY — see config/geo/us_zips.yml for the covered towns):
 #
 #   United States (country, level 5)
 #   └── New York (region, level 4)
 #       └── Monroe County (county, level 3)
-#           └── Scottsville (district, level 2, unit_code_value = town code "SCOTTSVL")
+#           ├── Scottsville (district, level 2, unit_code_value = town code "SCOTTSVL")
+#           ├── Webster (district, level 2, unit_code_value = town code "WEBSTER")
+#           └── Rochester (district, level 2, unit_code_value = town code "ROCHESTER")
 #
 # The TOWN is the primary geographic unit, not the ZIP: config/geo/us_zips.yml is
 # keyed by town (each listing the ZIPs that resolve to it), one district-level
@@ -25,7 +28,7 @@ module SeedScottsville
   def self.run # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
     return if TOWNS.empty?
 
-    $stdout.puts 'Neighbourhoods - Scottsville, NY (USA)'
+    $stdout.puts 'Neighbourhoods - US towns (config/geo/us_zips.yml)'
 
     country = Neighbourhood.find_or_create_by!(unit_code_value: COUNTRY_CODE) do |n|
       n.name = 'United States'
