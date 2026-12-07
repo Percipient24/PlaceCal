@@ -22,6 +22,8 @@ class PartnerPolicy < ApplicationPolicy
     return true if user.admin_for_partner?(record.id)
     return true if user.partnership_admin_for_partner?(record.id)
     return true if user.neighbourhood_admin_for_partner?(record.id)
+    # A citizen under a Partnership can edit partners in their partnership(s)
+    return true if user.partner_in_own_partnership?(record.id)
 
     false
   end

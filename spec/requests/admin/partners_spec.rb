@@ -346,6 +346,41 @@ RSpec.describe "Admin::Partners", type: :request do
   end
 
   describe "PUT /admin/partners/:id" do
+    context "as a citizen under a partnership" do
+      let(:partnership) { create(:partnership) }
+      let(:user) { create(:partnership_admin, partnership_tag: partnership) }
+      let(:partner) do
+        partner = create(:partner)
+        partner.tags << partnership
+        partner
+      end
+      let(:partner_outside) { create(:partner) }
+
+      before { sign_in user }
+
+      it "can update a partner in their partnership" do
+        put admin_partner_url(partner, host: admin_host), params: {
+          partner: { name: "Renamed By Partnership Citizen" }
+        }
+
+        expect(response).to be_redirect
+        expect(partner.reload.name).to eq("Renamed By Partnership Citizen")
+      end
+
+      it "cannot update a partner outside their partnership" do
+        put admin_partner_url(partner_outside, host: admin_host), params: {
+          partner: { name: "Should Not Change" }
+        }
+
+        expect(partner_outside.reload.name).not_to eq("Should Not Change")
+      end
+
+      it "can open the edit page for a partner in their partnership" do
+        get edit_admin_partner_url(partner, host: admin_host)
+        expect(response).to be_successful
+      end
+    end
+
     context "bad image upload" do
       let(:user) { create(:root_user) }
       let(:partner) { create(:riverside_partner) }

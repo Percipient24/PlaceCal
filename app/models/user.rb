@@ -191,6 +191,12 @@ class User < ApplicationRecord
   end
 
   # @param partner_id [Integer]
+  # @return [Boolean] whether the partner belongs to one of the user's partnerships, anywhere
+  def partner_in_own_partnership?(partner_id)
+    partner_in_partnership_scope?(partner_id)
+  end
+
+  # @param partner_id [Integer]
   # @return [Boolean] whether user admins this partner via neighbourhood scope only
   def neighbourhood_admin_for_partner?(partner_id)
     partner_id.present? &&
