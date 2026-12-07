@@ -97,7 +97,7 @@ class Views::Layouts::Admin::Application < Phlex::HTML
         render_menu_toggle
         link_to admin_root_path, class: 'flex items-center gap-2 font-bold text-lg text-white hover:text-placecal-orange transition-colors' do
           span(class: 'text-placecal-orange') { 'MyBackyardToday' }
-          span(class: 'text-xs font-normal text-gray-400') { t('admin.topbar.admin') }
+          span(class: 'text-xs font-normal text-gray-400') { t("admin.topbar.role.#{current_user&.admin_role_label_key || :admin}") }
         end
       end
 

@@ -40,4 +40,39 @@ RSpec.describe "Admin layout", type: :request do
     expect(document.css("#admin-sidebar h2").map(&:text)).to include(I18n.t("admin.leftbar.content_types"))
     expect(document.css("#admin-sidebar h6, #admin-sidebar nav")).to be_empty
   end
+
+  describe "topbar role label" do
+    def topbar_label_for(user)
+      sign_in user
+      get "http://#{admin_host}/partners"
+      Nokogiri::HTML(response.body).at_css("header a[href='#{admin_root_path}'] span:last-child").text.strip
+    end
+
+    it "shows Root Admin for a root user" do
+      expect(topbar_label_for(root_user)).to eq("Root Admin")
+    end
+
+    it "shows National Admin for a national admin" do
+      user = create(:user, role: "national_admin")
+      expect(topbar_label_for(user)).to eq("National Admin")
+    end
+
+    it "shows Editor for an editor" do
+      expect(topbar_label_for(create(:editor_user))).to eq("Editor")
+    end
+
+    it "shows Partnership Admin for a citizen with a partnership" do
+      user = create(:partnership_admin)
+      expect(topbar_label_for(user)).to eq("Partnership Admin")
+    end
+
+    it "shows Partner Admin for a citizen with a partner but no partnership" do
+      user = create(:partner_admin)
+      expect(topbar_label_for(user)).to eq("Partner Admin")
+    end
+
+    it "shows Admin for a citizen with no associations" do
+      expect(topbar_label_for(create(:citizen_user))).to eq("Admin")
+    end
+  end
 end

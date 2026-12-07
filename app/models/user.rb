@@ -276,6 +276,19 @@ class User < ApplicationRecord
     root? || national_admin? || editor? || neighbourhood_admin? || partner_admin? || partnership_admin? || site_admin?
   end
 
+  # Which label the admin topbar shows for this user, by effective scope:
+  # role first, then what a citizen is attached to.
+  # @return [Symbol] a key under admin.topbar.role
+  def admin_role_label_key
+    return :root_admin if root?
+    return :national_admin if national_admin?
+    return :editor if editor?
+    return :partnership_admin if partnership_admin?
+    return :partner_admin if partner_admin?
+
+    :admin
+  end
+
   # @return [String] comma-separated list of active admin role names
   def admin_roles
     types = []

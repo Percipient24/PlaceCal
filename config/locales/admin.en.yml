@@ -189,8 +189,14 @@ en:
     # =========================================================================
 
     topbar:
-      admin: "Admin"
       menu: "Menu"
+      role:
+        admin: "Admin"
+        editor: "Editor"
+        national_admin: "National Admin"
+        partner_admin: "Partner Admin"
+        partnership_admin: "Partnership Admin"
+        root_admin: "Root Admin"
       sign_out: "Sign out"
 
     leftbar:
