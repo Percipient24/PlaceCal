@@ -255,10 +255,6 @@ en:
     free_wifi:
       title: "Public Wifi"
       empty_message: "Information about getting public wifi coming soon."
-    getting_help:
-      title: "MyBackyardToday Support"
-      description: "You can find out more about how MyBackyardToday works in our handbook."
-      link: "Handbook"
     adding_events:
       title: "Adding Your Events"
       description: "Want to add your organization's events? Something on we should know about?"

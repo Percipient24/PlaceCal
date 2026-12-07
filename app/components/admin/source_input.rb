@@ -26,7 +26,6 @@ class Components::Admin::SourceInput < Components::Admin::Base
 
   def render_source_field
     Field(for: @form.field_id(:source), label: I18n.t('activerecord.attributes.calendar.source'), required: true,
-          hint: I18n.t('admin.calendars.handbook_hint_html').html_safe,
           data: calendar_source_data) do |f|
       div(class: 'flex gap-2') do
         raw(@form.input_field(:source, **f.aria,

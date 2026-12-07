@@ -20,22 +20,19 @@ class Components::Sites::Footer < Components::Base
   def view_template
     footer(**part(:root, class: 'bg-foreground text-background text-detail leading-normal py-12 print:hidden')) do
       div(class: 'container-public') do
-        UI::Grid(cols: footer_cols) { render_footer_content }
+        # One column at every breakpoint, like the header's middle-breakpoint
+        # layout: the lockup gets a full-width row, with the nav and enquiries
+        # stacked below it.
+        UI::Grid(cols: { base: 1 }) { render_footer_content }
       end
     end
   end
 
   private
 
-  def footer_cols
-    return { lg: 3 } unless @site&.site_admin
-
-    { md: 2, lg: 3 }
-  end
-
   def render_footer_content
     render_logo
-    hr(class: "#{HR} lg:hidden")
+    hr(class: HR)
     render_nav
     render_site_enquiries if @site&.site_admin
     render_general_enquiries
@@ -45,14 +42,16 @@ class Components::Sites::Footer < Components::Base
 
   # The brand lockup (wordmark + site name) instead of the PlaceCal logo.
   def render_logo
-    div(class: 'col-span-full lg:col-span-1 self-center') do
+    # ms reserves the wordmark's negative left offset, exactly as the header's
+    # branding does, so the logo never stretches out of the container.
+    div(class: 'col-span-full self-center ms-[1.775em] max-[600px]:ms-[2em]') do
       Shared::BrandLockup(name: @site&.name || t('navigation.directory.home'),
                           logo_src: '/images/logo/mybackyard_today_logo-light.svg', inline: true)
     end
   end
 
   def render_nav
-    div(class: 'col-span-full lg:col-span-2 text-base') do
+    div(class: 'col-span-full text-base') do
       h2(class: HEADING, id: 'footer-nav-heading') { t('footer.site_navigation') }
       # Named, so a screen reader's landmark menu distinguishes this nav from
       # the header's rather than listing "navigation" twice.
@@ -86,14 +85,13 @@ class Components::Sites::Footer < Components::Base
 
   def core_nav_links
     [
-      [t('navigation.site.home'), root_path],
       [t('navigation.site.events'), events_path],
       [t('navigation.site.partners'), partners_path]
     ]
   end
 
   def render_site_enquiries
-    div(class: 'col-span-full md:col-span-1 lg:col-start-2') do
+    div(class: 'col-span-full') do
       h2(class: HEADING) { t('footer.site_enquiries', site: @site.name) }
       p(class: 'my-2') { @site.site_admin.full_name }
       p(class: 'my-2') { render_site_contact_info }
@@ -112,13 +110,8 @@ class Components::Sites::Footer < Components::Base
     UI::Link(href: "mailto:#{@site.site_admin.email}", tone: :inherit) { @site.site_admin.email }
   end
 
-  # Without site enquiries, general enquiries takes the regional column too.
-  def general_span
-    @site&.site_admin ? 'md:col-span-1' : 'lg:col-start-2 lg:col-span-2'
-  end
-
   def render_general_enquiries
-    div(class: "col-span-full #{general_span}") do
+    div(class: 'col-span-full') do
       h2(class: HEADING) { t('footer.general_enquiries') }
       p(class: 'my-2') { t('footer.get_in_touch') }
       p(class: 'my-2') do

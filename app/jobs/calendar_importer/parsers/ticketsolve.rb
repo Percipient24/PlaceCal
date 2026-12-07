@@ -7,7 +7,6 @@
 module CalendarImporter::Parsers
   class Ticketsolve < Xml
     NAME = 'Ticketsolve'
-    HANDBOOK_PAGE = 'ticketsolve'
     TIER = :silver
     TICKETING = true
     KEY = 'ticket-solve'

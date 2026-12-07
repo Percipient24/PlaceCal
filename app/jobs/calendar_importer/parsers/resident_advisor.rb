@@ -3,7 +3,6 @@
 module CalendarImporter::Parsers
   class ResidentAdvisor < Base
     NAME = 'Resident Advisor'
-    HANDBOOK_PAGE = 'resident-advisor-ra'
     TIER = :bronze
     TICKETING = true
     KEY = 'residentadvisor'

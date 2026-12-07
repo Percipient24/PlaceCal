@@ -197,10 +197,9 @@ en:
       build: "Build"
       calendar_sources: "Calendar sources"
       content_types: "Content types"
-      discord: "Discord"
+      email_support: "Email Support"
       find_event: "Find an event"
       get_support: "Get support"
-      handbook: "Handbook"
       import_status: "Import status"
       in_development: "In development"
       label: "Main navigation"
@@ -224,7 +223,6 @@ en:
         calendars_total: "%{count} total"
         errors: "Errors"
         events_this_week: "Events this week"
-        need_help: "Need help?"
         partners: "Partners"
         queue: "Queue"
         working: "Working"
@@ -255,8 +253,6 @@ en:
       links:
         all_calendars: "All Calendars"
         all_partners: "All Partners"
-        discord: "Discord"
-        handbook: "Handbook"
 
     missing_permissions:
       title: "Missing Permissions"
@@ -330,7 +326,6 @@ en:
         queued: "Calendar added to the import queue"
         updated: "Calendar successfully updated"
         updated_and_queued: "Calendar updated. Its events are being imported again with the new settings."
-      handbook_hint_html: 'See the <a href="https://handbook.mybackyard.today/reference/supported-calendar-sources" class="link underline hover:no-underline text-placecal-orange-dark" target="_blank">handbook</a> for setup instructions'
       wizard:
         title: "Create a New Calendar"
         subtitle: "Connect an event source to start importing events into MyBackyardToday"
@@ -852,7 +847,7 @@ en:
         domain_hint: "Leave blank to use %{subdomain}. Set it for a custom domain, or for the site's own external website. MyBackyardToday serves a domain only once it is in the production host list and its DNS points at MyBackyardToday."
         domain_placeholder: "example.org"
         domain_served: "Served by MyBackyardToday at %{domain}."
-        hero_handbook_link: "See handbook for guidance"
+        hero_image_guide_link: "See the image guide"
         hero_image_description: "The large image at the top of your site's homepage."
         hero_text_hint: "Large text for the homepage banner"
         image_credit_hint: "Who took this photo?"

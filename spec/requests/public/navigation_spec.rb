@@ -25,13 +25,12 @@ RSpec.describe "Public site navigation", type: :request do
       site.update!(contact_email: "hello@example.com")
     end
 
-    it "derives Home, Events, Partners, News and the join link" do
+    it "derives Events, Partners, News and the join link (no Home: the logo links home)" do
       get "http://navsite.lvh.me"
 
       expect(response).to be_successful
       expect(nav_labels).to eq(
         [
-          I18n.t("navigation.site.home"),
           I18n.t("navigation.site.events"),
           I18n.t("navigation.site.partners"),
           I18n.t("navigation.site.news"),
@@ -48,7 +47,6 @@ RSpec.describe "Public site navigation", type: :request do
       expect(response).to be_successful
       expect(nav_labels).to eq(
         [
-          I18n.t("navigation.site.home"),
           I18n.t("navigation.site.events"),
           I18n.t("navigation.site.partners")
         ]
@@ -108,16 +106,15 @@ RSpec.describe "Public site navigation", type: :request do
       site.update!(contact_email: "hello@example.com")
     end
 
-    # Region is sticky via links, not state (D20), and only the three links
+    # Region is sticky via links, not state (D20), and only the links
     # that can actually be filtered carry it.
-    it "carries the region on Home, Events and Partners only" do
+    it "carries the region on Events and Partners only" do
       get "http://navsite.lvh.me?region=#{north.slug}"
 
       hrefs = Nokogiri::HTML(response.body).css("nav[data-scope='navigation'][data-part='menu'] ul li a").map { |a| a["href"] }
 
       expect(hrefs).to eq(
         [
-          "/?region=#{north.slug}",
           "/events?region=#{north.slug}",
           "/partners?region=#{north.slug}",
           get_in_touch_path

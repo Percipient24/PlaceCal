@@ -15,9 +15,6 @@ module CalendarImporter::Parsers
     TIER = nil
     TIERS = %i[gold silver bronze].freeze
     NAME = ''
-    # The source's page under HANDBOOK_SOURCES_URL
-    HANDBOOK_PAGE = nil
-    HANDBOOK_SOURCES_URL = 'https://handbook.mybackyard.today/reference/supported-calendar-sources'
     KEY = ''
 
     # Upstream hiccups (timeout, rate limit, server errors) worth retrying with backoff
@@ -27,10 +24,6 @@ module CalendarImporter::Parsers
     HTTP_MAX_REDIRECTS = 5
     JSON_LD_CONTEXT_HOSTS = %w[schema.org www.schema.org].freeze
 
-    def self.handbook_url
-      "#{HANDBOOK_SOURCES_URL}/#{self::HANDBOOK_PAGE}" if self::HANDBOOK_PAGE
-    end
-
     def self.requires_api_token?
       false
     end
@@ -39,7 +32,7 @@ module CalendarImporter::Parsers
     def self.as_source
       field_map = event_class.field_map
       {
-        key: self::KEY, name: self::NAME, domains: self::DOMAINS, handbook_page: self::HANDBOOK_PAGE,
+        key: self::KEY, name: self::NAME, domains: self::DOMAINS,
         tier: self::TIER, ticketing: self::TICKETING, requires_api_token: requires_api_token?,
         imports: CalendarImporter::Events::Base::FIELDS.keys.select { |field| field_map[field].present? }
       }

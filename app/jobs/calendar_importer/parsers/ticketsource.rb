@@ -7,7 +7,6 @@ module CalendarImporter
   module Parsers
     class Ticketsource < ApiBase
       NAME = 'TicketSource'
-      HANDBOOK_PAGE = 'ticketsource'
       TIER = :silver
       TICKETING = true
       KEY = 'ticketsource'

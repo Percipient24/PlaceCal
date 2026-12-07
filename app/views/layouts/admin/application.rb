@@ -183,19 +183,18 @@ class Views::Layouts::Admin::Application < Phlex::HTML
 
   def leftbar_support_links
     leftbar_section(t('admin.leftbar.get_support')) do
-      admin_nav_link(t('admin.leftbar.handbook'), 'https://handbook.mybackyard.today/', :book)
-      admin_nav_link(t('admin.leftbar.discord'), 'http://discord.gfsc.studio/', :chat)
       admin_nav_link(t('admin.leftbar.report_bug'), 'https://github.com/Percipient24/PlaceCal/issues/new?assignees=&labels=&template=bug_report.md', :bug)
       li do
-        span(class: 'flex items-center gap-2 px-3 py-2 text-sm text-gray-600') do
+        a(href: "mailto:#{t('contact.email')}", class: 'flex items-center gap-2 px-3 py-2 text-sm rounded-md text-gray-700 hover:bg-gray-200 transition-colors') do
           icon(:mail, size: '4')
-          plain t('contact.email')
+          span(class: 'flex-1') { t('admin.leftbar.email_support') }
         end
       end
     end
   end
 
   def leftbar_dev_links
+    return if current_user.citizen?
     return unless policy(Article).index? || policy(Tag).index? || policy(Supporter).index?
 
     leftbar_section(t('admin.leftbar.in_development')) do
@@ -223,7 +222,8 @@ class Views::Layouts::Admin::Application < Phlex::HTML
   end
 
   def leftbar_build_info
-    div(class: 'px-5 mt-8 text-xs text-gray-600 flex items-center gap-1') do
+    # Kept in the markup but hidden with CSS
+    div(class: 'hidden px-5 mt-8 text-xs text-gray-600 flex items-center gap-1') do
       icon(:code, size: '3')
       plain "#{t('admin.leftbar.build')}: "
       code(class: 'font-mono') do

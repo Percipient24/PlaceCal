@@ -183,8 +183,6 @@ en:
         - key: calendars
           title: Works with the calendars you already use
           summary: Groups keep using the tools they already have. MyBackyardToday reads their calendars and keeps every listing up to date.
-          link: handbook
-          link_label: See every supported calendar source
           items:
             - title: Calendar apps
               icon: calendar
@@ -389,7 +387,7 @@ en:
         items:
           - Your own site listing your partners on your web address.
           - Our comprehensive training course.
-          - Our handbook, monthly drop-ins and email support.
+          - Monthly drop-ins and email support.
       joining:
         heading: What you're joining
         paragraphs:

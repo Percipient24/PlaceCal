@@ -116,7 +116,7 @@ class Views::Admin::Calendars::New < Views::Admin::Base
 
   def render_source_url_field(form)
     Field(for: form.field_id(:source), label: attr_label(:calendar, :source), required: true, prominent: true,
-          hint: t('admin.calendars.handbook_hint_html').html_safe, class: 'bg-base-200/50 rounded-xl p-6',
+          class: 'bg-base-200/50 rounded-xl p-6',
           data: calendar_source_data) do |f|
       div(class: 'flex gap-2') do
         raw form.input_field(:source, **f.aria,

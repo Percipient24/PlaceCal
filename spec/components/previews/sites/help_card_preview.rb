@@ -11,11 +11,6 @@ class Sites::HelpCardPreview < Lookbook::Preview
     render Components::Sites::HelpCard.new(variant: :free_wifi)
   end
 
-  # @label Getting help
-  def getting_help
-    render Components::Sites::HelpCard.new(variant: :getting_help)
-  end
-
   # @notes The :adding_events variant requires a Site with a site_admin,
   # so it is not previewed here. It renders nothing when site is nil.
 end

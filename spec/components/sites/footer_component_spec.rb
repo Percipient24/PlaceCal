@@ -135,7 +135,6 @@ RSpec.describe Components::Sites::Footer, type: :component do
 
       expect(page.all("footer nav ul li a").map(&:text)).to eq(
         [
-          I18n.t("navigation.site.home"),
           I18n.t("navigation.site.events"),
           I18n.t("navigation.site.partners"),
           I18n.t("navigation.site.accessibility"),

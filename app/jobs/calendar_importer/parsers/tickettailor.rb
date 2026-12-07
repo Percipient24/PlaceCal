@@ -8,7 +8,6 @@ module CalendarImporter
   module Parsers
     class Tickettailor < ApiBase
       NAME = 'Ticket Tailor'
-      HANDBOOK_PAGE = 'ticket-tailor'
       TIER = :silver
       TICKETING = true
       KEY = 'tickettailor'

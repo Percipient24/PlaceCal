@@ -88,6 +88,19 @@ RSpec.describe "Public Sites", type: :request do
       expect(response.body).not_to include(I18n.t("help_card.free_wifi.title"))
     end
 
+    it "shows the Adding Your Events card but not the support card" do
+      get "http://hulme.lvh.me"
+      expect(response.body).to include(I18n.t("help_card.adding_events.title"))
+      expect(response.body).not_to include("MyBackyardToday Support")
+    end
+
+    it "centers the Adding Your Events card" do
+      get "http://hulme.lvh.me"
+      card = Nokogiri::HTML(response.body).at_css("div.max-w-sm.mx-auto")
+      expect(card).to be_present
+      expect(card.text).to include(I18n.t("help_card.adding_events.title"))
+    end
+
     context "with computer access tag" do
       let!(:computers_tag) { create(:tag, name: "computers") }
       let!(:partner) { create(:partner, address: create(:address, neighbourhood: ward)) }

@@ -7,7 +7,6 @@
 module CalendarImporter::Parsers
   class Eventbrite < Base
     NAME = 'Eventbrite'
-    HANDBOOK_PAGE = 'eventbrite'
     TIER = :silver
     TICKETING = true
     KEY = 'eventbrite'

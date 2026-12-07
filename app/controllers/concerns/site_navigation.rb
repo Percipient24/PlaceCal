@@ -12,16 +12,15 @@ module SiteNavigation
 
   def directory_navigation
     [
-      [t('navigation.directory.home'), root_path],
       [t('navigation.directory.partners'), partners_path],
       [t('navigation.directory.partnerships'), partnerships_path],
       [t('navigation.directory.events'), events_path]
     ]
   end
 
-  # Home, Events, Partners, then News (when the site has published articles),
+  # Events, Partners, then News (when the site has published articles),
   # the theme's in-nav pages, and a Join link when the site takes its own
-  # enquiries (D13).
+  # enquiries (D13). No Home link: the header logo already goes home.
   def sub_site_navigation
     core_navigation + news_navigation + page_navigation + join_navigation
   end
@@ -31,7 +30,6 @@ module SiteNavigation
   def core_navigation
     region_params = current_region ? { region: current_region.slug } : {}
     [
-      [t('navigation.site.home'), root_path(region_params)],
       [t('navigation.site.events'), events_path(region_params)],
       [t('navigation.site.partners'), partners_path(region_params)]
     ]

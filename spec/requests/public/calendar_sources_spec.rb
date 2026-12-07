@@ -36,7 +36,7 @@ RSpec.describe "Calendar sources list", type: :request do
 
   it "describes a source from its parser", :aggregate_failures do
     expect(sources["tickettailor"]).to include(
-      "name" => "Ticket Tailor", "domains" => %w[www.tickettailor.com tickettailor.com], "handbook_page" => "ticket-tailor",
+      "name" => "Ticket Tailor", "domains" => %w[www.tickettailor.com tickettailor.com],
       "tier" => "silver", "ticketing" => true, "requires_api_token" => true
     )
     expect(sources["meetup"]).to include("tier" => "gold", "ticketing" => false, "requires_api_token" => false)

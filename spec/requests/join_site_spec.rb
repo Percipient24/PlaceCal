@@ -65,8 +65,7 @@ RSpec.describe "Join marketing site", type: :request do
           "sustainability" => "http://lvh.me/sustainability",
           "mcp" => "http://lvh.me/mcp",
           "directory" => "http://lvh.me",
-          "source_code" => "https://github.com/Percipient24/PlaceCal",
-          "handbook" => "https://handbook.mybackyard.today/reference/supported-calendar-sources/"
+          "source_code" => "https://github.com/Percipient24/PlaceCal"
         }
         I18n.t("join.features.groups").select { |group| group[:link] }.each do |group|
           link = page.at_css("section##{group[:key]} a")

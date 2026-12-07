@@ -34,12 +34,12 @@ class Components::Shared::Impressum < Components::Base
   def render_company_details
     p(class: 'my-2') do
       plain copyright
-      br
-      plain t('colophon.company')
-      br
-      plain t('colophon.address')
+      # br
+      # plain t('colophon.company')
+      # br
+      # plain t('colophon.address')
     end
-    p(class: 'my-2') do
+    p(class: 'my-2 hidden') do
       plain t('colophon.build')
       whitespace
       tag.tt { link_to(AppVersion.label(fallback: 'main'), AppVersion.url, class: UI::Link.css(tone: :inherit)) }

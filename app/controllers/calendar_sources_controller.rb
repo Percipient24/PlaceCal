@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# The public list of calendar sources, read by the handbook's build
+# The public list of calendar sources
 class CalendarSourcesController < ApplicationController
   SCHEMA_VERSION = 1
   CACHE_TTL = 1.hour

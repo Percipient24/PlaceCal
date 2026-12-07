@@ -87,7 +87,6 @@ class Views::Admin::Pages::Home < Views::Admin::Base
       StatCard(
         label: t('admin.dashboard.stats.events_this_week'), value: total_events_this_week.to_s, icon: :calendar
       )
-      render_handbook_link
     end
   end
 
@@ -118,27 +117,6 @@ class Views::Admin::Pages::Home < Views::Admin::Base
       span(class: "text-lg font-bold #{color_class}") { count.to_s }
       span(class: 'text-[10px] text-gray-600 ml-0.5') { label_text }
       span(class: 'sr-only') { " (#{tooltip_text})" }
-    end
-  end
-
-  def render_handbook_link
-    link_to('https://handbook.mybackyard.today/', target: '_blank',
-                                                  class: 'card bg-base-100 border border-base-300 shadow-sm ' \
-                                                         'hover:border-placecal-orange/30 transition-all group', rel: 'noopener') do
-      div(class: 'card-body p-3') do
-        div(class: 'flex items-center justify-between') do
-          span(class: 'text-xs text-gray-600 group-hover:text-placecal-orange transition-colors') do
-            plain t('admin.dashboard.stats.need_help')
-          end
-          icon(:external_link, size: '4', css_class: 'text-gray-400 group-hover:text-placecal-orange/50 transition-colors')
-        end
-        div(class: 'flex items-center gap-2 mt-1') do
-          icon(:book, size: '5', css_class: 'text-gray-500 group-hover:text-placecal-orange transition-colors')
-          span(class: 'text-sm font-medium text-gray-600 group-hover:text-base-content transition-colors') do
-            plain t('admin.dashboard.links.handbook')
-          end
-        end
-      end
     end
   end
 
@@ -375,10 +353,6 @@ class Views::Admin::Pages::Home < Views::Admin::Base
       div(class: 'space-y-1') do
         render_quick_link(admin_calendars_path, :calendar, t('admin.dashboard.links.all_calendars'))
         render_quick_link(admin_partners_path, :partner, t('admin.dashboard.links.all_partners'))
-        render_quick_link('https://handbook.mybackyard.today/', :book, t('admin.dashboard.links.handbook'),
-                          external: true)
-        render_quick_link('http://discord.gfsc.studio/', :chat, t('admin.dashboard.links.discord'),
-                          external: true)
       end
     end
   end

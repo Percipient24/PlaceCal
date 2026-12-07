@@ -951,7 +951,6 @@ RSpec.describe "Public Events", type: :request do
       it "carries the region on the site navigation links" do
         get events_url(host: "regions.lvh.me", region: north_tag.slug)
 
-        expect(response.body).to include(%(href="/?region=#{north_tag.slug}"))
         expect(response.body).to include(%(href="/events?region=#{north_tag.slug}"))
         expect(response.body).to include(%(href="/partners?region=#{north_tag.slug}"))
       end

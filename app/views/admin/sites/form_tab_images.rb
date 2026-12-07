@@ -122,7 +122,7 @@ class Views::Admin::Sites::FormTabImages < Views::Admin::Base
         plain t('admin.sites.fields.hero_image_description')
         whitespace
         a(href: 'https://gfsc.notion.site/Homepage-Images-f0a19b7f8f5446948bc4601950c9a0a2',
-          class: 'link text-placecal-orange-dark', target: '_blank') { t('admin.sites.fields.hero_handbook_link') }
+          class: 'link text-placecal-orange-dark', target: '_blank') { t('admin.sites.fields.hero_image_guide_link') }
       end
 
       div(data: { controller: 'image-preview' }) do

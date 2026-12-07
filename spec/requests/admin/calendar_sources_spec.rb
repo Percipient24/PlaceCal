@@ -51,10 +51,9 @@ RSpec.describe "Admin calendar sources", type: :request do
         expect(rows.keys).to match_array(CalendarImporter::CalendarImporter::PARSERS.map { |parser| parser::NAME })
       end
 
-      it "links each source to its handbook page" do
-        links = page.css("tbody th a").to_h { |link| [link.text.strip, link[:href]] }
-        expect(links.size).to eq(CalendarImporter::CalendarImporter::PARSERS.size)
-        expect(links["Ticket Tailor"]).to eq("https://handbook.mybackyard.today/reference/supported-calendar-sources/ticket-tailor")
+      it "lists source names as plain text, with no external links" do
+        expect(page.css("tbody th a")).to be_empty
+        expect(response.body).not_to include("handbook.mybackyard.today")
       end
 
       it "gives each source its tier, with what the tiers mean under the table", :aggregate_failures do

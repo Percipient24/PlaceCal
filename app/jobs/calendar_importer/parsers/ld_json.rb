@@ -3,7 +3,6 @@
 module CalendarImporter::Parsers
   class LdJson < Base
     NAME = 'JSON-LD'
-    HANDBOOK_PAGE = 'json-ld-generic'
     TIER = :gold
     KEY = 'ld-json'
 
