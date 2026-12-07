@@ -23,7 +23,7 @@ RSpec.describe PartnerPolicy, type: :policy do
     it { is_expected.to permit_action(:create) }
     it { is_expected.to permit_action(:new) }
     it { is_expected.to permit_action(:setup) }
-    it { is_expected.to forbid_action(:index) }
+    it { is_expected.to permit_action(:index) }
     it { is_expected.to forbid_action(:show) }
     it { is_expected.to forbid_action(:update) }
     it { is_expected.to forbid_action(:destroy) }
@@ -180,6 +180,22 @@ RSpec.describe PartnerPolicy, type: :policy do
         scope = Pundit.policy_scope(user, Partner)
         expect(scope).to include(user.partners.first)
         expect(scope).not_to include(partner1)
+      end
+    end
+
+    describe "for a citizen under a partnership (no neighbourhoods)" do
+      let(:partnership) { create(:partnership) }
+      let(:user) { create(:partnership_admin, partnership_tag: partnership) }
+      let!(:partner_in_partnership) do
+        partner = create(:partner)
+        partner.tags << partnership
+        partner
+      end
+
+      it "returns only partners in their partnership(s)" do
+        scope = Pundit.policy_scope(user, Partner)
+        expect(scope).to include(partner_in_partnership)
+        expect(scope).not_to include(partner1, partner2)
       end
     end
   end

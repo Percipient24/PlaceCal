@@ -553,5 +553,26 @@ RSpec.describe "Admin::Partners Datatable JSON API", type: :request do
         expect(actions_cell).to include("href=")
       end
     end
+
+    context "as a citizen under a partnership" do
+      let(:partnership) { create(:partnership) }
+      let(:user) { create(:partnership_admin, partnership_tag: partnership) }
+      let!(:partner_in_partnership) do
+        partner = create(:partner, name: "In Partnership")
+        partner.tags << partnership
+        partner
+      end
+      let!(:partner_outside) { create(:partner, name: "Outside Partnership") }
+
+      it "returns only partners in their partnership(s)" do
+        datatable_request
+
+        json = response.parsed_body
+        names = json["data"].map { |row| row["name"] }.join
+        expect(json["recordsTotal"]).to eq(1)
+        expect(names).to include("In Partnership")
+        expect(names).not_to include("Outside Partnership")
+      end
+    end
   end
 end

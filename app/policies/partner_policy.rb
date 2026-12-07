@@ -2,7 +2,7 @@
 
 class PartnerPolicy < ApplicationPolicy
   def index?
-    user.root? || user.neighbourhood_admin? || user.partner_admin?
+    user.root? || user.neighbourhood_admin? || user.partner_admin? || user.partnership_admin?
   end
 
   def show?
@@ -82,17 +82,26 @@ class PartnerPolicy < ApplicationPolicy
         user_partnership_tag_ids = user.tags.map(&:id)
 
         # If the user is a partner admin,
-        # or if they manage their partnership tag AND they neighbourhood admin for them
-        clause = <<~SQL.squish
-          partners_users.user_id = ? OR
-            (
-            partner_tags.tag_id IN (?) AND
-              (
-                addresses.neighbourhood_id IN (?)
-                OR service_areas.neighbourhood_id IN (?)
-              )
-            )
-        SQL
+        # or if they manage their partnership tag AND they neighbourhood admin for them.
+        # A partnership admin with no neighbourhoods of their own sees every
+        # partner in their partnership(s), wherever it is located.
+        clause = if user_neighbourhood_ids.any?
+                   <<~SQL.squish
+                     partners_users.user_id = ? OR
+                       (
+                       partner_tags.tag_id IN (?) AND
+                         (
+                           addresses.neighbourhood_id IN (?)
+                           OR service_areas.neighbourhood_id IN (?)
+                         )
+                       )
+                   SQL
+                 else
+                   <<~SQL.squish
+                     partners_users.user_id = ? OR
+                       partner_tags.tag_id IN (?)
+                   SQL
+                 end
 
         scope
           .left_outer_joins(:users, :tags, :address, :service_areas)
@@ -100,8 +109,8 @@ class PartnerPolicy < ApplicationPolicy
             clause,
             user.id,
             user_partnership_tag_ids,
-            user_neighbourhood_ids,
-            user_neighbourhood_ids
+            *user_neighbourhood_ids,
+            *user_neighbourhood_ids
           ).distinct
 
       else

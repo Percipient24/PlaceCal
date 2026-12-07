@@ -3,6 +3,18 @@
 require "rails_helper"
 
 RSpec.describe "Admin::Partners", type: :request do
+  # Links inside the leftbar "Content types" section of the admin layout
+  def content_types_nav_links
+    doc = Nokogiri::HTML(response.body)
+    h2 = doc.css("h2").find { |h| h.text.strip == "Content types" }
+    return [] unless h2
+
+    ul = h2.at_xpath("following-sibling::ul[1]")
+    return [] unless ul
+
+    ul.css("a").map { |a| [a["href"], a.text.strip] }
+  end
+
   describe "GET /admin/partners" do
     context "as an unauthenticated user" do
       it "redirects to login" do
@@ -20,6 +32,25 @@ RSpec.describe "Admin::Partners", type: :request do
         # Citizens can access the page but see an empty list via policy_scope
         get admin_partners_url(host: admin_host)
         expect(response).to be_successful
+      end
+
+      it "does not show Partners in the Content Types nav" do
+        get admin_root_url(host: admin_host)
+        expect(response).to be_successful
+        expect(content_types_nav_links).not_to include([admin_partners_path, "Partners"])
+      end
+    end
+
+    context "as a citizen under a partnership" do
+      let(:partnership) { create(:partnership) }
+      let(:user) { create(:partnership_admin, partnership_tag: partnership) }
+
+      before { sign_in user }
+
+      it "shows Partners in the Content Types nav" do
+        get admin_root_url(host: admin_host)
+        expect(response).to be_successful
+        expect(content_types_nav_links).to include([admin_partners_path, "Partners"])
       end
     end
 
