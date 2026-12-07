@@ -10,7 +10,7 @@ class PartnerPolicy < ApplicationPolicy
   end
 
   def create?
-    user.root? || user.neighbourhood_admin?
+    user.root? || user.neighbourhood_admin? || user.partnership_admin?
   end
 
   def new?

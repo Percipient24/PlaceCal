@@ -589,6 +589,41 @@ RSpec.describe "Admin::Partners", type: :request do
         expect(neighbourhood_inputs).to include(ward.id.to_s)
       end
     end
+
+    context "as a citizen under a partnership" do
+      let(:partnership) { create(:partnership) }
+      let(:user) { create(:partnership_admin, partnership_tag: partnership) }
+      let(:ward) { create(:riverside_ward) }
+      let(:service_area_params) do
+        { "0" => { neighbourhood_id: ward.id.to_s, _destroy: "false" } }
+      end
+
+      before { sign_in user }
+
+      it "creates a partner in their partnership" do
+        expect do
+          post admin_partners_url(host: admin_host), params: {
+            partner: { name: "Partnership Cafe", service_areas_attributes: service_area_params }
+          }
+        end.to change(Partner, :count).by(1)
+
+        partner = Partner.find_by(name: "Partnership Cafe")
+        expect(partner.partnerships).to eq([partnership])
+        expect(response).to be_redirect
+      end
+
+      it "ignores partnership ids from params and keeps the partner in their own partnership" do
+        other_partnership = create(:partnership)
+
+        post admin_partners_url(host: admin_host), params: {
+          partner: { name: "Sneaky Partner", partnership_ids: [other_partnership.id],
+                     service_areas_attributes: service_area_params }
+        }
+
+        partner = Partner.find_by(name: "Sneaky Partner")
+        expect(partner.partnerships).to eq([partnership])
+      end
+    end
   end
 
   describe "DELETE /admin/partners/:id" do

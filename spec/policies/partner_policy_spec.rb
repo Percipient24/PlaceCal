@@ -17,6 +17,18 @@ RSpec.describe PartnerPolicy, type: :policy do
     it { is_expected.to forbid_action(:destroy) }
   end
 
+  describe "for a citizen under a partnership (partnership tag only)" do
+    let(:user) { create(:partnership_admin) }
+
+    it { is_expected.to permit_action(:create) }
+    it { is_expected.to permit_action(:new) }
+    it { is_expected.to permit_action(:setup) }
+    it { is_expected.to forbid_action(:index) }
+    it { is_expected.to forbid_action(:show) }
+    it { is_expected.to forbid_action(:update) }
+    it { is_expected.to forbid_action(:destroy) }
+  end
+
   describe "for a root user" do
     let(:user) { create(:root_user) }
 

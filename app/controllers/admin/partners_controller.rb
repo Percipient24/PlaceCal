@@ -45,6 +45,9 @@ module Admin
     def create
       @partner = Partner.new(permitted_attributes(Partner))
       @partner.accessed_by_user = current_user
+      # Non-root creators can't pick partnerships in the form, so the new
+      # partner goes into their own (e.g. a citizen under a Partnership)
+      @partner.partnerships = current_user.partnerships unless current_user.root?
 
       authorize @partner
 
