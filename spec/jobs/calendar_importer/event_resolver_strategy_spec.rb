@@ -100,6 +100,54 @@ RSpec.describe CalendarImporter::LocationResolver do
       expect(result.match).to eq(:event_address)
     end
 
+    context "with a US venue partner" do
+      let!(:new_york) do
+        create(:neighbourhood, name: "New York", name_abbr: "NY", unit: :region, unit_code_key: "FIPS",
+                               unit_code_value: "36000000", level: 4)
+      end
+      let!(:scottsville) do
+        create(:neighbourhood, name: "Scottsville", unit: :district, unit_code_key: "TOWN",
+                               unit_code_value: "SCOTTSVL", level: 2, parent: new_york)
+      end
+      let!(:legion) do
+        venue_address = create(:address, street_address: "61 Main Street", postcode: "14546", neighbourhood: scottsville)
+        create(:partner, name: "Scottsville American Legion", address: venue_address, can_be_assigned_events: true)
+      end
+
+      it "matches the partner as place when the event address only differs by formatting" do
+        event_data.location = "61 Main St, Scottsville, NY 14546, USA"
+        event_data.postcode = "14546"
+
+        calendar = create_calendar_with(strategy: "event", place: other_address_partner)
+        result = described_class.new(calendar, event_data).resolve
+
+        expect(result.place).to eq(legion)
+        expect(result.match).to eq(:matched_venue)
+      end
+
+      it "matches the partner when the location leads with the venue name before the street" do
+        event_data.location = "Smith Warren Post #367 - American Legion, 61 Main St, Scottsville, NY 14546, USA"
+        event_data.postcode = "14546"
+
+        calendar = create_calendar_with(strategy: "event", place: other_address_partner)
+        result = described_class.new(calendar, event_data).resolve
+
+        expect(result.place).to eq(legion)
+        expect(result.match).to eq(:matched_venue)
+      end
+
+      it "does not match a different building in the same postcode" do
+        event_data.location = "62 Main St, Scottsville, NY 14546, USA"
+        event_data.postcode = "14546"
+
+        calendar = create_calendar_with(strategy: "event", place: other_address_partner)
+        result = described_class.new(calendar, event_data).resolve
+
+        expect(result.place).to be_nil
+        expect(result.match).to eq(:event_address)
+      end
+    end
+
     it "gives no place or address when the location can't be read", :aggregate_failures do
       event_data.location = "Somewhere nice"
       event_data.postcode = ""

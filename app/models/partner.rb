@@ -235,20 +235,38 @@ class Partner < ApplicationRecord
 
   # ==== Class methods ====
 
-  # Find a place-partner whose name matches one of the address street lines.
+  # Find a place-partner at the address: first whose name is one of the address street lines,
+  # then one whose own address is the same building, tolerating formatting differences
+  # ("61 Main St" vs "61 Main Street").
   # @param address [Address] the address to match against
   # @return [Partner, nil]
   def self.matching_venue_for(address)
     return unless address&.street_lines&.any? && address&.postcode
 
-    Partner.visible.left_joins(:address)
-           .find_by(
-             'can_be_assigned_events AND '\
-             'lower(name) IN (:components) AND '\
-             'lower(addresses.postcode) = (:postcode)',
-             components: address.street_lines.map(&:downcase),
-             postcode: address.postcode.downcase
-           )
+    by_name = Partner.visible.left_joins(:address)
+                     .find_by(
+                       'can_be_assigned_events AND '\
+                       'lower(name) IN (:components) AND '\
+                       'lower(addresses.postcode) = (:postcode)',
+                       components: address.street_lines.map(&:downcase),
+                       postcode: address.postcode.downcase
+                     )
+    return by_name if by_name
+
+    matching_venue_by_address(address)
+  end
+
+  # Find a visible place-partner whose address has the same postcode and a street line matching
+  # any of the given address's street lines after abbreviation normalization.
+  # @param address [Address] the address to match against
+  # @return [Partner, nil]
+  def self.matching_venue_by_address(address)
+    return unless address&.street_lines&.any? && address&.postcode
+
+    candidates = Partner.visible.where(can_be_assigned_events: true)
+                        .joins(:address)
+                        .where(addresses: { postcode: address.postcode })
+    candidates.find { |partner| address.shares_building_line_with?(partner.address) }
   end
 
   # ==== Instance methods ====

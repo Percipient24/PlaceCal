@@ -45,12 +45,22 @@ RSpec.describe CalendarImporter::CalendarImporterTask, "with Squarespace event l
     end
 
     it "gives the event an address with no venue when no partner is there", :aggregate_failures do
-      venue.update!(name: "Somewhere Else")
+      venue.update!(name: "Somewhere Else", address: create(:riverside_address))
       import(strategy)
       event = imported(full_venue_title)
 
       expect(event.place).to be_nil
       expect(event.address).to have_attributes(street_address: "Oldtown Community Hall", postcode: "ZZMB 2OT")
+    end
+
+    it "still matches the venue by address when its name no longer appears in the location", :aggregate_failures do
+      venue.update!(name: "Somewhere Else")
+      import(strategy)
+      event = imported(full_venue_title)
+
+      expect(event.place).to eq(venue)
+      expect(event.address).to have_attributes(street_address: "Oldtown Community Hall", street_address2: "10 Heritage Lane",
+                                               postcode: "ZZMB 2OT")
     end
   end
 

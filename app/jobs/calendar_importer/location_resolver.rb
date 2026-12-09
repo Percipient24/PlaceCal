@@ -79,9 +79,11 @@ class CalendarImporter::LocationResolver
     address = event_address
     return place_strategy unless address
 
+    # An event at the default venue's own building keeps the venue's address rather than a duplicate
+    return place_strategy if address.same_building_as?(calendar.place&.address)
+
     venue = Partner.matching_venue_for(address)
     return Result.new(place: venue, address:, match: :matched_venue) if venue
-    return place_strategy if address.same_building_as?(calendar.place&.address)
 
     Result.new(place: nil, address:, match: :event_address)
   end

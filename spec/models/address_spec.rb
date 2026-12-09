@@ -70,6 +70,46 @@ RSpec.describe Address, type: :model do
     end
   end
 
+  describe "street line normalization" do
+    it "expands street suffix and directional abbreviations" do
+      expect(described_class.normalize_street_line("61 Main St")).to eq("61 main street")
+      expect(described_class.normalize_street_line("61 Main Street")).to eq("61 main street")
+      expect(described_class.normalize_street_line("N Main St.")).to eq("north main street")
+      expect(described_class.normalize_street_line("221B Baker Street")).to eq("221b baker street")
+    end
+
+    it "ignores case, spacing and punctuation" do
+      expect(described_class.normalize_street_line("  61, MAIN   st ")).to eq("61 main street")
+    end
+
+    it "leaves a leading 'St' that is not a suffix alone" do
+      expect(described_class.normalize_street_line("St Mary's Church")).to eq("st mary s church")
+    end
+
+    it "makes same_building_as? tolerate abbreviation differences" do
+      a = described_class.new(street_address: "61 Main St", postcode: "14546")
+      b = described_class.new(street_address: "61 Main Street", postcode: "14546")
+      c = described_class.new(street_address: "62 Main Street", postcode: "14546")
+      d = described_class.new(street_address: "61 Main Street", postcode: "14547")
+
+      expect(a.same_building_as?(b)).to be true
+      expect(a.same_building_as?(c)).to be false
+      expect(a.same_building_as?(d)).to be false
+    end
+
+    it "matches any street line with shares_building_line_with?" do
+      venue_first = described_class.new(street_address: "Smith Warren Post #367 - American Legion",
+                                        street_address2: "61 Main St", postcode: "14546")
+      partner = described_class.new(street_address: "61 Main Street", postcode: "14546")
+      other_postcode = described_class.new(street_address: "61 Main Street", postcode: "14547")
+      other_building = described_class.new(street_address: "62 Main Street", postcode: "14546")
+
+      expect(venue_first.shares_building_line_with?(partner)).to be true
+      expect(venue_first.shares_building_line_with?(other_postcode)).to be false
+      expect(venue_first.shares_building_line_with?(other_building)).to be false
+    end
+  end
+
   describe "US ZIP code addresses (Scottsville, NY)" do
     let!(:new_york) do
       create(:neighbourhood, name: "New York", name_abbr: "NY", unit: :region, unit_code_key: "FIPS",

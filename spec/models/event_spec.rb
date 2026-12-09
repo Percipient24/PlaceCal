@@ -507,7 +507,7 @@ RSpec.describe Event, "#resolved_address", type: :model do
 end
 
 RSpec.describe Event, "#partner_at_location", type: :model do
-  it "runs the venue query once when no venue matches" do
+  it "runs the venue queries once when no venue matches" do
     event = create(:event, place: nil)
     venue_queries = 0
     count_venue_queries = ->(*, payload) { venue_queries += 1 if payload[:sql].include?("can_be_assigned_events") }
@@ -516,7 +516,8 @@ RSpec.describe Event, "#partner_at_location", type: :model do
       3.times { expect(event.partner_at_location).to be_nil }
     end
 
-    expect(venue_queries).to eq(1)
+    # the name match and the address match each run once; the result is memoized
+    expect(venue_queries).to eq(2)
   end
 end
 

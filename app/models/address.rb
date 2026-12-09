@@ -30,6 +30,22 @@ class Address < ApplicationRecord
   # Postcode lookup fields naming the town or wider area, which imported location text often repeats
   PLACE_NAME_FIELDS = %w[admin_district admin_county country].freeze
 
+  # Directional prefixes expanded only as the first word of a line ("N Main St" == "North Main St"),
+  # so the "s" in "Mary's" is left alone
+  DIRECTIONAL_ABBREVIATIONS = {
+    'n' => 'north', 's' => 'south', 'e' => 'east', 'w' => 'west',
+    'ne' => 'northeast', 'nw' => 'northwest', 'se' => 'southeast', 'sw' => 'southwest'
+  }.freeze
+
+  # Street suffixes expanded only as the last word of a line, so "St" in "St Mary's" is left alone
+  STREET_SUFFIX_ABBREVIATIONS = {
+    'st' => 'street', 'str' => 'street', 'ave' => 'avenue', 'av' => 'avenue',
+    'rd' => 'road', 'blvd' => 'boulevard', 'dr' => 'drive', 'ln' => 'lane',
+    'ct' => 'court', 'pl' => 'place', 'sq' => 'square', 'ter' => 'terrace',
+    'terr' => 'terrace', 'hwy' => 'highway', 'pkwy' => 'parkway', 'cir' => 'circle',
+    'cl' => 'close', 'gdns' => 'gardens', 'hll' => 'hill', 'vw' => 'view'
+  }.freeze
+
   # ==== Attributes ====
   attribute :city,            :string
   attribute :country_code,    :string, default: 'US'
@@ -102,9 +118,27 @@ class Address < ApplicationRecord
     count
   end
 
-  # @return [Array(String, String)] postcode and first street line without case, spacing or punctuation
+  # A street line with case, punctuation and spacing removed and common abbreviations expanded,
+  # so "61 Main St" and "61 Main Street" compare equal
+  # @return [String]
+  def self.normalize_street_line(text)
+    tokens = text.to_s.downcase.gsub(/[^a-z0-9]+/, ' ').split
+    return '' if tokens.empty?
+
+    tokens[0] = DIRECTIONAL_ABBREVIATIONS.fetch(tokens[0], tokens[0])
+    tokens[-1] = STREET_SUFFIX_ABBREVIATIONS.fetch(tokens[-1], tokens[-1])
+    tokens.join(' ')
+  end
+
+  # @return [String] postcode without case, spacing or punctuation
+  def self.postcode_key(postcode)
+    postcode.to_s.downcase.gsub(/[^a-z0-9]/, '')
+  end
+
+  # @return [Array(String, String)] postcode and first street line without case, spacing or punctuation,
+  #   with street abbreviations expanded
   def self.building_key(postcode, street_address)
-    [postcode, street_address].map { |text| text.to_s.downcase.gsub(/[^a-z0-9]/, '') }
+    [postcode_key(postcode), normalize_street_line(street_address).gsub(/[^a-z0-9]/, '')]
   end
 
   # @return [Symbol] why this unsaved address failed validation, in build_from_components_with_reason's terms
@@ -129,13 +163,25 @@ class Address < ApplicationRecord
     super(PostalCode.normalize(str))
   end
 
-  # Same postcode and first street line, ignoring case, spacing and punctuation.
+  # Same postcode and first street line, ignoring case, spacing, punctuation and street abbreviations.
   # @param other [Address, nil]
   # @return [Boolean]
   def same_building_as?(other)
     return false if other.nil? || postcode.blank? || street_address.blank?
 
     Address.building_key(postcode, street_address) == Address.building_key(other.postcode, other.street_address)
+  end
+
+  # Same postcode and any street line matching after abbreviation normalization, so an event whose
+  # location leads with a venue name ("Venue, 61 Main St, ...") still matches a partner at "61 Main Street".
+  # @param other [Address, nil]
+  # @return [Boolean]
+  def shares_building_line_with?(other)
+    return false if other.nil? || postcode.blank? || other.postcode.blank?
+    return false unless Address.postcode_key(postcode) == Address.postcode_key(other.postcode)
+
+    other_keys = other.street_lines.map { |line| Address.normalize_street_line(line) }.reject(&:empty?)
+    street_lines.any? { |line| other_keys.include?(Address.normalize_street_line(line)) }
   end
 
   # Shift existing street lines down and insert a room number as line 1.

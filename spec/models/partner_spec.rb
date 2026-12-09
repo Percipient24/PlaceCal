@@ -540,6 +540,38 @@ RSpec.describe Partner, type: :model do
       venue.update!(hidden: true, hidden_reason: "Test", hidden_blame_id: 1)
       expect(described_class.matching_venue_for(event_address)).to be_nil
     end
+
+    it "matches a venue by address, tolerating abbreviation differences, when the name is not in the location" do
+      venue_address = create(:address, street_address: "61 Main Street", postcode: "14546")
+      venue = create(:partner, name: "Scottsville American Legion", address: venue_address, can_be_assigned_events: true)
+
+      abbreviated = build(:address, street_address: "61 Main St", postcode: "14546")
+      venue_first = build(:address, street_address: "Smith Warren Post #367 - American Legion",
+                                    street_address2: "61 Main St", postcode: "14546")
+
+      expect(described_class.matching_venue_for(abbreviated)).to eq(venue)
+      expect(described_class.matching_venue_for(venue_first)).to eq(venue)
+    end
+
+    it "does not match a venue in the same postcode at a different building" do
+      venue_address = create(:address, street_address: "61 Main Street", postcode: "14546")
+      create(:partner, name: "Scottsville American Legion", address: venue_address, can_be_assigned_events: true)
+
+      other_building = build(:address, street_address: "62 Main St", postcode: "14546")
+      other_postcode = build(:address, street_address: "61 Main St", postcode: "14547")
+
+      expect(described_class.matching_venue_for(other_building)).to be_nil
+      expect(described_class.matching_venue_for(other_postcode)).to be_nil
+    end
+
+    it "does not match a venue by address when it cannot be assigned events" do
+      venue_address = create(:address, street_address: "61 Main Street", postcode: "14546")
+      create(:partner, name: "Scottsville American Legion", address: venue_address, can_be_assigned_events: false)
+
+      event_address = build(:address, street_address: "61 Main St", postcode: "14546")
+
+      expect(described_class.matching_venue_for(event_address)).to be_nil
+    end
   end
 
   describe "#can_clear_address?" do

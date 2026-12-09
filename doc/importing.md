@@ -77,6 +77,8 @@ Each Calendar has a `strategy` that sets how imported events get their place and
 
 Location text becomes an address only with a street line and a full UK postcode that passes validation. When the default place has no address, `place`, `event_override` and `room_number` import events at that place with no address. An event that fails validation is skipped and recorded as an import notice.
 
+A partner becomes an event's place (`Partner.matching_venue_for`) when either its name is one of the event address's street lines, or its own address is the same building: same postcode and a street line matching after case, punctuation and street-abbreviation normalization (`Address.normalize_street_line`), so "61 Main St" matches "61 Main Street" and a location leading with a venue name ("Venue, 61 Main St, …") still matches. Only visible partners with `can_be_assigned_events` match.
+
 ## Online Detection
 
 Each event class's `online_event_id` decides whether an event is online, for every strategy. `EventResolver#resolve` calls it before resolving the location, so its `OnlineAddress` is created even when the location raises a `Problem` and the event isn't saved.
