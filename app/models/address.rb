@@ -196,7 +196,12 @@ class Address < ApplicationRecord
 
   # @return [Array<String>] non-blank street address lines
   def street_lines
-    [street_address, street_address2, street_address3].compact_blank
+    lines = [street_address, street_address2, street_address3].compact_blank
+    return lines unless us_address? && state.present?
+
+    # A US address's "City, ST ZIP" line already carries the state, so a bare state line left
+    # over from imported location text ("61 Main St, Scottsville, NY 14546") is not shown again
+    lines.reject { |line| line.strip.casecmp?(state) }
   end
 
   # @return [Boolean] true if all address fields are blank
@@ -310,6 +315,15 @@ class Address < ApplicationRecord
   def drop_lines_repeating_place_names(lookup)
     squash = ->(text) { text.to_s.squish.downcase }
     place_names = lookup.values_at(*PLACE_NAME_FIELDS).compact_blank.map(&squash)
+    place_names.concat(us_place_names) if us_address?
     self.street_address2, self.street_address3 = [street_address2, street_address3].reject { |line| place_names.include?(squash.call(line)) }
+  end
+
+  # US place names an imported location line may repeat but the lookup result doesn't name:
+  # the state, and the country in its common short forms
+  # @return [Array<String>] squashed, downcased
+  def us_place_names
+    squash = ->(text) { text.to_s.squish.downcase }
+    [state, neighbourhood&.region&.name, 'US', 'USA', 'U.S.', 'U.S.A.', 'United States'].compact_blank.map(&squash)
   end
 end

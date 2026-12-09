@@ -24,8 +24,10 @@ class Components::Shared::Address < Components::Base
 
   def formatted_address
     if @address.present?
+      # Postal lines carry no trailing comma, so the lines are separated by a line break only
+      # ("61 Main Street<br>Scottsville, NY 14546", not "61 Main Street,<br>…")
       address_lines = @address.all_address_lines.map(&:strip)
-      return address_lines.join(", #{view_context.tag.br}")
+      return address_lines.join(view_context.tag.br)
     end
 
     uri = URI.parse(@raw_location)

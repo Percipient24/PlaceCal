@@ -19,6 +19,14 @@ RSpec.describe Components::Shared::Address, type: :component do
     expect(page).to have_text(address.street_address)
   end
 
+  it "separates address lines with line breaks, not trailing commas" do
+    render_inline(described_class.new(address:, raw_location: nil))
+
+    html = page.native.to_html
+    expect(html).to include("#{address.street_address}<br>")
+    expect(html).not_to include("#{address.street_address},<br>")
+  end
+
   it "renders with raw location when no address" do
     render_inline(described_class.new(address: nil, raw_location:))
 

@@ -181,6 +181,23 @@ RSpec.describe Address, type: :model do
       expect(address.to_s).to eq("23 Main St, Scottsville, NY 14546")
     end
 
+    it "does not show a bare state line left over from location text as its own address line" do
+      address = described_class.new(street_address: "61 Main St", street_address2: "NY", postcode: "14546", country_code: "US")
+      address.valid?
+
+      expect(address.street_lines).to eq(["61 Main St"])
+      expect(address.all_address_lines).to eq(["61 Main St", "Scottsville, NY 14546"])
+      expect(address.to_s).to eq("61 Main St, Scottsville, NY 14546")
+      expect(address.full_street_address).to eq("61 Main St")
+    end
+
+    it "drops state and country lines repeating the place from imported location text" do
+      address = described_class.build_from_components(["61 Main St", "Scottsville", "NY", "USA"], "14546")
+
+      expect(address).to be_present
+      expect(address.street_lines).to eq(["61 Main St"])
+    end
+
     it "includes addressRegion in JSON-LD for US addresses only" do
       address = described_class.new(street_address: "23 Main St", postcode: "14546", country_code: "US")
       address.valid?
