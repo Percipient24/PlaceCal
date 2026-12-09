@@ -172,6 +172,13 @@ RSpec.describe Partner, type: :model do
         expect(partner.errors[:public_phone]).to include("invalid phone number")
       end
 
+      it "strips invisible characters pasted with the number, e.g. a zero-width space (U+200B)" do
+        partner.public_phone = "\u200B(585) 889-9156"
+        expect(partner.public_phone).to eq("(585) 889-9156")
+        partner.valid?
+        expect(partner.errors[:public_phone]).to be_empty
+      end
+
       it "allows blank phone" do
         partner.public_phone = ""
         partner.valid?

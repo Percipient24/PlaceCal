@@ -45,7 +45,7 @@
 .partner-dot {
 	width: 10px;
 	height: 10px;
-	background: var(--color-secondary);
+	background: var(--color-map-dot);
 	border-radius: 50%;
 	border: 2px solid var(--color-background);
 	box-shadow: var(--shadow-dot);

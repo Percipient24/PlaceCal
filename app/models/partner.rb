@@ -116,6 +116,8 @@ class Partner < ApplicationRecord
   html_render_cache :hidden_reason
 
   auto_strip_attributes :name, :summary, :url, :public_phone, :public_email
+  # Pasted phone numbers often carry invisible characters (e.g. a zero-width space) that fail the format check
+  normalizes :public_phone, :partner_phone, with: ->(phone) { phone.present? ? Validation.normalize_phone(phone) : phone }
   # People paste addresses without https://, so add it rather than reject them
   normalizes :social_links, with: lambda { |links|
     Array.wrap(links).map { it.to_s.strip }.compact_blank.map { it.match?(%r{\A[a-z][a-z\d+.-]*://}i) ? it : "https://#{it}" }.uniq

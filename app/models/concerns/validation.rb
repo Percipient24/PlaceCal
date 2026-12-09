@@ -17,4 +17,13 @@ module Validation
   PHONE_REGEX = /\A(?:#{UK_NUMBER_PATTERN}|#{US_NUMBER_PATTERN})\z/i.freeze
 
   EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d-]+(\.[a-z\d-]+)*\.[a-z]+\z/i.freeze
+
+  # Invisible characters that copy-pasted text often carries: zero-width space and friends,
+  # bidi controls, word joiner, BOM. String#strip does not remove them, and they fail PHONE_REGEX.
+  INVISIBLE_CHARACTERS = /[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/.freeze
+
+  # @return [String] the phone number without invisible characters or surrounding whitespace
+  def self.normalize_phone(text)
+    text.to_s.gsub(INVISIBLE_CHARACTERS, '').strip
+  end
 end

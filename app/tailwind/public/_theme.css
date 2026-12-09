@@ -126,6 +126,8 @@
 	--color-control-border: var(--color-tertiary);
 	/* Contrast colours */
 	--color-secondary: #bfce88;
+	/* Map dots marking partner locations; deep red so they stand out from the map's green features */
+	--color-map-dot: #c72508;
 	/* Deeper salmon for small text / numerals that need contrast on cream */
 	--color-secondary-deep: #e66f67;
 	/* Deepest salmon: large display numerals on cream */
@@ -252,6 +254,7 @@ this file).
 	--color-rules-dark: var(--color-rules-dark);
 	--color-control-border: var(--color-control-border);
 	--color-secondary: var(--color-secondary);
+	--color-map-dot: var(--color-map-dot);
 	--color-secondary-deep: var(--color-secondary-deep);
 	--color-secondary-dark: var(--color-secondary-dark);
 	--color-secondary-strong: var(--color-secondary-strong);
