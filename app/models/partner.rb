@@ -655,6 +655,7 @@ class Partner < ApplicationRecord
 
   def partnership_admins_must_add_partnership
     return if accessed_by_user.nil? # HACK: to stop factory breaking tests
+    return if accessed_by_user.root?
     return unless accessed_by_user.partnership_admin?
 
     if partnership_ids.any?
