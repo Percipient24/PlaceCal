@@ -36,7 +36,7 @@ class Views::Admin::Sites::Index < Views::Admin::Base
       ],
       data: sites,
       source: admin_sites_path(format: :json),
-      new_link: new_admin_site_path
+      new_link: (new_admin_site_path if view_context.policy(Site).new?)
     )
   end
 end

@@ -129,6 +129,76 @@ RSpec.describe "Admin::Neighbourhoods", type: :request do
       expect(response.parsed_body.values_at("country_id", "region_id", "county_id", "district_id"))
         .to eq([country.id, region.id, county.id, district_under_county.id])
     end
+
+    context "as a partnership admin with no neighbourhoods of their own" do
+      let(:partnership_admin) { create(:partnership_admin) }
+
+      before { sign_in partnership_admin }
+
+      it "can load the top level of the cascading picker" do
+        get children_admin_neighbourhoods_url(host: admin_host, params: { level: 5 }),
+            headers: { "Accept" => "application/json" }
+
+        expect(response).to be_successful
+        names = response.parsed_body.map { |n| n["name"] }
+        expect(names).to include("Normal Island")
+      end
+
+      it "can load children of a parent" do
+        get children_admin_neighbourhoods_url(host: admin_host, params: { parent_id: country.id, level: 4 }),
+            headers: { "Accept" => "application/json" }
+
+        expect(response).to be_successful
+        names = response.parsed_body.map { |n| n["name"] }
+        expect(names).to include("Northvale")
+      end
+
+      it "can load a hierarchy for the cascading picker" do
+        get hierarchy_admin_neighbourhoods_url(host: admin_host, params: { neighbourhood_id: district_under_county.id }),
+            headers: { "Accept" => "application/json" }
+
+        expect(response).to be_successful
+        expect(response.parsed_body["district_id"]).to eq(district_under_county.id)
+      end
+
+      it "still cannot access the neighbourhoods index" do
+        get admin_neighbourhoods_url(host: admin_host)
+        expect(response).to redirect_to(admin_root_path)
+      end
+    end
+
+    context "as a partner admin" do
+      let(:partner_admin) { create(:partner_admin) }
+
+      before { sign_in partner_admin }
+
+      it "can load the top level of the cascading picker" do
+        get children_admin_neighbourhoods_url(host: admin_host, params: { level: 5 }),
+            headers: { "Accept" => "application/json" }
+
+        expect(response).to be_successful
+      end
+    end
+
+    context "as a citizen without any admin role" do
+      let(:citizen) { create(:user) }
+
+      before { sign_in citizen }
+
+      it "is not authorized to load children" do
+        get children_admin_neighbourhoods_url(host: admin_host, params: { level: 5 }),
+            headers: { "Accept" => "application/json" }
+
+        expect(response).to redirect_to(admin_root_path)
+      end
+
+      it "is not authorized to load a hierarchy" do
+        get hierarchy_admin_neighbourhoods_url(host: admin_host, params: { neighbourhood_id: district_under_county.id }),
+            headers: { "Accept" => "application/json" }
+
+        expect(response).to redirect_to(admin_root_path)
+      end
+    end
   end
 
   describe "GET /admin/neighbourhoods/:id/edit" do

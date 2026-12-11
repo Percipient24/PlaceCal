@@ -2,7 +2,7 @@
 
 class CalendarPolicy < ApplicationPolicy
   def index?
-    user.root? || user.neighbourhood_admin? || user.partner_admin?
+    user.root? || user.neighbourhood_admin? || user.partner_admin? || user.partnership_admin?
   end
 
   def create?
@@ -48,13 +48,25 @@ class CalendarPolicy < ApplicationPolicy
 
       if user.partnership_admin?
         user_partnership_tag_ids = user.tags.map(&:id)
+        user_neighbourhood_ids = user.owned_neighbourhood_ids
+
+        # A partnership admin with no neighbourhoods of their own sees
+        # calendars for every partner in their partnership(s), wherever it
+        # is located — same rule as PartnerPolicy::Scope.
+        clause = if user_neighbourhood_ids.any?
+                   'calendars.organiser_id IN (:partner_ids) OR
+                       ( partner_tags.tag_id IN (:tags) AND
+                        (addresses.neighbourhood_id in (:neighbourhood_ids) OR
+                       service_areas.neighbourhood_id in (:neighbourhood_ids)))'
+                 else
+                   'calendars.organiser_id IN (:partner_ids) OR
+                       partner_tags.tag_id IN (:tags)'
+                 end
+
         Calendar.left_joins(organiser: %i[address service_areas partnerships])
                 .where(
-                  'calendars.organiser_id IN (:partner_ids) OR
-                      ( partner_tags.tag_id IN (:tags) AND
-                       (addresses.neighbourhood_id in (:neighbourhood_ids) OR
-                      service_areas.neighbourhood_id in (:neighbourhood_ids)))',
-                  neighbourhood_ids: user.owned_neighbourhood_ids,
+                  clause,
+                  neighbourhood_ids: user_neighbourhood_ids,
                   partner_ids: user.partner_ids,
                   tags: user_partnership_tag_ids
                 )

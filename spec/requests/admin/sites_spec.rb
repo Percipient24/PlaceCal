@@ -30,6 +30,28 @@ RSpec.describe "Admin::Sites", type: :request do
         expect(response).to be_successful
         expect(response.body).to include("Sites")
       end
+
+      it "shows the Add Site button" do
+        get admin_sites_url(host: admin_host)
+        expect(response.body).to include('href="/sites/new"')
+      end
+    end
+
+    context "as a site admin (non-root)" do
+      let!(:plain_site_admin) { create(:user) }
+      let!(:their_site) { create(:site, name: "Their Site", site_admin: plain_site_admin) }
+
+      before { sign_in plain_site_admin }
+
+      it "loads the sites page successfully" do
+        get admin_sites_url(host: admin_host)
+        expect(response).to be_successful
+      end
+
+      it "does not show the Add Site button" do
+        get admin_sites_url(host: admin_host)
+        expect(response.body).not_to include('href="/sites/new"')
+      end
     end
   end
 

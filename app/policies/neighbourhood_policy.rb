@@ -6,6 +6,16 @@ class NeighbourhoodPolicy < ApplicationPolicy
     user.root? or user.neighbourhood_admin?
   end
 
+  # The cascading neighbourhood picker (children/hierarchy JSON endpoints) is
+  # embedded in the partner, site and user forms, so every admin role that can
+  # reach those forms needs access — not just neighbourhood admins. A
+  # partnership admin without neighbourhoods of their own can still edit
+  # partners in their partnership(s) and must be able to pick service areas.
+  def cascade?
+    user.root? || user.neighbourhood_admin? || user.partner_admin? ||
+      user.partnership_admin? || user.site_admin?
+  end
+
   def new?
     user.root?
   end

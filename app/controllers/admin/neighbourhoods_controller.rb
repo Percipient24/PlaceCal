@@ -9,7 +9,7 @@ module Admin
     # Returns JSON array of neighbourhoods that are descendants of the given parent at the specified level
     # Uses subtree to support smart-skip (finding descendants at any level, not just direct children)
     def children
-      authorize Neighbourhood, :index?
+      authorize Neighbourhood, :cascade?
 
       level = params[:level].to_i
 
@@ -41,7 +41,7 @@ module Admin
     # GET /admin/neighbourhoods/hierarchy?neighbourhood_id=123
     # Returns the full hierarchy for any neighbourhood level
     def hierarchy
-      authorize Neighbourhood, :index?
+      authorize Neighbourhood, :cascade?
 
       neighbourhood = Neighbourhood.find(params[:ward_id] || params[:neighbourhood_id])
       ancestors = neighbourhood.ancestors.order(:ancestry)

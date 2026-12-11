@@ -87,6 +87,51 @@ RSpec.describe CalendarPolicy, type: :policy do
     end
   end
 
+  describe "for a partnership admin" do
+    let(:partnership) { create(:partnership) }
+    let(:user) { create(:partnership_admin, partnership_tag: partnership) }
+
+    context "without neighbourhoods of their own, on a partner in their partnership" do
+      let(:partner) { create(:partner, partnerships: [partnership]) }
+
+      it { is_expected.to permit_action(:index) }
+      it { is_expected.to permit_action(:show) }
+      it { is_expected.to permit_action(:create) }
+      it { is_expected.to permit_action(:update) }
+      it { is_expected.to permit_action(:destroy) }
+    end
+
+    context "without neighbourhoods of their own, on another partnership's partner" do
+      let(:partner) { create(:partner) }
+
+      it { is_expected.to permit_action(:index) }
+      it { is_expected.to forbid_action(:show) }
+      it { is_expected.to forbid_action(:update) }
+
+      it "forbids creating a calendar for that partner" do
+        policy = described_class.new(user, build(:calendar, organiser: partner))
+        expect(policy).to forbid_action(:create)
+      end
+    end
+
+    context "with neighbourhoods, on a partner in their partnership and neighbourhood" do
+      let(:ward) { create(:riverside_ward) }
+      let(:user) { create(:partnership_admin, partnership_tag: partnership, neighbourhood: ward) }
+      let(:address) { create(:address, neighbourhood: ward) }
+      let(:partner) { create(:partner, address:, partnerships: [partnership]) }
+
+      it { is_expected.to permit_action(:update) }
+    end
+
+    context "with neighbourhoods, on a partner in their partnership but outside their neighbourhood" do
+      let(:ward) { create(:riverside_ward) }
+      let(:user) { create(:partnership_admin, partnership_tag: partnership, neighbourhood: ward) }
+      let(:partner) { create(:partner, partnerships: [partnership]) }
+
+      it { is_expected.to forbid_action(:update) }
+    end
+  end
+
   describe "Scope" do
     let!(:calendar1) do
       cal = build(:calendar)
@@ -116,6 +161,24 @@ RSpec.describe CalendarPolicy, type: :policy do
       it "returns no calendars" do
         scope = Pundit.policy_scope(user, Calendar)
         expect(scope).to be_empty
+      end
+    end
+
+    describe "for a partnership admin without neighbourhoods" do
+      let(:partnership) { create(:partnership) }
+      let(:user) { create(:partnership_admin, partnership_tag: partnership, neighbourhood: nil) }
+      let(:in_partnership) do
+        cal = build(:calendar, organiser: create(:partner, partnerships: [partnership]))
+        allow(cal).to receive(:check_source_reachable)
+        cal.save!
+        cal
+      end
+
+      it "returns calendars for partners in their partnership(s) anywhere" do
+        in_partnership
+        scope = Pundit.policy_scope(user, Calendar)
+        expect(scope).to include(in_partnership)
+        expect(scope).not_to include(calendar1, calendar2)
       end
     end
   end

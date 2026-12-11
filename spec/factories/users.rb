@@ -95,10 +95,12 @@ FactoryBot.define do
 
       transient do
         partnership_tag { nil }
+        neighbourhood { nil }
       end
 
       after(:create) do |user, evaluator|
         user.tags << (evaluator.partnership_tag || create(:partnership))
+        user.neighbourhoods << (evaluator.neighbourhood || create(:riverside_ward)) if evaluator.neighbourhood
       end
     end
   end

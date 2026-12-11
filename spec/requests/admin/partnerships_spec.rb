@@ -23,6 +23,49 @@ RSpec.describe "Admin::Partnerships", type: :request do
         expect(response.body).to include("Partnership")
       end
     end
+
+    context "as a partnership admin" do
+      let(:partnership) { create(:partnership) }
+      let(:user) { create(:partnership_admin, partnership_tag: partnership) }
+
+      before { sign_in user }
+
+      it "shows partnerships index" do
+        get admin_partnerships_url(host: admin_host)
+        expect(response).to be_successful
+        expect(response.body).to include("Partnerships")
+      end
+
+      it "lists only their own partnerships" do
+        other = create(:partnership, name: "Someone Elses Partnership")
+        get admin_partnerships_url(host: admin_host, format: :json)
+        expect(response).to be_successful
+        expect(response.body).to include(partnership.name)
+        expect(response.body).not_to include(other.name)
+      end
+
+      it "can edit their own partnership" do
+        get edit_admin_partnership_url(partnership, host: admin_host)
+        expect(response).to be_successful
+      end
+
+      it "cannot edit another partnership" do
+        other = create(:partnership)
+        get edit_admin_partnership_url(other, host: admin_host)
+        expect(response).to redirect_to(admin_root_path)
+      end
+    end
+
+    context "as a citizen without partnerships" do
+      let(:user) { create(:user) }
+
+      before { sign_in user }
+
+      it "is not authorized" do
+        get admin_partnerships_url(host: admin_host)
+        expect(response).to redirect_to(admin_root_path)
+      end
+    end
   end
 
   describe "GET /admin/partnerships/new" do
