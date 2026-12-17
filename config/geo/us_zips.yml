@@ -1,32 +1,50 @@
 # US geography this deployment covers, resolved locally with no network call.
 #
-# Towns are the primary geographic unit and the only ones that become
-# Neighbourhood rows: db/seeds/002_scottsville.rb seeds one district-level
-# Neighbourhood per town, keyed by the town code (unit_code_value), and the
-# geocoder result's codes carry the town code, so any address in a listed ZIP
-# maps to its town. ZIPs are just address data — they appear here only so a ZIP
-# entered on an address can be geocoded, and in the Address's postcode field.
-# A ZIP that spans several towns can be listed under each of them; the address
-# then links to the first listed town that has a Neighbourhood row.
+# Towns are the primary geographic unit and become district-level Neighbourhood
+# rows; a town's 'villages' become ward-level rows underneath it (see
+# db/seeds/002_scottsville.rb). The geocoder result's codes carry the town or
+# village code, so any address in a listed ZIP maps to its place's row. ZIPs
+# are just address data — they appear here only so a ZIP entered on an address
+# can be geocoded, and in the Address's postcode field.
+# A ZIP that spans several places can be listed under each of them; the address
+# then links to the first listed place that has a Neighbourhood row.
 #
-# ZIPs not listed under any town go to zippopotam.us (keyless, US-only) outside
-# test — matched back to a covered town by place name where possible — and to
+# ZIPs not listed under any place go to zippopotam.us (keyless, US-only) outside
+# test — matched back to a covered place by name where possible — and to
 # the 'default' stub in test, so specs never hit the network.
 towns:
-  # Scottsville, NY (Monroe County). The centroid is the fallback pin when
-  # street-level geocoding has no match; street-level coords come from the US
-  # Census geocoder (see UsZipLookup.street_level).
-  SCOTTSVL:
-    place: Scottsville
+  # Town of Wheatland, NY (Monroe County) — the district-level unit. Its
+  # villages are ward-level units under 'villages'; a village's ZIPs geocode
+  # to the village's ward row, ZIPs on the town itself (the Wheatland hamlet's
+  # 14569) geocode to the district row. The town centroid is the fallback pin
+  # when street-level geocoding has no match; street-level coords come from
+  # the US Census geocoder (see UsZipLookup.street_level).
+  WHEATDN:
+    place: Wheatland
     county: Monroe County
     state: NY
     state_name: New York
-    latitude: 43.0246
-    longitude: -77.7743
+    latitude: 43.0492
+    longitude: -77.8528
     zips:
-      "14546": # ZIP centroid (zippopotam.us)
-        latitude: 43.0246
-        longitude: -77.7743
+      - "14569" # Wheatland hamlet / town-only addresses
+    villages:
+      # Scottsville village. 14546 is shared with Garbutt (below); Scottsville
+      # is listed first, so the local lookup sends 14546 here.
+      SCOTTSVL:
+        place: Scottsville
+        zips:
+          "14546": # ZIP centroid (zippopotam.us)
+            latitude: 43.0246
+            longitude: -77.7743
+      MUMFORD:
+        place: Mumford
+        zips:
+          - "14485" # shared with Lima, NY (outside this deployment's coverage)
+      GARBUTT:
+        place: Garbutt
+        zips:
+          - "14546" # shared with Scottsville; SCOTTSVL above wins the local lookup
   # Webster, NY (Monroe County), same pattern as Scottsville above.
   WEBSTER:
     place: Webster

@@ -8,38 +8,48 @@ require 'yaml'
 # of the address pipeline (Address#geocode_with_ward,
 # Neighbourhood.find_from_postcodesio_response) works unchanged for US addresses.
 #
-# config/geo/us_zips.yml is the local lookup table for the geography this
-# deployment covers, keyed by TOWN — the primary geographic unit. The result's
-# codes carry the town's code, so an address maps to its town's district-level
-# Neighbourhood. The ZIP itself is only address data: it stays in the result's
-# 'postcode' (and on the Address) and is never a Neighbourhood. ZIPs not listed
-# under any town go to zippopotam.us (keyless, US-only) outside test, and to a
-# stub in test.
+# config/geo/us_zips.yml is the local lookup table, keyed by TOWN (the primary
+# geographic unit, district-level) with each town's 'villages' as ward-level
+# places underneath. The result's codes carry the place code, so an address maps
+# to its place's Neighbourhood. The ZIP itself is only address data. ZIPs not
+# listed under any place go to zippopotam.us (keyless, US-only) outside test.
 module UsZipLookup
   RAW_GEO = YAML.load_file(Rails.root.join('config/geo/us_zips.yml')).freeze
 
-  # town_code => town entry, e.g. { 'place' => 'Scottsville', 'county' => ..., 'zips' => { '14546' => {...} } }
+  # town_code => town entry, e.g. { 'place' => 'Wheatland', 'county' => ..., 'zips' => [...], 'villages' => {...} }
   TOWNS = RAW_GEO.fetch('towns').freeze
 
   # Stub returned for any unlisted ZIP in the test environment
   DEFAULT = RAW_GEO['default']&.freeze
 
-  # zip5 => lookup entry. A ZIP listed under several towns appears once, pointing
-  # at the first town listed (an address can only link to one Neighbourhood).
-  # YAML parses bare 5-digit keys as integers, so stringify them.
-  ZIP_INDEX = TOWNS.each_with_object({}) do |(town_code, town), index|
-    raw_zips = town['zips'] || {}
-    zips = raw_zips.is_a?(Array) ? raw_zips.index_with(nil) : raw_zips.transform_keys(&:to_s)
-    zips.each do |zip, coords|
-      index[zip] ||= {
-        'town_code' => town_code,
-        'place' => town['place'],
-        'county' => town['county'],
-        'latitude' => coords&.dig('latitude') || town['latitude'],
-        'longitude' => coords&.dig('longitude') || town['longitude']
-      }
-    end
+  # [place_code, place_entry, town_entry] for every covered place — the town
+  # itself plus its villages — in listing order (first listed wins a shared ZIP).
+  PLACES = TOWNS.flat_map do |code, town|
+    [[code, town, town], *town.fetch('villages', {}).map { |c, v| [c, v, town] }]
   end.freeze
+
+  # Index each place's ZIPs under its code, so addresses land on ward rows
+  # where a village exists.
+  # @return [Hash] zip5 => lookup entry
+  def self.build_zip_index
+    PLACES.each_with_object({}) { |(code, place, town), index| index_place(index, code, place, town) }
+  end
+
+  # @return [void]
+  def self.index_place(index, code, place, town)
+    raw = place['zips']
+    zips = raw.is_a?(Array) ? raw.index_with(nil) : (raw || {}).transform_keys(&:to_s)
+    zips.each do |zip, c|
+      index[zip] ||= { 'town_code' => code, 'place' => place['place'], 'county' => town['county'],
+                       'latitude' => c&.dig('latitude') || town['latitude'], 'longitude' => c&.dig('longitude') || town['longitude'] }
+    end
+  end
+
+  # zip5 => lookup entry. A ZIP listed under several places appears once, pointing
+  # at the first place listed (an address can only link to one Neighbourhood).
+  # YAML parses bare 5-digit keys as integers, so stringify them.
+  # Defined after the builders above because the module body runs top to bottom.
+  ZIP_INDEX = build_zip_index.freeze
 
   # @param zip [String] a US ZIP (5 digits) or ZIP+4
   # @return [Hash, nil] postcodes.io-shaped result, or nil when the ZIP doesn't exist
@@ -130,18 +140,16 @@ module UsZipLookup
     raise PostcodeLookup::Unavailable, "ZIP lookup failed: #{e.class}: #{e.message}"
   end
 
-  # Map a place name from a remote lookup onto a locally covered town_code, so a
-  # ZIP that isn't listed in us_zips.yml still resolves to its town's Neighbourhood
-  # when the town is one this deployment covers.
+  # Map a place name from a remote lookup onto a locally covered town or village
+  # code, so a ZIP that isn't listed in us_zips.yml still resolves to its place's
+  # Neighbourhood when the place is one this deployment covers.
   # @param place [String, nil] place name, e.g. "Scottsville"
-  # @return [String, nil] the town code, or nil when no covered town matches
+  # @return [String, nil] the town or village code, or nil when no covered place matches
   def self.town_code_for_place(place)
     return nil if place.blank?
 
     wanted = place.to_s.downcase
-    TOWNS.each do |town_code, town|
-      return town_code if town['place'].to_s.downcase == wanted
-    end
+    PLACES.each { |code, entry, _town| return code if entry['place'].to_s.downcase == wanted }
     nil
   end
 

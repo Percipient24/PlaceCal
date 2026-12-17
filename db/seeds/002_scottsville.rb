@@ -2,22 +2,26 @@
 
 require 'yaml'
 
-# Seeds the US neighbourhood hierarchy for this deployment (Scottsville, Webster
-# and Rochester, NY — see config/geo/us_zips.yml for the covered towns):
+# Seeds the US neighbourhood hierarchy for this deployment (the towns of
+# Wheatland, Webster and Rochester, NY — see config/geo/us_zips.yml):
 #
 #   United States (country, level 5)
 #   └── New York (region, level 4)
 #       └── Monroe County (county, level 3)
-#           ├── Scottsville (district, level 2, unit_code_value = town code "SCOTTSVL")
-#           ├── Webster (district, level 2, unit_code_value = town code "WEBSTER")
-#           └── Rochester (district, level 2, unit_code_value = town code "ROCHESTER")
+#           ├── Wheatland (district, level 2, unit_code_value = town code "WHEATDN")
+#           │   ├── Scottsville (ward, level 1, "SCOTTSVL")
+#           │   ├── Mumford (ward, level 1, "MUMFORD")
+#           │   └── Garbutt (ward, level 1, "GARBUTT")
+#           ├── Webster (district, level 2, "WEBSTER")
+#           └── Rochester (district, level 2, "ROCHESTER")
 #
 # The TOWN is the primary geographic unit, not the ZIP: config/geo/us_zips.yml is
-# keyed by town (each listing the ZIPs that resolve to it), one district-level
-# Neighbourhood is seeded per town keyed by the town code, and UsZipLookup puts
-# the town code in the geocoder result's codes — so any of a town's ZIPs geocodes
-# to the town's district node. ZIPs need no Neighbourhood rows of their own; they
-# are just address data (the Address's postcode).
+# keyed by town (each listing its own ZIPs and its villages' ZIPs), one
+# district-level Neighbourhood is seeded per town and one ward-level row per
+# village, keyed by the place code, and UsZipLookup puts the place code in the
+# geocoder result's codes — so any of a place's ZIPs geocodes to its node.
+# ZIPs need no Neighbourhood rows of their own; they are just address data
+# (the Address's postcode).
 module SeedScottsville
   TOWNS = YAML.load_file(Rails.root.join('config/geo/us_zips.yml')).fetch('towns').freeze
 
@@ -63,8 +67,9 @@ module SeedScottsville
     end
     $stdout.puts "  Country: #{country.name} > Region: #{state.name} > County: #{county.name}"
 
-    # One district per town; the town code is the unit_code_value the geocoder's
-    # codes match against. ZIPs listed under the town need no rows of their own.
+    # One district per town plus one ward per village; the place code is the
+    # unit_code_value the geocoder's codes match against. ZIPs listed under a
+    # place need no rows of their own.
     TOWNS.each do |town_code, town|
       district = Neighbourhood.find_or_create_by!(unit_code_value: town_code) do |n|
         n.name = town['place']
@@ -79,6 +84,22 @@ module SeedScottsville
       raw_zips = town['zips'] || {}
       zips = raw_zips.is_a?(Array) ? raw_zips.join(', ') : raw_zips.keys.join(', ')
       $stdout.puts "  District (town): #{district.name} (#{town_code}) — ZIPs: #{zips}"
+
+      (town['villages'] || {}).each do |village_code, village|
+        ward = Neighbourhood.find_or_create_by!(unit_code_value: village_code) do |n|
+          n.name = village['place']
+          n.name_abbr = village['place']
+          n.unit = :ward
+          n.unit_code_key = 'VILLAGE'
+          n.unit_name = 'Village'
+          n.release_date = Neighbourhood::LATEST_RELEASE_DATE
+          n.parent = district
+          n.level = 1
+        end
+        village_zips = village['zips'] || {}
+        village_zips = village_zips.is_a?(Array) ? village_zips.join(', ') : village_zips.keys.join(', ')
+        $stdout.puts "    Ward (village): #{ward.name} (#{village_code}) — ZIPs: #{village_zips}"
+      end
     end
   end
 end
