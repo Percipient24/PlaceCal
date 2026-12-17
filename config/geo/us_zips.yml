@@ -97,6 +97,18 @@ towns:
       - "14627"
       - "14660"
       - "14692"
+  # Ontario, NY (Monroe County) — town-level district, its own ZIP 14519.
+  # (The village of Farmington inside the town has its own ZIP, 14537, and is
+  # not covered by this deployment.)
+  ONTARIO:
+    place: Ontario
+    county: Monroe County
+    state: NY
+    state_name: New York
+    latitude: 43.1742
+    longitude: -77.4025
+    zips:
+      - "14519"
 
 # Stub returned for any unlisted ZIP in the test environment.
 default:
