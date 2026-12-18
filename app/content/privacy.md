@@ -77,7 +77,7 @@ MyBackyardToday uses an error logging service called [Appsignal](https://www.app
 
 MyBackyardToday doesn't store first party cookies.
 
-MyBackyardToday uses a third party service called [Plausible](https://plausible.io/) which allows us to track site visits. You can consult Plausible's privacy policy on [their data policy page](https://plausible.io/data-policy).
+MyBackyardToday uses a (self-hosted) third party service called [Matomo](https://matomo.org) which allows us to track site visits. Only basic traffic information is collected. No Personally Identifiable Information is tracked, no cookies are used, and the analytics data never leaves our server.
 
 ## Consent
 
