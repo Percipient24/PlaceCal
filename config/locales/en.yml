@@ -304,7 +304,7 @@ en:
     home:
       description: "Find community groups, venues and events near you. MyBackyardToday aggregates thousands of events from hundreds of local organizations near you."
       hero_title: "Find community groups, venues and events near you."
-      hero_subtitle: "MyBackyardToday aggregates thousands of events and activities from hundreds of local community organizations in your area. This is the directory for all of it — search by place, by interest, or browse the map."
+      hero_subtitle: "MyBackyardToday aggregates events and activities from community organizations in your area. This is the directory for all of it — search by place, by interest, or browse the map."
       stats:
         # Partner/Partnership/Neighbourhood labels come from model_name.human;
         # only the non-model "this month" label lives here.
@@ -328,7 +328,7 @@ en:
           link: "Our story"
         run:
           heading: "Run MyBackyardToday in your community"
-          body: "Setting up a MyBackyardToday means a dedicated website for your community, connected to the directory. We work with you on the ground to build partnerships with local venues and organizers."
+          body: "Would you like a MyBackyardToday site for your community, neighborhood, or organization? We'll work with you to get your events listed here!"
           link: "Get in touch"
     events:
       index:
