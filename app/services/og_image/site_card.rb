@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 module OgImage
-  # Site homepage card: the site's own identity with the PlaceCal logo. When
-  # the site has a hero image it fills the background with the identity in a
-  # cream panel on top (see BaseCard#render_with_hero); otherwise the type-only
-  # layout is used.
+  # Site homepage card: the site's own identity with the MyBackyardToday
+  # logo. When the site has a hero image it fills the background with the
+  # identity in a paper panel on top (see BaseCard#render_with_hero);
+  # otherwise the type-only layout is used.
   class SiteCard < BaseCard
     include SiteHero
 
@@ -17,12 +17,12 @@ module OgImage
 
     attr_reader :site
 
-    def label
-      t('labels.community_site')
+    def subject_site
+      site
     end
 
-    def label_colour
-      CREAM
+    def label
+      t('labels.community_site')
     end
 
     def title

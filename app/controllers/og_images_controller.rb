@@ -8,7 +8,7 @@ class OgImagesController < ApplicationController
   CACHE_TTL = 1.week
 
   # The pages that get a card of their own, and the key for the name it shows. Only these names
-  # are drawn, so nobody can put their own words on a PlaceCal card.
+  # are drawn, so nobody can put their own words on a MyBackyardToday card.
   PAGES = {
     'events' => 'events.index.page_title',
     'partners' => 'partners.index.page_title',
@@ -64,7 +64,10 @@ class OgImagesController < ApplicationController
   private
 
   def send_card(card, key_parts)
-    key = ['og_image', OgImage::VERSION, card.class.name.demodulize.underscore, *key_parts].join('/')
+    # The lockup name rides along in the key: event and partner cards are
+    # served on every host and their lockup names the host's site, which the
+    # record-based parts above do not capture.
+    key = ['og_image', OgImage::VERSION, card.class.name.demodulize.underscore, *key_parts, card.lockup_name].join('/')
     png = Rails.cache.fetch(key, expires_in: CACHE_TTL) { card.to_png }
 
     expires_in 1.day, public: true

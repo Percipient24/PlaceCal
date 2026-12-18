@@ -38,7 +38,7 @@ class ManifestsController < ApplicationController
   end
 
   def theme_color
-    Current.theme.theme_color || '#f19089'
+    Current.theme.theme_color || '#f4cf33'
   end
 
   # A theme may set a distinct splash background (#3368 D1); it falls back to

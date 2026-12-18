@@ -136,7 +136,7 @@ class Views::Layouts::Application < Phlex::HTML
     meta(property: 'og:type', content: 'website')
     meta(name: 'twitter:card', content: 'summary_large_image')
     # meta(name: 'twitter:site', content: '@PlaceCal') -- commented out during MyBackyardToday rebrand
-    meta(name: 'twitter:creator', content: '@gfscstudio')
+    # twitter:creator (@gfscstudio, the PlaceCal authors) removed in the same rebrand
     # Partner and event pages show on several hosts, so they name their own canonical.
     canonical_href = content_for?(:canonical) ? content_for(:canonical) : default_canonical
     meta(property: 'og:url', content: canonical_href)

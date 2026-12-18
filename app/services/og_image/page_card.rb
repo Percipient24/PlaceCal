@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module OgImage
-  # A listing or static page: the page's name, under its site's name or PlaceCal's.
+  # A listing or static page: the page's name, under its site's name or MyBackyardToday's.
   class PageCard < BaseCard
     include SiteHero
 
@@ -14,6 +14,10 @@ module OgImage
     private
 
     attr_reader :site
+
+    def subject_site
+      site
+    end
 
     def label
       site ? site.name : 'MyBackyardToday'

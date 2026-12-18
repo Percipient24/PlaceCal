@@ -16,8 +16,7 @@ module SiteJsonLd
         'publisher' => {
           '@type' => 'Organization',
           'name' => 'MyBackyardToday',
-          'url' => self::DIRECTORY_URL,
-          'sameAs' => ['https://twitter.com/PlaceCal']
+          'url' => self::DIRECTORY_URL
         }
       }
     end

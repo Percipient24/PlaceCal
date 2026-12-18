@@ -892,14 +892,14 @@ en:
       one: "1 event this month"
       other: "%{count} events this month"
     generic:
-      statement: "Events and activities by and for your community"
+      statement: "Find community groups, venues and events near you."
     alt:
       event: "Details for the event %{name} on %{site}"
       partner: "Details for the partner %{name} on %{site}"
       partnership: "Details for the partnership %{name} on MyBackyardToday"
       site: "%{name} on MyBackyardToday"
       page: "%{page} on %{site}"
-      directory: "MyBackyardToday: events and activities by and for your community"
+      directory: "MyBackyardToday: find community groups, venues and events near you"
 
   # ===========================================================================
   # ACTIVERECORD

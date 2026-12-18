@@ -144,7 +144,7 @@ module PlaceCal
       @font_stylesheet = { url: url.to_s, preconnect: Array(preconnect).map(&:to_s) }
     end
 
-    # @param value [String, nil] hex colour code for web manifest, e.g. "#f19089"
+    # @param value [String, nil] hex colour code for web manifest, e.g. "#f4cf33"
     setting :theme_color
 
     # The theme's own favicons, touch icon, Safari mask icon and manifest

@@ -4,14 +4,15 @@ require 'vips'
 
 module OgImage
   # Bump to invalidate cached cards when the design changes.
-  VERSION = 4
+  VERSION = 7
 
   # Renders 1200x630 Open Graph share card PNGs with libvips.
   #
-  # Layout system (from the PlaceCal OG design handoff, issue #2077):
-  # a cream canvas with a colour-coded category pill, a Trocchi title,
-  # icon + text detail rows and the PlaceCal logo as a bottom-right
-  # watermark. Subclasses supply content via #label, #title, #rows etc.
+  # Layout system (issue #2077), rebranded to MyBackyardToday: an off-white
+  # canvas with a colour-coded category pill, a Trocchi title, icon + text
+  # detail rows and the MyBackyardToday logo as a bottom-right watermark.
+  # Colours mirror the public site's tokens (app/tailwind/public/_theme.css).
+  # Subclasses supply content via #label, #title, #rows etc.
   #
   # Site-backed cards also share an optional hero-image background layout
   # here, opted into through SiteHero.
@@ -20,16 +21,21 @@ module OgImage
     WIDTH = 1200
     HEIGHT = 630
 
-    CREAM = '#fffbef'
-    BROWN = '#5b4e46'
-    ICON_BROWN = '#998675'
+    # MyBackyardToday palette, mirroring the public site's tokens
+    # (app/tailwind/public/_theme.css): PAPER is the page background
+    # (--color-background), INK the copy colour (--color-foreground) and
+    # ICON_MUTED the tertiary tone used for icons (--color-tertiary).
+    PAPER = '#fefefa'
+    INK = '#244b5a'
+    ICON_MUTED = '#786551'
 
+    # Category pill colours, again from the site's tokens.
     ACCENTS = {
-      event: '#afcf5a',
-      partner: '#f19089',
-      partnership: '#a3d7df',
-      site: '#da65fd',
-      page: '#f1e9da'
+      event: '#bfce88',       # --color-secondary (sage)
+      partner: '#e66f67',     # --color-secondary-deep (salmon)
+      partnership: '#74d4ec', # --color-home-blue
+      site: '#f4cf33',        # --color-primary (yellow)
+      page: '#f1e9da'         # --color-rules
     }.freeze
 
     PADDING_X = 90
@@ -43,7 +49,7 @@ module OgImage
     META_MAX_WIDTH = WIDTH - (PADDING_X * 2) - ROW_ICON_SIZE - ROW_ICON_GAP
 
     # Hero-background layout (site-backed cards): the hero fills the canvas
-    # behind a scrim with the identity in a rounded cream panel pinned left.
+    # behind a scrim with the identity in a rounded paper panel pinned left.
     PANEL_X = 64
     PANEL_Y = 64
     PANEL_WIDTH = 600
@@ -52,6 +58,26 @@ module OgImage
     PANEL_TEXT_WIDTH = PANEL_WIDTH - (PANEL_PAD_X * 2)
 
     ASSETS_DIR = Rails.root.join('app/assets/images/og')
+
+    # Brand lockup, copied from the site header/footer (Components::Shared::Navigation
+    # and Components::Shared::BrandLockup): the logo SVG — pin on the left, thin
+    # "mybackyard.today" wordmark along the bottom — with the site (or directory)
+    # name in the Black Han Sans display face set into the wordmark's empty
+    # upper-right area, its baseline tucked just above the wordmark.
+    #
+    # All values are in the logo SVG's 512x128 viewBox units, derived from the
+    # header's CSS geometry (logo 358x88 at -1.625em/-0.445em against a 40px
+    # display-face line box; Black Han Sans ascent 790/1000 em with line-height:1
+    # puts the baseline 0.79em below the line-box top).
+    LOCKUP_VIEWBOX_WIDTH = 512.0
+    LOCKUP_VIEWBOX_HEIGHT = 128.0
+    LOCKUP_NAME_X = 93.0
+    LOCKUP_BASELINE_Y = 71.85
+    LOCKUP_FONT_SIZE = 58.18
+    # Right edge the name may reach before the font shrinks to fit; keeps long
+    # site names inside the logo canvas instead of overflowing the card.
+    LOCKUP_NAME_MAX_RIGHT = 500.0
+    DISPLAY_FACE = 'Black Han Sans'
 
     # Feather-style icons matching the event page detail set.
     ICON_PATHS = {
@@ -71,7 +97,23 @@ module OgImage
       render.write_to_buffer('.png')
     end
 
+    # The name set in the lockup's display face, matching the header of the
+    # host serving the card: the card's own subject site where it has one,
+    # else the request's site (Current.site), else the directory's name.
+    # Public so OgImagesController can fold it into the cache key — event and
+    # partner cards are served on every host, so their lockup name varies per
+    # host while the rest of their cache key does not.
+    def lockup_name
+      subject_site&.name || Current.site&.name || I18n.t('navigation.directory.home')
+    end
+
     private
+
+    # The site this card is about, where it has one. Site-backed subclasses
+    # override; event, partner and brand cards fall through to the host.
+    def subject_site
+      nil
+    end
 
     def render
       return render_with_hero if hero_path.present?
@@ -82,7 +124,7 @@ module OgImage
     end
 
     # Full-bleed hero with a soft scrim for legibility and the identity
-    # vertically centred in a rounded cream panel pinned left. Opted into by
+    # vertically centred in a rounded paper panel pinned left. Opted into by
     # site-backed subclasses that override #hero_path.
     def render_with_hero
       canvas = photo(hero_path, width: WIDTH, height: HEIGHT)
@@ -90,13 +132,13 @@ module OgImage
       canvas = composite(canvas, panel, PANEL_X, PANEL_Y)
 
       pill_img = pill(label, accent, label_colour, size: 20, pad: 22, height: 40)
-      title_img = text(title, size: 58, face: 'Trocchi', colour: BROWN, line_height: 1.03,
+      title_img = text(title, size: 58, face: 'Trocchi', colour: INK, line_height: 1.03,
                               wrap_width: PANEL_TEXT_WIDTH, max_height: 220)
       row_imgs = rows.filter_map do |icon, value|
         next if value.blank?
 
         [icon_image(icon, size: 30),
-         text(value, size: 26, face: 'Rawline SemiBold', colour: BROWN, max_width: PANEL_TEXT_WIDTH - 45)]
+         text(value, size: 26, face: 'Rawline SemiBold', colour: INK, max_width: PANEL_TEXT_WIDTH - 45)]
       end
       lockup = hero_lockup
 
@@ -122,9 +164,10 @@ module OgImage
       nil
     end
 
-    # Branding pinned to the bottom of the hero panel.
+    # Branding pinned to the bottom of the hero panel: the full lockup with
+    # the site's name, as the site's own header shows it.
     def hero_lockup
-      svg_asset('logo-header.svg', height: 32, opacity: 0.85)
+      lockup(lockup_name, height: 32, opacity: 0.85)
     end
 
     # linear-gradient(105deg, rgba(43,36,31,.34) 0%, .10 42%, transparent 64%)
@@ -149,13 +192,13 @@ module OgImage
     def panel
       svg(<<~SVG)
         <svg xmlns="http://www.w3.org/2000/svg" width="#{PANEL_WIDTH}" height="#{PANEL_HEIGHT}">
-          <rect width="#{PANEL_WIDTH}" height="#{PANEL_HEIGHT}" rx="24" fill="#{CREAM}"/>
+          <rect width="#{PANEL_WIDTH}" height="#{PANEL_HEIGHT}" rx="24" fill="#{PAPER}"/>
         </svg>
       SVG
     end
 
     def background
-      colour = hex_to_rgb(CREAM)
+      colour = hex_to_rgb(PAPER)
       Vips::Image.black(WIDTH, HEIGHT, bands: 3).new_from_image(colour).copy(interpretation: :srgb)
                  .bandjoin(255)
     end
@@ -175,7 +218,7 @@ module OgImage
         next if value.blank?
 
         icon_img = icon_image(icon)
-        text_img = text(value, size: 28, face: 'Rawline SemiBold', colour: BROWN, max_width: META_MAX_WIDTH)
+        text_img = text(value, size: 28, face: 'Rawline SemiBold', colour: INK, max_width: META_MAX_WIDTH)
         canvas = composite(canvas, icon_img, PADDING_X, y)
         canvas = composite(canvas, text_img, PADDING_X + ROW_ICON_SIZE + ROW_ICON_GAP,
                            y + ((ROW_ICON_SIZE - text_img.height) / 2))
@@ -187,7 +230,7 @@ module OgImage
     end
 
     def compose_watermark(canvas)
-      logo = svg_asset('logo-header.svg', height: 38, opacity: 0.82)
+      logo = lockup(lockup_name, height: 38, opacity: 0.82)
       composite(canvas, logo, WIDTH - 80 - logo.width, HEIGHT - 62 - logo.height)
     end
 
@@ -215,7 +258,7 @@ module OgImage
     end
 
     def label_colour
-      BROWN
+      INK
     end
 
     # ==== Drawing helpers ====
@@ -237,7 +280,7 @@ module OgImage
     # Load an uploaded photo as an opaque width x height tile with optional
     # rounded corners applied through an alpha mask.
     # - fit: :cover (default) crops to fill, for full-bleed photos.
-    # - fit: :contain shrinks the whole image to fit on a cream tile, so
+    # - fit: :contain shrinks the whole image to fit on a paper tile, so
     #   wide logos stay intact instead of being cropped (matches the site).
     def photo(path, width:, height:, radius: nil, fit: :cover)
       img = fitted_photo(path, width:, height:, fit:)
@@ -256,20 +299,20 @@ module OgImage
       if fit == :contain
         img = Vips::Image.thumbnail(path, width, height:, size: :down)
         img = img.colourspace(:srgb) unless img.interpretation == :srgb
-        img = img.flatten(background: hex_to_rgb(CREAM)) if img.has_alpha?
+        img = img.flatten(background: hex_to_rgb(PAPER)) if img.has_alpha?
         left = ((width - img.width) / 2.0).round
         top = ((height - img.height) / 2.0).round
-        img.embed(left, top, width, height, extend: :background, background: hex_to_rgb(CREAM))
+        img.embed(left, top, width, height, extend: :background, background: hex_to_rgb(PAPER))
       else
         img = Vips::Image.thumbnail(path, width, height:, crop: :centre)
         img = img.colourspace(:srgb) unless img.interpretation == :srgb
-        img = img.flatten(background: hex_to_rgb(CREAM)) if img.has_alpha?
+        img = img.flatten(background: hex_to_rgb(PAPER)) if img.has_alpha?
         img
       end
     end
 
     def title_text(value, size: 76, line_height: 1.04)
-      text(value, size:, face: 'Trocchi', colour: BROWN,
+      text(value, size:, face: 'Trocchi', colour: INK,
                   wrap_width: TITLE_MAX_WIDTH, max_height: TITLE_MAX_HEIGHT, line_height:)
     end
 
@@ -321,7 +364,7 @@ module OgImage
     end
     # rubocop:enable Metrics/ParameterLists
 
-    def icon_image(name, size: ROW_ICON_SIZE, colour: ICON_BROWN)
+    def icon_image(name, size: ROW_ICON_SIZE, colour: ICON_MUTED)
       svg(<<~SVG)
         <svg xmlns="http://www.w3.org/2000/svg" width="#{size}" height="#{size}" viewBox="0 0 24 24"
              fill="none" stroke="#{colour}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -353,6 +396,73 @@ module OgImage
 
     def apply_opacity(img, opacity)
       img * [1.0, 1.0, 1.0, opacity]
+    end
+
+    # ==== Brand lockup ====
+
+    # The header/footer lockup rendered as one image: the logo SVG with the
+    # name in the display face set into its empty upper-right area. Rendered
+    # as a single SVG so librsvg positions the text baseline natively.
+    #
+    # @param name [String] the lockup name (uppercased here, as the header's
+    #   CSS text-transform does)
+    # @param logo [String] logo asset filename — the currentColor light
+    #   variant for dark card backgrounds (it takes the wrapper's color, set
+    #   from name_colour), the regular one for paper
+    # @param name_colour [String] hex colour for the name text
+    # @param height [Integer] rendered height in px; the width follows the
+    #   logo's 4:1 aspect
+    # @param opacity [Float, nil] applied to the whole lockup
+    def lockup(name, logo: 'logo-mbt.svg', name_colour: INK, height: 38, opacity: nil)
+      svg = lockup_svg(name, logo, name_colour, fit_font_size(name))
+      img = Vips::Image.new_from_buffer(svg, '', scale: height / LOCKUP_VIEWBOX_HEIGHT)
+      img = apply_opacity(img, opacity) if opacity
+      img
+    end
+
+    # Shrinks the display face until the name fits inside the logo canvas.
+    # Measured on a probe with an opaque white ground and black text: the
+    # name's colour on the card is irrelevant to its width, and an explicit
+    # ground keeps find_trim's background detection unambiguous (it mattes
+    # transparency onto white, which would hide near-white text).
+    def fit_font_size(name)
+      probe = Vips::Image.new_from_buffer(probe_svg(name), '')
+      left, _top, width, = probe.find_trim(threshold: 10)
+      return LOCKUP_FONT_SIZE if left + width <= LOCKUP_NAME_MAX_RIGHT
+
+      LOCKUP_FONT_SIZE * (LOCKUP_NAME_MAX_RIGHT - left) / width
+    end
+
+    def lockup_svg(name, logo, name_colour, font_size)
+      # Strip the asset's own <svg> wrapper (and XML prolog) and inline its
+      # body, so the name shares the logo's viewBox coordinate system. The
+      # wrapper's color attribute drives currentColor logos (the light
+      # variant): logo and name then share one ink colour, exactly as the
+      # dark site footer inherits its text colour for the whole lockup.
+      body = File.read(ASSETS_DIR.join(logo)).sub(/\A.*?<svg[^>]*>/m, '').sub(%r{</svg>\s*\z}m, '')
+      <<~SVG
+        <svg xmlns="http://www.w3.org/2000/svg" width="#{LOCKUP_VIEWBOX_WIDTH}" height="#{LOCKUP_VIEWBOX_HEIGHT}"
+             viewBox="0 0 #{LOCKUP_VIEWBOX_WIDTH} #{LOCKUP_VIEWBOX_HEIGHT}" color="#{name_colour}">
+          #{body}
+          #{name_text(name, name_colour, font_size)}
+        </svg>
+      SVG
+    end
+
+    # A wide canvas so an overlong name renders fully and can be measured.
+    def probe_svg(name)
+      <<~SVG
+        <svg xmlns="http://www.w3.org/2000/svg" width="4096" height="#{LOCKUP_VIEWBOX_HEIGHT}">
+          <rect width="4096" height="#{LOCKUP_VIEWBOX_HEIGHT}" fill="#ffffff"/>
+          <text x="#{LOCKUP_NAME_X}" y="#{LOCKUP_BASELINE_Y}" font-family="#{DISPLAY_FACE}"
+                font-size="#{LOCKUP_FONT_SIZE}" fill="#000000">#{ERB::Util.html_escape(name.to_s.upcase)}</text>
+        </svg>
+      SVG
+    end
+
+    def name_text(name, name_colour, font_size)
+      %(<text x="#{LOCKUP_NAME_X}" y="#{LOCKUP_BASELINE_Y}" font-family="#{DISPLAY_FACE}" ) +
+        %(font-size="#{font_size}" fill="#{name_colour}">#{ERB::Util.html_escape(name.to_s.upcase)}</text>)
     end
 
     def composite(base, overlay, left, top)

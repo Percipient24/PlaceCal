@@ -38,7 +38,7 @@ module OgImage
       canvas = composite(canvas, pill(label, accent, label_colour), PADDING_X, y)
       y += PILL_HEIGHT + 24
 
-      title_img = text(title, size: 56, face: 'Trocchi', colour: BROWN, line_height: 1.05,
+      title_img = text(title, size: 56, face: 'Trocchi', colour: INK, line_height: 1.05,
                               wrap_width: PHOTO_TEXT_WIDTH, max_height: 190)
       canvas = composite(canvas, title_img, PADDING_X, y)
       y += title_img.height + 30
@@ -46,7 +46,7 @@ module OgImage
       photo_rows.each do |icon, value|
         next if value.blank?
 
-        text_img = text(value, size: 26, face: 'Rawline SemiBold', colour: BROWN,
+        text_img = text(value, size: 26, face: 'Rawline SemiBold', colour: INK,
                                max_width: PHOTO_TEXT_WIDTH - 45)
         canvas = composite(canvas, icon_image(icon, size: 30), PADDING_X, y)
         canvas = composite(canvas, text_img, PADDING_X + 45, y + ((30 - text_img.height) / 2))
@@ -55,7 +55,7 @@ module OgImage
 
       canvas = compose_tag_pills(canvas, left: PADDING_X, top: y + 24 - 15, size: 22)
 
-      logo = svg_asset('logo-header.svg', height: 36, opacity: 0.82)
+      logo = lockup(lockup_name, height: 36, opacity: 0.82)
       canvas = composite(canvas, logo, PADDING_X, HEIGHT - 60 - logo.height)
 
       frame = photo(photo_path, width: PHOTO_SIZE, height: PHOTO_SIZE, radius: PHOTO_RADIUS, fit: :contain)
@@ -132,7 +132,7 @@ module OgImage
     end
 
     def tag_pill(name, style, size:)
-      label_img = text(name, size:, face: 'Rawline', weight: 'bold', colour: BROWN)
+      label_img = text(name, size:, face: 'Rawline', weight: 'bold', colour: INK)
       width = label_img.width + 44
       height = size + 20
       bar = svg(<<~SVG)

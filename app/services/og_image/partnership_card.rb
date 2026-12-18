@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module OgImage
-  # A partnership is a curated PlaceCal site, shown in the directory.
+  # A partnership is a curated MyBackyardToday site, shown in the directory.
   class PartnershipCard < BaseCard
     include SiteHero
 
@@ -13,6 +13,10 @@ module OgImage
     private
 
     attr_reader :site
+
+    def subject_site
+      site
+    end
 
     def label
       t('labels.partnership')
