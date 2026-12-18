@@ -101,17 +101,21 @@ module EventFeeds
 
     return unless Rails.env.production?
 
+    # Server-side hits go to the same Matomo as the JS tracker, and only when
+    # it is fully configured: URL, site ID, and a token_auth (required by
+    # Matomo to honour cip/ua, else every download records as the app server).
+    url = ENV.fetch('MATOMO_URL', nil)
+    site_id = ENV.fetch('MATOMO_SITE_ID', nil)
     token = ENV.fetch('MATOMO_TOKEN_AUTH', nil)
-    return if token.blank?
+    return if url.blank? || site_id.blank? || token.blank?
 
     # Request state is read before the thread spawns: the request object is
-    # not safe to touch once the response is sent. cip/ua are only honoured
-    # with a valid token_auth, else every download records as the app server.
-    params = { idsite: '1', rec: '1', apiv: '1', token_auth: token,
+    # not safe to touch once the response is sent.
+    params = { idsite: site_id, rec: '1', apiv: '1', token_auth: token,
                url: request.original_url, download: request.original_url,
                ua: request.user_agent.to_s, cip: request.remote_ip }
     Thread.new do
-      Net::HTTP.post_form(URI('https://stats.gfsc.community/matomo.php'), params)
+      Net::HTTP.post_form(URI("#{url.chomp('/')}/matomo.php"), params)
     rescue StandardError => e
       Rails.logger.warn("Matomo tracking failed: #{e.message}")
     end

@@ -48,7 +48,7 @@ class Views::Layouts::Application < Phlex::HTML
                    "var s=document.createElement('script');s.src='#{shim_url}';s.async=true;document.head.appendChild(s)}")
         end
         javascript_importmap_tags
-        script { raw safe(matomo_tracking_js) } if Rails.env.production?
+        script { raw safe(matomo_tracking_js) } if Rails.env.production? && matomo_configured?
         meta(name: 'turbo-refresh-method', content: 'morph')
       end
 
@@ -280,23 +280,31 @@ class Views::Layouts::Application < Phlex::HTML
     link(rel: 'preload', href: asset_path(path), as: 'font', type: 'font/woff2', crossorigin: 'anonymous')
   end
 
-  # Matomo (stats.gfsc.community, site 1), cookieless: no consent banner needed.
+  # Matomo, cookieless: no consent banner needed. Rendered only in production
+  # and only when MATOMO_URL and MATOMO_SITE_ID are both set; otherwise no
+  # tracker is emitted at all, so nothing is sent anywhere by default.
   # disableCookies must be pushed before trackPageView, or the cookie is
   # already set by the time it runs.
   def matomo_tracking_js
+    url = "#{ENV.fetch('MATOMO_URL').chomp('/')}/"
+    site_id = ENV.fetch('MATOMO_SITE_ID')
     <<~JS
       var _paq = window._paq = window._paq || [];
       _paq.push(['disableCookies']);
       _paq.push(['trackPageView']);
       _paq.push(['enableLinkTracking']);
       (function() {
-        var u = "https://stats.gfsc.community/";
+        var u = "#{url}";
         _paq.push(['setTrackerUrl', u + 'matomo.php']);
-        _paq.push(['setSiteId', '1']);
+        _paq.push(['setSiteId', '#{site_id}']);
         var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
         g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
       })();
     JS
+  end
+
+  def matomo_configured?
+    ENV['MATOMO_URL'].present? && ENV['MATOMO_SITE_ID'].present?
   end
 
   # The site this request is for. Current.site is set for every request by
