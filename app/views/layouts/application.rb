@@ -7,6 +7,8 @@ class Views::Layouts::Application < Phlex::HTML
   TITLE_LENGTH = 70
   # Dropped from canonicals. Any other param may be a filter, so it stays.
   TRACKING_PARAMS = /\A(utm_\w+|fbclid|gclid|msclkid|mc_cid|mc_eid|trk)\z/
+  # Bump to force social platforms to refetch a share image they have cached.
+  OG_IMAGE_VERSION = '1'
 
   include Phlex::Rails::Layout
   include Phlex::Rails::Helpers::Routes
@@ -162,12 +164,12 @@ class Views::Layouts::Application < Phlex::HTML
 
     if site && (theme_og = theme.og_image_for_render)
       # A theme's own static share image (#3368 D1) replaces every generated card
-      meta(property: 'og:image', content: image_url(theme_og[:path]))
+      meta(property: 'og:image', content: og_image_cache_bust(image_url(theme_og[:path])))
       meta(property: 'og:image:alt', content: t('og_image.alt.site', name: site.name))
       meta(property: 'og:image:width', content: theme_og[:width].to_s) if theme_og[:width]
       meta(property: 'og:image:height', content: theme_og[:height].to_s) if theme_og[:height]
     elsif content_for?(:image)
-      meta(property: 'og:image', content: image_url(content_for(:image)))
+      meta(property: 'og:image', content: og_image_cache_bust(image_url(content_for(:image))))
       meta(property: 'og:image:alt', content: content_for(:image_alt)) if content_for?(:image_alt)
     elsif content_for?(:og_page)
       render_page_og_image(content_for(:og_page).to_s)
@@ -186,8 +188,14 @@ class Views::Layouts::Application < Phlex::HTML
     render_generated_og_image(url, t('og_image.alt.page', page: captured_title, site: site&.name || 'MyBackyardToday'))
   end
 
+  # Social platforms cache share images aggressively, so every og:image URL
+  # carries a version param we can bump to force a refetch.
+  def og_image_cache_bust(url)
+    "#{url}?v=#{OG_IMAGE_VERSION}"
+  end
+
   def render_generated_og_image(url, alt)
-    meta(property: 'og:image', content: url)
+    meta(property: 'og:image', content: og_image_cache_bust(url))
     meta(property: 'og:image:alt', content: alt)
     meta(property: 'og:image:width', content: OgImage::BaseCard::WIDTH.to_s)
     meta(property: 'og:image:height', content: OgImage::BaseCard::HEIGHT.to_s)

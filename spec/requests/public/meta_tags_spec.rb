@@ -48,7 +48,7 @@ RSpec.describe "Public page meta tags", type: :request do
   def description = head_meta("name", "description")
 
   # The directory's main card, or a listing or static page's own
-  def directory_card = %r{\A#{Regexp.escape(Site::DIRECTORY_URL.chomp('/'))}/opengraph(/[a-z_]+)?\.png\z}
+  def directory_card = %r{\A#{Regexp.escape(Site::DIRECTORY_URL.chomp('/'))}/opengraph(/[a-z_]+)?\.png\?v=1\z}
 
   shared_examples "a page with its own meta tags" do |pages, image:|
     pages.each do |name, path|
@@ -93,7 +93,7 @@ RSpec.describe "Public page meta tags", type: :request do
     it "gives a listing page a card that names it" do
       get "http://lvh.me/events"
 
-      expect(head_meta("property", "og:image")).to end_with("/opengraph/events.png")
+      expect(head_meta("property", "og:image")).to end_with("/opengraph/events.png?v=1")
       expect(head_meta("property", "og:image:alt")).to eq(I18n.t("og_image.alt.page", page: "Events", site: "MyBackyardToday"))
     end
 
@@ -120,7 +120,7 @@ RSpec.describe "Public page meta tags", type: :request do
   describe "a site" do
     let(:host) { "http://#{millbrook_site.slug}.lvh.me" }
 
-    it_behaves_like "a page with its own meta tags", MetaTagPages::SITE, image: -> { %r{\A#{host}/opengraph(/[a-z_]+)?\.png\z} }
+    it_behaves_like "a page with its own meta tags", MetaTagPages::SITE, image: -> { %r{\A#{host}/opengraph(/[a-z_]+)?\.png\?v=1\z} }
 
     it "describes its listing pages differently from its homepage" do
       descriptions = %w[/ /events /partners /news].map do |path|
@@ -134,7 +134,7 @@ RSpec.describe "Public page meta tags", type: :request do
     it "gives its static pages a card naming the page and the site" do
       get "#{host}/privacy"
 
-      expect(head_meta("property", "og:image")).to eq("#{host}/opengraph/privacy.png")
+      expect(head_meta("property", "og:image")).to eq("#{host}/opengraph/privacy.png?v=1")
       expect(head_meta("property", "og:image:alt")).to include(millbrook_site.name)
     end
 

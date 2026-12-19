@@ -88,7 +88,7 @@ RSpec.describe "Theme slots", type: :request do
     get "http://themed.lvh.me"
 
     head = head_html
-    expect(head).to match(%r{<meta property="og:image" content="[^"]*/assets/example_theme/icons/og-[0-9a-f]+\.png">})
+    expect(head).to match(%r{<meta property="og:image" content="[^"]*/assets/example_theme/icons/og-[0-9a-f]+\.png\?v=1">})
     expect(head).to include('<meta property="og:image:width" content="1200">')
     expect(head).to include('<meta property="og:image:height" content="675">')
     expect(head).to match(/<meta property="og:image:alt" content="#{Regexp.escape(themed_site.name)}[^"]*">/)
